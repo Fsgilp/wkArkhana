@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c7fng342qnlfq"]
+
+[ext_resource type="Script" uid="uid://dgwplwj638yti" path="res://game/rooms/herbolaria/hotspots/salida_dormitorio/hotspot_salida_dormitorio.gd" id="1_fil6f"]
+
+[node name="SalidaDormitorio" type="Area2D" unique_id=1046983305]
+position = Vector2(135, 520)
+script = ExtResource("1_fil6f")
+script_name = "SalidaDormitorio"
+description = "Volver al Dormitorio de la Academia"
+walk_to_point = Vector2(205, 380)
+cursor = 1
+interaction_polygon = PackedVector2Array(-105, -185, 105, -185, 105, 185, -105, 185)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=789913614]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dxnlw6h6tdaet"]
+
+[ext_resource type="Script" uid="uid://brxefo54wpm32" path="res://addons/popochiu/engine/objects/dialog/popochiu_dialog_option.gd" id="1_2b24p"]
+[ext_resource type="Script" path="res://game/dialogs/peludo/dialog_peludo.gd" id="2_ay6nn"]
+
+[resource]
+resource_name = "Peludo"
+script = ExtResource("2_ay6nn")
+script_name = "Peludo"

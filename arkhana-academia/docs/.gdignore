@@ -1,0 +1,1 @@
+Exclude project documentation and the asset manifest from Godot resource scanning.

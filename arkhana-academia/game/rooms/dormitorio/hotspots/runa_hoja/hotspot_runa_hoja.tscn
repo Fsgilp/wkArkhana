@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dqy670goavgmo"]
+
+[ext_resource type="Script" uid="uid://ymqrguh434p1" path="res://game/rooms/dormitorio/hotspots/runa_hoja/hotspot_runa_hoja.gd" id="1_fofod"]
+
+[node name="RunaHoja" type="Area2D" unique_id=345321435]
+position = Vector2(978, 496)
+script = ExtResource("1_fofod")
+script_name = "RunaHoja"
+description = "Runa de la hoja"
+walk_to_point = Vector2(-28, 329)
+cursor = 1
+interaction_polygon = PackedVector2Array(-31, -39, 31, -39, 31, 39, -31, 39)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=886208620]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

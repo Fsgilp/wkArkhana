@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "design_reference_resolution": [
+    1920,
+    1080
+  ],
+  "title_font": "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf",
+  "brand_image": "res://assets/ui/main_menu/arkhana_logo_gold.png",
+  "background_image": "res://assets/ui/main_menu/academy_background_v2.jpg",
+  "colors": {
+    "gold": "#EDCA89",
+    "text": "#F5EEDE",
+    "highlight": "#F9E5BE",
+    "disabled": "#888580"
+  },
+  "defaults": {
+    "locale": "es",
+    "ambience": "sunset",
+    "ambient_motion": true
+  },
+  "ambience_presets": [
+    "sunset",
+    "dawn",
+    "night",
+    "auguste"
+  ],
+  "layout": {
+    "menu_anchor": "left",
+    "menu_max_width_reference_px": 620,
+    "margin_reference_px": 77,
+    "keep_background_full_bleed": true,
+    "menu_panel_background": "transparent",
+    "menu_selection": "gold_diamond_and_fading_highlight"
+  }
+}

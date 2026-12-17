@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://df360y5lvtdgr"]
+
+[ext_resource type="Theme" uid="uid://cb7naoxfy0155" path="res://game/gui/resources/gui_theme.tres" id="1_hmhcf"]
+
+[node name="9VerbInventorySlotHighRes" type="PanelContainer"]
+custom_minimum_size = Vector2(221, 130)
+offset_right = 40.0
+offset_bottom = 24.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_hmhcf")

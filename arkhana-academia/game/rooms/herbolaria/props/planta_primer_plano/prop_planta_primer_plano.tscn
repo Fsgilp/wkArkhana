@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://gw2slx1brpuw"]
+
+[ext_resource type="Script" uid="uid://1eofft6dsfmn" path="res://game/rooms/herbolaria/props/planta_primer_plano/prop_planta_primer_plano.gd" id="1_lupb1"]
+[ext_resource type="Texture2D" uid="uid://dbawuve8515l7" path="res://assets/provisional/plant_foreground.svg" id="2_8lidc"]
+
+[node name="PlantaPrimerPlano" type="Area2D" unique_id=321603708]
+position = Vector2(1630, 1000)
+input_pickable = false
+script = ExtResource("1_lupb1")
+texture = ExtResource("2_8lidc")
+script_name = "PlantaPrimerPlano"
+description = "Planta decorativa provisional"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array(-95, -122.5, 95, -122.5, 95, 122.5, -95, 122.5)
+interaction_polygon_position = Vector2(0, -280)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1482543564]
+texture_filter = 1
+position = Vector2(0, -280)
+texture = ExtResource("2_8lidc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=358777237]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=504285972]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=648471222]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dsi4titvg80nm"]
+
+[ext_resource type="Script" uid="uid://ck12e1gtehwnv" path="res://game/rooms/dormitorio/hotspots/puerta_herbolaria/hotspot_puerta_herbolaria.gd" id="1_b7qwy"]
+
+[node name="PuertaHerbolaria" type="Area2D" unique_id=1264962393]
+position = Vector2(1400, 430)
+script = ExtResource("1_b7qwy")
+script_name = "PuertaHerbolaria"
+description = "Puerta cerrada hacia la Sala de Herbolaria"
+walk_to_point = Vector2(110, 470)
+cursor = 1
+interaction_polygon = PackedVector2Array(-215, -275, 215, -275, 215, 275, -215, 275)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1714341538]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

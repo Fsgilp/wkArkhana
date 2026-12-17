@@ -1,0 +1,38 @@
+# Godot-generated editor/import cache
+.godot/
+
+# Local exports and build output
+build/
+dist/
+export.cfg
+export_presets.cfg
+
+# Godot .NET generated files (if C# is added later)
+.mono/
+bin/
+obj/
+
+# Project-local portable tools and downloaded binaries
+tools/.local/
+
+# Temporary files and logs
+*.tmp
+*.log
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local environment and editor settings
+.env
+.env.*
+!.env.example
+.vscode/settings.json
+.idea/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.csproj.user

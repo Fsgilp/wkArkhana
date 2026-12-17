@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cyrcglwea131g"]
+
+[ext_resource type="Script" uid="uid://ehtp0m1302g7" path="res://game/rooms/herbolaria/props/bg/prop_bg.gd" id="1_vdksw"]
+[ext_resource type="Texture2D" uid="uid://1gfoe07q53w7" path="res://assets/provisional/herbology_background.svg" id="2_viuhl"]
+
+[node name="Bg" type="Area2D" unique_id=1295476072]
+z_index = 0
+position = Vector2(960, 540)
+input_pickable = false
+script = ExtResource("1_vdksw")
+texture = ExtResource("2_viuhl")
+script_name = "Bg"
+description = "Fondo provisional de la Sala de Herbolaria"
+clickable = false
+baseline = -540
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1699133952]
+texture_filter = 1
+texture = ExtResource("2_viuhl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1551684271]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=250897441]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=477208446]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bpm77c433vwjn"]
+
+[ext_resource type="Script" uid="uid://dklwp5uyhr0fx" path="res://game/rooms/herbolaria/walkable_areas/suelo_transitable/walkable_area_suelo_transitable.gd" id="1_vv5bx"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_vv5bx"]
+vertices = PackedVector2Array(1899.5938, 1060, 20.40625, 1060, 34.601563, 710, 1885.3984, 710)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(25, 700, 1895, 700, 1910, 1070, 10, 1070)])
+agent_radius = 0.0
+
+[node name="SueloTransitable" type="Node2D" unique_id=63848729]
+script = ExtResource("1_vv5bx")
+script_name = "SueloTransitable"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(25, 700, 1895, 700, 1910, 1070, 10, 1070)])
+
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=25689140]
+visible = false
+modulate = Color(0, 1, 0, 1)
+navigation_polygon = SubResource("NavigationPolygon_vv5bx")

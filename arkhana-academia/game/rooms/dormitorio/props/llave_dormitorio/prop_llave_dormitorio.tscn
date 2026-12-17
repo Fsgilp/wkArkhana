@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bspluf7wee5nw"]
+
+[ext_resource type="Script" path="res://game/rooms/dormitorio/props/llave_dormitorio/prop_llave_dormitorio.gd" id="1_qjo1v"]
+[ext_resource type="Texture2D" uid="uid://dk2r72p8xdw18" path="res://assets/provisional/key_icon.svg" id="2_w22be"]
+
+[node name="LlaveDormitorio" type="Area2D" unique_id=396937755]
+position = Vector2(670, 625)
+script = ExtResource("1_qjo1v")
+texture = ExtResource("2_w22be")
+script_name = "LlaveDormitorio"
+description = "Llave ornamentada"
+cursor = 1
+interaction_polygon = PackedVector2Array(-110, -80, 110, -80, 110, 80, -110, 80)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2080226933]
+texture_filter = 1
+texture = ExtResource("2_w22be")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=678672270]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=95003294]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=386371310]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

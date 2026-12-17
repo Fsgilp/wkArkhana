@@ -1,0 +1,74 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/gui/daily_hud.gd" id="1_daily_hud"]
+
+[node name="DailyHud" type="Control"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 116.0
+grow_horizontal = 0
+script = ExtResource("1_daily_hud")
+
+[node name="StatusPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Status" type="VBoxContainer" parent="StatusPanel"]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jornada 1 · Mañana"
+
+[node name="VisitsLabel" type="Label" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Visitas: 0 / 3"
+
+[node name="MapButton" type="Button" parent="StatusPanel/Status"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Map"
+
+[node name="MapPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 0
+offset_top = 108.0
+offset_right = 344.0
+offset_bottom = 320.0
+
+[node name="MapOptions" type="VBoxContainer" parent="MapPanel"]
+layout_mode = 2
+
+[node name="DormitoryButton" type="Button" parent="MapPanel/MapOptions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="HerbologyButton" type="Button" parent="MapPanel/MapOptions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="RestButton" type="Button" parent="MapPanel/MapOptions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+
+[node name="CloseMapButton" type="Button" parent="MapPanel/MapOptions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2

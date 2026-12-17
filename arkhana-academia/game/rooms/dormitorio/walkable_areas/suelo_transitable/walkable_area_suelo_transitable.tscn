@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dry0qlxgxd8j2"]
+
+[ext_resource type="Script" uid="uid://b0i11dns4jlm1" path="res://game/rooms/dormitorio/walkable_areas/suelo_transitable/walkable_area_suelo_transitable.gd" id="1_ch0fo"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ch0fo"]
+vertices = PackedVector2Array(1894.4375, 1060, 25.5625, 1060, 44.476563, 710, 1875.5234, 710)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(35, 700, 1885, 700, 1905, 1070, 15, 1070)])
+agent_radius = 0.0
+
+[node name="SueloTransitable" type="Node2D" unique_id=735349379]
+script = ExtResource("1_ch0fo")
+script_name = "SueloTransitable"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(35, 700, 1885, 700, 1905, 1070, 15, 1070)])
+
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=1635040509]
+visible = false
+modulate = Color(0, 1, 0, 1)
+navigation_polygon = SubResource("NavigationPolygon_ch0fo")

@@ -1,0 +1,7 @@
+asset_id,path,type,source,author_or_provider,license,ai_generated,approval_status,notes
+PRV-001,assets/provisional/dormitory_background.svg,background,workspace-created temporary SVG,Copilot session,pending author review,true,provisional,"1920x1080; visible placeholder label; replace with BG-001 in docs/ASSET_REQUESTS.md"
+PRV-002,assets/provisional/herbology_background.svg,background,workspace-created temporary SVG,Copilot session,pending author review,true,provisional,"1920x1080; visible placeholder label; replace with BG-002 in docs/ASSET_REQUESTS.md"
+PRV-003,assets/provisional/aren_placeholder.svg,character,workspace-created temporary SVG,Copilot session,pending author review,true,provisional,"280x420; not an approved character design; replace with CHR-001 and AN-001-AN-004"
+PRV-004,assets/provisional/peludo_placeholder.svg,character,workspace-created temporary SVG,Copilot session,pending author review,true,provisional,"360x360; temporary interpretation only; replace with CHR-002, AN-005-AN-008 and POR-002"
+PRV-005,assets/provisional/plant_foreground.svg,foreground,workspace-created temporary SVG,Copilot session,pending author review,true,provisional,"420x560; decorative placeholder; replace with FG-001/FG-002 and OBJ-008 where applicable"
+PRV-006,assets/provisional/key_icon.svg,inventory,workspace-created temporary SVG,Copilot session,pending author review,true,provisional,"256x256; placeholder key used in world and inventory; replace with OBJ-001 and OBJ-002"

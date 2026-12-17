@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dmy81gqo5ajd5"]
+
+[ext_resource type="Script" path="res://game/rooms/dormitorio/room_dormitorio_state.gd" id="1_y4q3n"]
+
+[resource]
+resource_name = "Dormitorio"
+script = ExtResource("1_y4q3n")
+script_name = "Dormitorio"
+scene = "res://game/rooms/dormitorio/room_dormitorio.tscn"

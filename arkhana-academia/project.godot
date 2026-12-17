@@ -1,0 +1,58 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="ARKHANA: La Academia"
+config/description="Aventura gráfica point-and-click original del universo Arkhana."
+run/main_scene="res://game/gui/main_menu/main_menu.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[arkhana]
+
+daily_schedule/allow_early_rest=true
+
+[autoload]
+
+Globals="*uid://cp2d5hyecd0vh"
+GameLocale="*res://game/systems/game_locale.gd"
+DailySchedule="*res://game/systems/daily_schedule.gd"
+MenuLauncher="*res://game/gui/main_menu/main_menu_launcher.gd"
+Cursor="*uid://c2pqh7ajiuiy0"
+E="*uid://rda8wggldt5o"
+R="*uid://ccejibp155l6d"
+C="*uid://d0dp2yh026gdr"
+I="*uid://gbolygw0tju6"
+D="*uid://dlyqlipn6kvu2"
+A="*uid://lw54fir2it75"
+G="*uid://blk6nfpfiqrd2"
+T="*uid://30lm6k5s368s"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/popochiu/editor/gizmos/plugin.cfg", "res://addons/popochiu/editor/importers/plugin.cfg", "res://addons/popochiu/plugin.cfg")
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://game/rooms/dormitorio/room_dormitorio.gd", "res://game/rooms/herbolaria/room_herbolaria.gd", "res://game/characters/aren/character_aren.gd", "res://game/characters/peludo/character_peludo.gd", "res://game/inventory_items/llave_herbolaria/inventory_item_llave_herbolaria.gd", "res://game/dialogs/peludo/dialog_peludo.gd", "res://game/dialogs/peludo/dialog_peludo.tres", "res://game/rooms/dormitorio/props/bg/prop_bg.gd", "res://game/rooms/dormitorio/props/planta_primer_plano/prop_planta_primer_plano.gd", "res://game/rooms/dormitorio/hotspots/pista_runas/hotspot_pista_runas.gd", "res://game/rooms/dormitorio/hotspots/runa_sol/hotspot_runa_sol.gd", "res://game/rooms/dormitorio/hotspots/runa_hoja/hotspot_runa_hoja.gd", "res://game/rooms/dormitorio/hotspots/runa_luna/hotspot_runa_luna.gd", "res://game/rooms/dormitorio/hotspots/puerta_herbolaria/hotspot_puerta_herbolaria.gd", "res://game/rooms/herbolaria/props/bg/prop_bg.gd", "res://game/rooms/herbolaria/props/planta_magica/prop_planta_magica.gd", "res://game/rooms/herbolaria/props/planta_primer_plano/prop_planta_primer_plano.gd", "res://game/rooms/herbolaria/hotspots/salida_dormitorio/hotspot_salida_dormitorio.gd", "res://game/systems/daily_schedule.gd", "res://game/gui/daily_hud.gd", "res://game/gui/gui.gd", "res://game/gui/templates/9_verb/components/9_verb_settings_popup/9_verb_settings_popup_custom.gd", "res://game/gui/components/popups/save_and_load_popup/save_and_load_popup.gd")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

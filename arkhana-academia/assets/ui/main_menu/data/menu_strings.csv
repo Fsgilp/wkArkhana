@@ -1,0 +1,61 @@
+keys,es,en
+MENU_SUBTITLE,LA ACADEMIA,THE ACADEMY
+MENU_YEAR,AÑO I,YEAR I
+MENU_NEW_GAME,Nueva partida,New game
+MENU_CONTINUE,Continuar,Continue
+MENU_LOAD_GAME,Cargar partida,Load game
+MENU_OPTIONS,Opciones,Options
+MENU_CREDITS,Créditos,Credits
+MENU_EXIT,Salir,Exit
+MENU_BACK,Volver,Back
+MENU_CANCEL,Cancelar,Cancel
+MENU_CONFIRM,Confirmar,Confirm
+MENU_APPLY,Aplicar,Apply
+MENU_SAVE_OPTIONS,Guardar ajustes,Save settings
+MENU_RESET_OPTIONS,Restaurar valores,Restore defaults
+MENU_ENTER_FULLSCREEN,Pantalla completa,Fullscreen
+MENU_EXIT_FULLSCREEN,Salir de pantalla completa,Exit fullscreen
+MENU_FOOTER,,
+MENU_NO_SAVES,No hay partidas guardadas.,No saved games.
+MENU_LOAD_ERROR,No se ha podido cargar la partida.,Could not load the saved game.
+MENU_SAVE_INCOMPATIBLE,Esta partida no es compatible con esta versión.,This saved game is incompatible with this version.
+MENU_CONFIRM_NEW,¿Empezar una nueva partida?,Start a new game?
+MENU_CONFIRM_NEW_WARNING,Se iniciará una nueva partida. No se eliminarán otras ranuras de guardado.,A new game will begin. Other save slots will not be deleted.
+MENU_CONFIRM_EXIT,¿Salir del juego?,Exit the game?
+MENU_SLOT_1,Ranura 1,Slot 1
+MENU_SLOT_2,Ranura 2,Slot 2
+MENU_SLOT_3,Ranura 3,Slot 3
+MENU_SLOT_4,Ranura 4,Slot 4
+MENU_LICENSE,Licencia,License
+OPTIONS_TITLE,Opciones,Options
+OPTIONS_DISPLAY,Pantalla,Display
+OPTIONS_FULLSCREEN,Pantalla completa,Fullscreen
+OPTIONS_WINDOWED,Modo ventana,Windowed mode
+OPTIONS_LANGUAGE,Idioma,Language
+OPTIONS_SPANISH,Español,Spanish
+OPTIONS_ENGLISH,Inglés,English
+OPTIONS_MOTION,Movimiento ambiental,Ambient motion
+OPTIONS_AMBIENCE,Ambientación del menú,Menu atmosphere
+OPTIONS_SUNSET,Atardecer,Sunset
+OPTIONS_DAWN,Amanecer,Dawn
+OPTIONS_NIGHT,Noche,Night
+OPTIONS_AUGUSTE,Luna Auguste,Auguste Moon
+OPTIONS_AUDIO,Sonido,Audio
+OPTIONS_MASTER,Volumen general,Master volume
+OPTIONS_MUSIC,Música,Music
+OPTIONS_EFFECTS,Efectos,Sound effects
+OPTIONS_VOICES,Voces,Voices
+CREDITS_TITLE,Créditos,Credits
+CREDITS_WORLD,Universo y juego de rol,World and role-playing game
+CREDITS_DIRECTION,Dirección del videojuego,Game direction
+CREDITS_DEVELOPMENT,Desarrollo,Development
+CREDITS_ART,Dirección artística e ilustración,Art direction and illustration
+CREDITS_WRITING,Guion y narrativa,Writing and narrative
+CREDITS_MUSIC,Música y sonido,Music and sound
+CREDITS_VOICES,Voces,Voices
+CREDITS_QA,Pruebas y revisión,Testing and review
+CREDITS_THANKS,Agradecimientos,Acknowledgements
+CREDITS_THIRD_PARTY,Recursos y licencias,Assets and licenses
+CREDITS_TYPEFACE,Tipografía: Cormorant Garamond,Typeface: Cormorant Garamond
+CREDITS_FONT_LICENSE,SIL Open Font License 1.1,SIL Open Font License 1.1
+CREDITS_LICENSE_DETAILS,Ver licencia,View license

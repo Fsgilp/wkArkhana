@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <defs>
+    <radialGradient id="fur" cx=".35" cy=".28">
+      <stop stop-color="#c1a17f"/>
+      <stop offset=".65" stop-color="#786454"/>
+      <stop offset="1" stop-color="#463f4c"/>
+    </radialGradient>
+    <radialGradient id="eye" cx=".38" cy=".32">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".7" stop-color="#d8d5c6"/>
+      <stop offset="1" stop-color="#8f8878"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="181" cy="330" rx="105" ry="16" fill="#151528" opacity=".35"/>
+  <path d="M74 225q-41-57-6-88 28 17 44 40m169 49q49-49 14-86-27 18-44 39" fill="#65554f" stroke="#302d39" stroke-width="9"/>
+  <path d="M79 151q-23-61 23-94 24 11 35 33 33-44 77-37 18 16 15 42 43-26 73 1 7 33-19 60 43 12 49 51-5 30-34 44 31 33 8 68-30 13-62-5-27 43-66 32-19-9-24-36-34 28-68 12-15-24 0-57-44-8-47-45 8-29 40-40z" fill="url(#fur)" stroke="#332f3b" stroke-width="10"/>
+  <path d="M121 167q28-43 68-13 20 17 2 44-27 29-62 8-19-16-8-39z" fill="url(#eye)" stroke="#342e39" stroke-width="8"/>
+  <ellipse cx="160" cy="179" rx="18" ry="28" fill="#2b2735"/>
+  <circle cx="154" cy="169" r="8" fill="#fff"/>
+  <path d="M217 247q21 13 40-2" fill="none" stroke="#342a35" stroke-width="7" stroke-linecap="round"/>
+  <path d="M94 276q-18 19-5 36 25 9 40-8m102 11q21 12 36-4 3-17-14-25" fill="#51434b" stroke="#302d39" stroke-width="8"/>
+  <path d="M60 140l15 18m220 10-17 16m-112-135 16 19m74 15-19 16" stroke="#d0b38b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M110 100q18 5 31-10m88 11q17 8 31-4" fill="none" stroke="#d6b890" stroke-width="8"/>
+  <text x="180" y="321" text-anchor="middle" fill="#f2d89b" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">PELUDO - PROVISIONAL</text>
+</svg>

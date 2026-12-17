@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "world",
+      "heading_key": "CREDITS_WORLD",
+      "entries": [
+        {
+          "name": "Fernando Gil"
+        }
+      ]
+    },
+    {
+      "id": "direction",
+      "heading_key": "CREDITS_DIRECTION",
+      "entries": []
+    },
+    {
+      "id": "development",
+      "heading_key": "CREDITS_DEVELOPMENT",
+      "entries": []
+    },
+    {
+      "id": "art",
+      "heading_key": "CREDITS_ART",
+      "entries": []
+    },
+    {
+      "id": "writing",
+      "heading_key": "CREDITS_WRITING",
+      "entries": []
+    },
+    {
+      "id": "music",
+      "heading_key": "CREDITS_MUSIC",
+      "entries": []
+    },
+    {
+      "id": "voices",
+      "heading_key": "CREDITS_VOICES",
+      "entries": []
+    },
+    {
+      "id": "qa",
+      "heading_key": "CREDITS_QA",
+      "entries": []
+    },
+    {
+      "id": "thanks",
+      "heading_key": "CREDITS_THANKS",
+      "entries": []
+    }
+  ],
+  "third_party": [
+    {
+      "id": "cormorant_garamond",
+      "heading_key": "CREDITS_TYPEFACE",
+      "entries": [
+        {
+          "name": "The Cormorant Project Authors",
+          "detail_key": "CREDITS_FONT_LICENSE"
+        }
+      ],
+      "license_file": "res://assets/ui/main_menu/OFL_CORMORANT.txt"
+    }
+  ]
+}

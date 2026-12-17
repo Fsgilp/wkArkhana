@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://c7eqddf6dwugr"]
+
+[ext_resource type="Theme" uid="uid://cb7naoxfy0155" path="res://game/gui/resources/gui_theme.tres" id="1_w1voy"]
+[ext_resource type="Script" uid="uid://bkapv8yrqs0d0" path="res://game/gui/gui.gd" id="2_57o1i"]
+[ext_resource type="Texture2D" uid="uid://den3hhrx7ime3" path="res://game/gui/images/9_verb_high_res_cursor.svg" id="3_qnvga"]
+[ext_resource type="PackedScene" uid="uid://dxlvwxdjnwsbo" path="res://game/gui/components/9_verb_panel_high_res/9_verb_panel_high_res.tscn" id="4_jeqvj"]
+[ext_resource type="PackedScene" uid="uid://3bi7k5fp2mxn" path="res://game/gui/components/dialog_text/dialog_overhead_high_res/dialog_overhead_high_res.tscn" id="5_4jprg"]
+[ext_resource type="Script" uid="uid://c88gghp6svdx2" path="res://game/gui/templates/9_verb/components/9_verb_panel/9_verb_panel_custom.gd" id="5_unoue"]
+[ext_resource type="PackedScene" uid="uid://e131jk7wynos" path="res://game/gui/components/dialog_menu_high_res/dialog_menu_high_res.tscn" id="6_b83v5"]
+[ext_resource type="PackedScene" uid="uid://bjbebya0m1gpl" path="res://game/gui/components/hover_text_high_res/hover_text_high_res.tscn" id="7_75iei"]
+[ext_resource type="Script" uid="uid://6g2w2660jinm" path="res://game/gui/components/dialog_text/dialog_overhead/dialog_overhead_custom.gd" id="7_l2iqn"]
+[ext_resource type="Script" uid="uid://biyfu5aksfspf" path="res://game/gui/templates/9_verb/components/9_verb_hover_text/9_verb_hover_text_custom.gd" id="8_tneg5"]
+[ext_resource type="Script" uid="uid://c6pyxtt32645t" path="res://game/gui/components/dialog_menu/dialog_menu_custom.gd" id="9_s50ci"]
+[ext_resource type="PackedScene" uid="uid://bjjdweyb1lsef" path="res://game/gui/components/system_text_high_res/system_text_high_res.tscn" id="9_wh5po"]
+[ext_resource type="PackedScene" uid="uid://bv8iljbv7ld5s" path="res://game/gui/components/dialog_menu_high_res/dialog_menu_option_high_res/dialog_menu_option_high_res.tscn" id="10_bjqyy"]
+[ext_resource type="PackedScene" uid="uid://dfs1faa15bwx5" path="res://game/gui/components/9_verb_settings_popup_high_res/9_verb_settings_popup_high_res.tscn" id="10_vmv0f"]
+[ext_resource type="PackedScene" uid="uid://bftxwss0ddra5" path="res://game/gui/components/popups/save_and_load_popup_high_res/save_and_load_popup_high_res.tscn" id="11_olwrx"]
+[ext_resource type="PackedScene" uid="uid://beabnbnyqyi1a" path="res://game/gui/components/popups/history_popup_high_res/history_popup_high_res.tscn" id="12_57o1i"]
+[ext_resource type="PackedScene" uid="uid://j13krmnlgt4w" path="res://game/gui/components/9_verb_quit_popup_high_res/9_verb_quit_popup_high_res.tscn" id="13_unoue"]
+[ext_resource type="Script" uid="uid://wbk1hpgimil5" path="res://game/gui/components/system_text/system_text_custom.gd" id="14_be73h"]
+[ext_resource type="Script" uid="uid://b2e3xgjvuomxv" path="res://game/gui/templates/9_verb/components/9_verb_settings_popup/9_verb_settings_popup_custom.gd" id="16_0m1b2"]
+[ext_resource type="Script" uid="uid://d2v0872ldgv6e" path="res://game/gui/components/popups/save_and_load_popup/save_and_load_popup_custom.gd" id="18_brng2"]
+[ext_resource type="Script" uid="uid://bg81spmc5jc5j" path="res://game/gui/components/popups/history_popup/history_popup_custom.gd" id="20_urbgs"]
+[ext_resource type="PackedScene" uid="uid://bytgsfa7dcvyb" path="res://game/gui/components/popups/history_popup/components/dialog_line.tscn" id="21_f7vb5"]
+[ext_resource type="PackedScene" uid="uid://dp4icxnqkyu0d" path="res://game/gui/components/popups/history_popup/components/interaction_line.tscn" id="22_sjk6c"]
+[ext_resource type="Script" uid="uid://bv0jf5pxxv3f6" path="res://game/gui/components/popups/quit_popup/quit_popup_custom.gd" id="24_6oxxv"]
+[ext_resource type="PackedScene" path="res://game/gui/daily_hud.tscn" id="25_daily_hud"]
+[ext_resource type="PackedScene" path="res://game/gui/daily_hud.tscn" id="25_daily_hud"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2iqn"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s50ci"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(108, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjqyy"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(162, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_be73h"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(216, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0m1b2"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brng2"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(270, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urbgs"]
+atlas = ExtResource("3_qnvga")
+region = Rect2(324, 0, 54, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f7vb5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2iqn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s50ci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjqyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjqyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s50ci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2iqn")
+}],
+"loop": 1,
+"name": &"active",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_be73h")
+}],
+"loop": 1,
+"name": &"gui",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0m1b2")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brng2")
+}],
+"loop": 1,
+"name": &"wait",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urbgs")
+}],
+"loop": 1,
+"name": &"walk_to",
+"speed": 5.0
+}]
+
+[node name="GUI" type="Control" unique_id=1651286984]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("2_57o1i")
+
+[node name="Cursor" type="AnimatedSprite2D" parent="." unique_id=1534216324]
+sprite_frames = SubResource("SpriteFrames_f7vb5")
+animation = &"walk_to"
+
+[node name="9VerbPanel" type="Control" parent="." unique_id=714252211 groups=["popochiu_gui_component"] instance=ExtResource("4_jeqvj")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("5_unoue")
+
+[node name="DialogOverheadHighRes" type="Control" parent="." unique_id=2010331749 groups=["popochiu_gui_component"] instance=ExtResource("5_4jprg")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("7_l2iqn")
+wrap_width = 800.0
+limit_margin = 32.0
+
+[node name="DialogMenuHighRes" type="Control" parent="." unique_id=1697917257 groups=["popochiu_gui_component"] instance=ExtResource("6_b83v5")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("9_s50ci")
+option_scene = ExtResource("10_bjqyy")
+max_height = 98
+
+[node name="HoverTextCursor" type="Control" parent="." unique_id=48926204 groups=["popochiu_gui_component"] instance=ExtResource("7_75iei")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("8_tneg5")
+follows_cursor = true
+
+[node name="SystemTextHighRes" type="Control" parent="." unique_id=169469405 groups=["popochiu_gui_component"] instance=ExtResource("9_wh5po")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("14_be73h")
+
+[node name="Popups" type="Control" parent="." unique_id=2147134593]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_lock_ = true
+
+[node name="9VerbSettingsPopup" type="Control" parent="Popups" unique_id=405716277 groups=["popochiu_gui_popup"] instance=ExtResource("10_vmv0f")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("16_0m1b2")
+script_name = &"9VerbSettingsPopup"
+title = "Settings"
+
+[node name="SaveAndLoadPopup" type="Control" parent="Popups" unique_id=1377960424 groups=["popochiu_gui_popup"] instance=ExtResource("11_olwrx")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("18_brng2")
+script_name = &"SaveAndLoadPopup"
+
+[node name="HistoryPopup" type="Control" parent="Popups" unique_id=189581013 groups=["popochiu_gui_popup"] instance=ExtResource("12_57o1i")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("20_urbgs")
+dialog_line = ExtResource("21_f7vb5")
+interaction_line = ExtResource("22_sjk6c")
+script_name = &"HistoryPopup"
+title = "History"
+
+[node name="9VerbQuitPopup" type="Control" parent="Popups" unique_id=1751561990 groups=["popochiu_gui_popup"] instance=ExtResource("13_unoue")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_w1voy")
+script = ExtResource("24_6oxxv")
+script_name = &"QuitPopup"
+title = "Quit game"
+
+[node name="DailyHud" parent="." instance=ExtResource("25_daily_hud")]
+layout_mode = 1
+
+[node name="DailyHud" parent="." instance=ExtResource("25_daily_hud")]
+unique_name_in_owner = true
+layout_mode = 1

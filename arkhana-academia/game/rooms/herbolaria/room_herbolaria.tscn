@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://btlcc4e0qb1qs"]
+
+[ext_resource type="Script" uid="uid://dk8l4d5mbiybr" path="res://game/rooms/herbolaria/room_herbolaria.gd" id="1_mkhgt"]
+[ext_resource type="PackedScene" uid="uid://cyrcglwea131g" path="res://game/rooms/herbolaria/props/bg/prop_bg.tscn" id="2_er6y6"]
+[ext_resource type="PackedScene" uid="uid://bpm77c433vwjn" path="res://game/rooms/herbolaria/walkable_areas/suelo_transitable/walkable_area_suelo_transitable.tscn" id="2_yyh47"]
+[ext_resource type="PackedScene" uid="uid://d4nlv0o0g2048" path="res://game/rooms/herbolaria/props/planta_magica/prop_planta_magica.tscn" id="3_31qot"]
+[ext_resource type="Script" uid="uid://dklwp5uyhr0fx" path="res://game/rooms/herbolaria/walkable_areas/suelo_transitable/walkable_area_suelo_transitable.gd" id="3_g2yhb"]
+[ext_resource type="PackedScene" uid="uid://gw2slx1brpuw" path="res://game/rooms/herbolaria/props/planta_primer_plano/prop_planta_primer_plano.tscn" id="4_foaqt"]
+[ext_resource type="PackedScene" uid="uid://c7fng342qnlfq" path="res://game/rooms/herbolaria/hotspots/salida_dormitorio/hotspot_salida_dormitorio.tscn" id="5_pdd2o"]
+[ext_resource type="Script" uid="uid://ehtp0m1302g7" path="res://game/rooms/herbolaria/props/bg/prop_bg.gd" id="5_yyh47"]
+[ext_resource type="Script" uid="uid://oenhr6u2s37" path="res://game/rooms/herbolaria/props/planta_magica/prop_planta_magica.gd" id="7_g2yhb"]
+[ext_resource type="Script" uid="uid://1eofft6dsfmn" path="res://game/rooms/herbolaria/props/planta_primer_plano/prop_planta_primer_plano.gd" id="9_7m1hj"]
+[ext_resource type="Script" uid="uid://dgwplwj638yti" path="res://game/rooms/herbolaria/hotspots/salida_dormitorio/hotspot_salida_dormitorio.gd" id="11_kyo62"]
+[ext_resource type="PackedScene" uid="uid://bslimpdskcmix" path="res://addons/popochiu/engine/objects/region/popochiu_region.tscn" id="12_depth"]
+
+[node name="RoomHerbolaria" type="Node2D" unique_id=990142585]
+script = ExtResource("1_mkhgt")
+script_name = "Herbolaria"
+width = 1920
+height = 1080
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=230139156]
+
+[node name="SueloTransitable" type="Node2D" parent="WalkableAreas" unique_id=63848729 instance=ExtResource("2_yyh47")]
+script = ExtResource("3_g2yhb")
+script_name = "SueloTransitable"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(25, 700, 1895, 700, 1910, 1070, 10, 1070)])
+
+[node name="Props" type="Node2D" parent="." unique_id=1091943060]
+
+[node name="Bg" type="Area2D" parent="Props" unique_id=1295476072 instance=ExtResource("2_er6y6")]
+z_index = 0
+position = Vector2(960, 540)
+input_pickable = false
+script = ExtResource("5_yyh47")
+script_name = "Bg"
+description = "Fondo provisional de la Sala de Herbolaria"
+clickable = false
+baseline = -540
+cursor = 1
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="PlantaMagica" type="Area2D" parent="Props" unique_id=1458767338 instance=ExtResource("3_31qot")]
+position = Vector2(1030, 742)
+script = ExtResource("7_g2yhb")
+script_name = "PlantaMagica"
+description = "Planta luminosa de la Academia"
+cursor = 1
+interaction_polygon = PackedVector2Array(-95, -122.5, 95, -122.5, 95, 122.5, -95, 122.5)
+interaction_polygon_position = Vector2(0, -280)
+
+[node name="PlantaPrimerPlano" type="Area2D" parent="Props" unique_id=321603708 instance=ExtResource("4_foaqt")]
+position = Vector2(1630, 1000)
+input_pickable = false
+script = ExtResource("9_7m1hj")
+script_name = "PlantaPrimerPlano"
+description = "Planta decorativa provisional"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array(-95, -122.5, 95, -122.5, 95, 122.5, -95, 122.5)
+interaction_polygon_position = Vector2(0, -280)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=2103311892]
+
+[node name="SalidaDormitorio" type="Area2D" parent="Hotspots" unique_id=1046983305 instance=ExtResource("5_pdd2o")]
+position = Vector2(135, 520)
+script = ExtResource("11_kyo62")
+script_name = "SalidaDormitorio"
+description = "Volver al Dormitorio de la Academia"
+walk_to_point = Vector2(205, 380)
+cursor = 1
+interaction_polygon = PackedVector2Array(-105, -185, 105, -185, 105, 185, -105, 185)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1578685933]
+
+[node name="DepthScaling" parent="Regions" instance=ExtResource("12_depth")]
+script_name = "DepthScaling"
+description = "Escala de profundidad"
+scaling = true
+scale_top = 0.82
+interaction_polygon = PackedVector2Array(25, 700, 1895, 700, 1910, 1070, 10, 1070)
+
+[node name="Markers" type="Node2D" parent="." unique_id=2046411533]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1112477956]

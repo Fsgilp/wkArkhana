@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://7h43mu4hc33u"]
+
+[ext_resource type="Script" path="res://game/characters/peludo/character_peludo_state.gd" id="1_o12jr"]
+
+[resource]
+resource_name = "Peludo"
+script = ExtResource("1_o12jr")
+script_name = "Peludo"
+scene = "res://game/characters/peludo/character_peludo.tscn"

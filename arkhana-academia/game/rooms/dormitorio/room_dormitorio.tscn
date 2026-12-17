@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dytart1f6ojde"]
+
+[ext_resource type="Script" uid="uid://co3saacu1sh6s" path="res://game/rooms/dormitorio/room_dormitorio.gd" id="1_8nmxk"]
+[ext_resource type="PackedScene" uid="uid://brfdohwaf0ekn" path="res://game/rooms/dormitorio/props/bg/prop_bg.tscn" id="2_bah36"]
+[ext_resource type="PackedScene" uid="uid://dry0qlxgxd8j2" path="res://game/rooms/dormitorio/walkable_areas/suelo_transitable/walkable_area_suelo_transitable.tscn" id="2_i5rfk"]
+[ext_resource type="PackedScene" uid="uid://fss74lpdblxn" path="res://game/rooms/dormitorio/props/planta_primer_plano/prop_planta_primer_plano.tscn" id="3_4i03n"]
+[ext_resource type="Script" uid="uid://b0i11dns4jlm1" path="res://game/rooms/dormitorio/walkable_areas/suelo_transitable/walkable_area_suelo_transitable.gd" id="3_xycbo"]
+[ext_resource type="PackedScene" uid="uid://cwxywxhom4e5g" path="res://game/rooms/dormitorio/hotspots/pista_runas/hotspot_pista_runas.tscn" id="4_vygph"]
+[ext_resource type="Script" uid="uid://cu2h1b1h72sjv" path="res://game/rooms/dormitorio/props/bg/prop_bg.gd" id="5_i5rfk"]
+[ext_resource type="PackedScene" uid="uid://bn7ly1f3xrmkb" path="res://game/rooms/dormitorio/hotspots/runa_sol/hotspot_runa_sol.tscn" id="5_iedku"]
+[ext_resource type="PackedScene" uid="uid://dqy670goavgmo" path="res://game/rooms/dormitorio/hotspots/runa_hoja/hotspot_runa_hoja.tscn" id="6_m4qux"]
+[ext_resource type="PackedScene" uid="uid://cxn5afqer874j" path="res://game/rooms/dormitorio/hotspots/runa_luna/hotspot_runa_luna.tscn" id="7_ri8jj"]
+[ext_resource type="Script" uid="uid://udmd6wcb8tvk" path="res://game/rooms/dormitorio/props/planta_primer_plano/prop_planta_primer_plano.gd" id="7_xycbo"]
+[ext_resource type="PackedScene" uid="uid://bspluf7wee5nw" path="res://game/rooms/dormitorio/props/llave_dormitorio/prop_llave_dormitorio.tscn" id="8_lh6wn"]
+[ext_resource type="PackedScene" uid="uid://dsi4titvg80nm" path="res://game/rooms/dormitorio/hotspots/puerta_herbolaria/hotspot_puerta_herbolaria.tscn" id="8_oilic"]
+[ext_resource type="PackedScene" uid="uid://libfy2gmv3gw" path="res://game/characters/peludo/character_peludo.tscn" id="9_4gy6s"]
+[ext_resource type="Script" uid="uid://4wc8px2us0qa" path="res://game/rooms/dormitorio/hotspots/pista_runas/hotspot_pista_runas.gd" id="9_lh6wn"]
+[ext_resource type="Script" path="res://game/rooms/dormitorio/props/llave_dormitorio/prop_llave_dormitorio.gd" id="9_synje"]
+[ext_resource type="Script" uid="uid://c21smsesh4ni8" path="res://game/characters/peludo/character_peludo.gd" id="10_0kf7h"]
+[ext_resource type="Script" uid="uid://brpag0fjecgcn" path="res://game/rooms/dormitorio/hotspots/runa_sol/hotspot_runa_sol.gd" id="11_synje"]
+[ext_resource type="Script" uid="uid://ymqrguh434p1" path="res://game/rooms/dormitorio/hotspots/runa_hoja/hotspot_runa_hoja.gd" id="13_1tm5w"]
+[ext_resource type="Script" uid="uid://b7fnevwil38ug" path="res://game/rooms/dormitorio/hotspots/runa_luna/hotspot_runa_luna.gd" id="15_257jq"]
+[ext_resource type="Script" uid="uid://ck12e1gtehwnv" path="res://game/rooms/dormitorio/hotspots/puerta_herbolaria/hotspot_puerta_herbolaria.gd" id="17_jlsnm"]
+[ext_resource type="PackedScene" uid="uid://bslimpdskcmix" path="res://addons/popochiu/engine/objects/region/popochiu_region.tscn" id="18_depth"]
+
+[node name="RoomDormitorio" type="Node2D" unique_id=1639178517]
+script = ExtResource("1_8nmxk")
+script_name = "Dormitorio"
+width = 1920
+height = 1080
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=885268979]
+
+[node name="SueloTransitable" type="Node2D" parent="WalkableAreas" unique_id=735349379 instance=ExtResource("2_i5rfk")]
+script = ExtResource("3_xycbo")
+script_name = "SueloTransitable"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(35, 700, 1885, 700, 1905, 1070, 15, 1070)])
+
+[node name="Props" type="Node2D" parent="." unique_id=1759367045]
+
+[node name="Bg" type="Area2D" parent="Props" unique_id=212008393 instance=ExtResource("2_bah36")]
+z_index = 0
+position = Vector2(960, 540)
+input_pickable = false
+script = ExtResource("5_i5rfk")
+script_name = "Bg"
+description = "Fondo provisional del dormitorio"
+clickable = false
+baseline = -540
+cursor = 1
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="PlantaPrimerPlano" type="Area2D" parent="Props" unique_id=1236684778 instance=ExtResource("3_4i03n")]
+position = Vector2(1780, 980)
+input_pickable = false
+script = ExtResource("7_xycbo")
+script_name = "PlantaPrimerPlano"
+description = "Planta decorativa provisional"
+clickable = false
+cursor = 1
+interaction_polygon = PackedVector2Array(-95, -122.5, 95, -122.5, 95, 122.5, -95, 122.5)
+interaction_polygon_position = Vector2(0, -280)
+
+[node name="LlaveDormitorio" type="Area2D" parent="Props" unique_id=396937755 instance=ExtResource("8_lh6wn")]
+position = Vector2(670, 625)
+scale = Vector2(0.35, 0.35)
+script = ExtResource("9_synje")
+link_to_item = "LlaveHerbolaria"
+script_name = "LlaveDormitorio"
+description = "Llave ornamentada"
+walk_to_point = Vector2(0, 557)
+cursor = 1
+interaction_polygon = PackedVector2Array(-110, -80, 110, -80, 110, 80, -110, 80)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1826731624]
+
+[node name="PistaRunas" type="Area2D" parent="Hotspots" unique_id=2107151788 instance=ExtResource("4_vygph")]
+position = Vector2(960, 292)
+script = ExtResource("9_lh6wn")
+script_name = "PistaRunas"
+description = "Libro con una pista sobre las runas"
+walk_to_point = Vector2(10, 533)
+cursor = 1
+interaction_polygon = PackedVector2Array(-115, -85, 115, -85, 115, 85, -115, 85)
+
+[node name="RunaSol" type="Area2D" parent="Hotspots" unique_id=5726404 instance=ExtResource("5_iedku")]
+position = Vector2(874, 496)
+script = ExtResource("11_synje")
+script_name = "RunaSol"
+description = "Runa del sol"
+walk_to_point = Vector2(76, 329)
+cursor = 1
+interaction_polygon = PackedVector2Array(-31, -39, 31, -39, 31, 39, -31, 39)
+
+[node name="RunaHoja" type="Area2D" parent="Hotspots" unique_id=345321435 instance=ExtResource("6_m4qux")]
+position = Vector2(978, 496)
+script = ExtResource("13_1tm5w")
+script_name = "RunaHoja"
+description = "Runa de la hoja"
+walk_to_point = Vector2(-28, 329)
+cursor = 1
+interaction_polygon = PackedVector2Array(-31, -39, 31, -39, 31, 39, -31, 39)
+
+[node name="RunaLuna" type="Area2D" parent="Hotspots" unique_id=875363639 instance=ExtResource("7_ri8jj")]
+position = Vector2(1068, 496)
+script = ExtResource("15_257jq")
+script_name = "RunaLuna"
+description = "Runa de la luna"
+walk_to_point = Vector2(-118, 329)
+cursor = 1
+interaction_polygon = PackedVector2Array(-31, -39, 31, -39, 31, 39, -31, 39)
+
+[node name="PuertaHerbolaria" type="Area2D" parent="Hotspots" unique_id=1264962393 instance=ExtResource("8_oilic")]
+position = Vector2(1400, 430)
+script = ExtResource("17_jlsnm")
+script_name = "PuertaHerbolaria"
+description = "Puerta cerrada hacia la Sala de Herbolaria"
+walk_to_point = Vector2(110, 470)
+cursor = 1
+interaction_polygon = PackedVector2Array(-215, -275, 215, -275, 215, 275, -215, 275)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1892625486]
+
+[node name="DepthScaling" parent="Regions" instance=ExtResource("18_depth")]
+script_name = "DepthScaling"
+description = "Escala de profundidad"
+scaling = true
+scale_top = 0.82
+interaction_polygon = PackedVector2Array(35, 700, 1885, 700, 1905, 1070, 15, 1070)
+
+[node name="Markers" type="Node2D" parent="." unique_id=1490162797]
+
+[node name="Characters" type="Node2D" parent="." unique_id=475379718]
+
+[node name="CharacterPeludo" type="Area2D" parent="Characters" unique_id=2001847477 instance=ExtResource("9_4gy6s")]
+position = Vector2(1510, 850)
+script = ExtResource("10_0kf7h")
+walk_speed = 280.0
+script_name = "Peludo"
+description = "Peludo"
+cursor = 8
+interaction_polygon = PackedVector2Array()
+metadata/EDITOR_TMP_COPY_OF = "Peludo"

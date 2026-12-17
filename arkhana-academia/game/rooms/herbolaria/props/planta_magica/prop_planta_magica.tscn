@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d4nlv0o0g2048"]
+
+[ext_resource type="Script" uid="uid://oenhr6u2s37" path="res://game/rooms/herbolaria/props/planta_magica/prop_planta_magica.gd" id="1_4wdmb"]
+[ext_resource type="Texture2D" uid="uid://dbawuve8515l7" path="res://assets/provisional/plant_foreground.svg" id="2_ew6rb"]
+
+[node name="PlantaMagica" type="Area2D" unique_id=1458767338]
+position = Vector2(1030, 742)
+script = ExtResource("1_4wdmb")
+texture = ExtResource("2_ew6rb")
+script_name = "PlantaMagica"
+description = "Planta luminosa de la Academia"
+cursor = 1
+interaction_polygon = PackedVector2Array(-95, -122.5, 95, -122.5, 95, 122.5, -95, 122.5)
+interaction_polygon_position = Vector2(0, -280)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=69988302]
+texture_filter = 1
+position = Vector2(0, -280)
+texture = ExtResource("2_ew6rb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1857148868]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=281564190]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=614370388]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

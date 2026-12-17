@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cwxywxhom4e5g"]
+
+[ext_resource type="Script" uid="uid://4wc8px2us0qa" path="res://game/rooms/dormitorio/hotspots/pista_runas/hotspot_pista_runas.gd" id="1_or2t8"]
+
+[node name="PistaRunas" type="Area2D" unique_id=2107151788]
+position = Vector2(960, 292)
+script = ExtResource("1_or2t8")
+script_name = "PistaRunas"
+description = "Libro con una pista sobre las runas"
+walk_to_point = Vector2(10, 533)
+cursor = 1
+interaction_polygon = PackedVector2Array(-115, -85, 115, -85, 115, 85, -115, 85)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=626183697]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

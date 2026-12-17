@@ -1,0 +1,348 @@
+# Estado de implementación
+
+Última actualización: 2026-12-17.
+
+## Resumen
+
+**P0 técnico existente; UI0 implementado con aceptación visual pendiente; VS0
+auditado parcialmente.** El menú V2 nativo es la escena de entrada y permite
+iniciar P0 desde Dormitorio. Las regresiones headless UI0 y P0 pasan. El cierre
+headless conserva avisos/errores de recursos/RID. GDD V3 sustituye a V2 como
+diseño funcional vigente. No se añadió un motor paralelo ni se inició VS1.
+
+El P0 añade jornada, presupuesto de tres visitas, mapa/selector, descanso y
+persistencia del calendario, conservando el recorrido previo entre Dormitorio y
+Herbolaria. La prueba headless permanente pasa; al cerrar Godot siguen
+apareciendo avisos de recursos/RID pendientes de liberar. No se afirma que el
+juego esté validado visualmente, terminado comercialmente ni que la historia
+sea canon.
+
+## Implementado
+
+- Proyecto separado en `arkhana-academia`; no se modificó la aplicación Java ni
+  otros proyectos existentes del workspace.
+- Dormitorio y Sala de Herbolaria como Rooms de Popochiu con fondos SVG
+  provisionales y polígonos de navegación.
+- Aren controlable por point-and-click y Peludo como personaje interactivo.
+- Fondos y props con sus texturas configuradas también en la propiedad exportada
+  `PopochiuProp.texture`; sin ella, el setter del addon dejaba vacíos los
+  `Sprite2D` al iniciar.
+- Y-sort nativo de Popochiu, polígonos de pie/escala y regiones de profundidad
+  que interpolan el tamaño del personaje; las plantas de primer plano pueden
+  ocluir personajes.
+- Diálogo de Peludo con opciones ramificadas; los subtítulos usan
+  `PopochiuCharacter.say()`.
+- Nota con pista, recogida idempotente de la llave, selección mediante la GUI
+  nativa de nueve verbos y uso de la llave sobre la puerta.
+- Acertijo Sol → Hoja → Luna: la secuencia errónea se reinicia; la llave no se
+  consume hasta que se cumplen ambos requisitos; el acceso abre la segunda sala.
+- Interacción final provisional con la planta y hotspot de vuelta al dormitorio.
+- Guardado y carga manuales mediante la GUI/mecanismo de Popochiu. Los flags de
+  progreso son datos serializables del autoload `Globals`.
+- Corrección compatible con el addon sin editarlo: cada recurso de estado de
+  habitación omite `interaction_polygon` de la serialización JSON. La geometría
+  es parte de la escena, y Popochiu 2.2.1 serializaba sus arrays empaquetados
+  anidados como texto, produciendo errores al cargar.
+- Calendario provisional P0 en `DailySchedule`: tres visitas por jornada,
+  periodos Mañana/Mediodía/Tarde, repetición de destino con coste, visita activa
+  entre salas relacionadas, rechazo de una cuarta visita y descanso configurable
+  que regresa al Dormitorio sin cobrar una visita.
+- HUD con jornada y visitas; popup de mapa/selector accesible por botón o tecla
+  M, selector integrado en el HUD, destinos deshabilitados si están bloqueados
+  y acción de descanso.
+- Localización inicial es/en mediante `TranslationServer`, selector en Ajustes
+  y preferencia persistida en `user://settings.cfg`. Incluye los verbos,
+  subtítulos, opciones de diálogo, calendario, descripciones e interacciones de
+  esta fase; no se han grabado voces.
+- Persistencia versionada integrada en `Globals.on_save()`/`on_load()` de
+  Popochiu. La carga valida y normaliza índices enteros serializados como
+  números JSON, y restaura la visita activa sin cobrar de nuevo.
+- Runner headless permanente `tests/p0_regression.gd`, fuera de los autoloads
+  de producción. Aísla sus datos de usuario y elimina el guardado temporal.
+- `DailySchedule` comprueba la existencia de Rooms en el registro de Popochiu;
+  no instancia Rooms desechables solo para validar destinos.
+- GDD V3 es la referencia vigente; V2 se conserva como histórico. El puzle de
+  runas, Aren y Herbolaria del P0 son provisionales/regresión técnica, no canon.
+- Viewport lógico 1920×1080; ventana inicial 1280×720 con escalado canvas-items.
+- Menú principal V2 implementado con controles nativos de Godot, fondo y logo
+  aprobados, diseño adaptativo, efectos ambientales y navegación por
+  teclado/ratón. El menú es la nueva escena principal; `MenuLauncher` conserva
+  la entrada P0 al Dormitorio y carga mediante APIs de Popochiu.
+- Textos del menú en `menu_strings.csv` con traducciones es/en importadas y
+  comprobadas por Godot; créditos y atribuciones se leen de `credits.json`, y
+  el texto de la licencia local se muestra desde el archivo OFL incluido.
+  Opciones de pantalla, idioma y ambiente se gestionan desde el menú y sus
+  preferencias son independientes de las ranuras de guardado.
+- Runner `tests/menu_ui0_regression.gd`: comprueba importación de traducciones,
+  cambio es/en, vistas de opciones/créditos/licencia, contenido editable CSV y
+  JSON, validación de ranuras y lanzamiento de la partida P0 desde el menú.
+- `docs/ASSET_REQUESTS.md` ampliado por categoría y
+  `docs/ASSET_MANIFEST.csv` actualizado con los seis placeholders actuales.
+- README actualizado con ejecución, controles, recorrido y límites.
+
+## Pruebas ejecutadas
+
+| Comprobación | Resultado | Evidencia / alcance |
+|---|---|---|
+| Versión de motor | PASS | `4.7.stable.official.5b4e0cb0f`; ejecutable portable local |
+| Importación headless | PASS con avisos | `Godot --headless --path <proyecto> --editor --import --quit`; código 0, sin errores de script |
+| Inicio headless | PASS con avisos de cierre | La escena principal inicia; al salir hay avisos/errores de recursos `CanvasItem`, navegación y RIDs pendientes de liberar |
+| Texturas y visibilidad de habitaciones/props | PASS headless | La regresión comprueba textura y visibilidad del fondo del Dormitorio y de Herbolaria, el tamaño lógico del fondo del Dormitorio y las texturas de la llave y la planta |
+| Regresión de aventura e interacciones | PASS | `tests/p0_regression.gd` ejecuta la recogida de llave, pista, orden erróneo/correcto de runas, transición, planta, salida y movimiento hacia puntos de interacción dentro de las zonas transitables |
+| Diálogos/subtítulos | PASS headless | El runner completa las líneas requeridas de la interacción; no es una aceptación visual del estilo o legibilidad |
+| Inventario/llave | PASS | Llave añadida una vez, conservada ante requisitos incompletos y consumida al abrir la puerta |
+| Calendario y mapa P0 | PASS headless | Inicio gratuito en Dormitorio, panel de mapa que abre/cierra, destino de Herbolaria deshabilitado hasta desbloquearlo, repetición que consume visita, visita activa entre salas, tres visitas, rechazo de la cuarta y reinicio al descansar |
+| Guardado/carga de visita activa | PASS | Popochiu guarda y restaura día, franja, cupo e identidad del destino activo; slot 4 y directorio de prueba aislados y eliminados |
+| Idiomas del juego | PASS parcial | Traducciones es/en registradas; prueba de cambio en vivo de verbos y botón del mapa. Falta revisión visual/editorial completa de todas las pantallas |
+| Menú principal UI0 | PASS headless | `tests/menu_ui0_regression.gd`: escena y acciones nativas, cambio es/en, recursos de traducción CSV, opciones, créditos/JSON/licencia y transición desde Nueva partida a Dormitorio sin cobrar visita |
+| Texto y créditos editables del menú | PASS headless | Fixtures temporales aislados demuestran lectura de CSV/JSON; se comprueba la licencia OFL incluida. El menú se apoya en recursos importados; no se certifica una build exportada |
+| Nueva partida desde el menú | PASS headless | La prueba llama a `MenuLauncher.launch_new_game()` y confirma Dormitorio activo y contador de visitas intacto |
+| Revisión visual del menú V2 | NOT RUN | Pendiente comprobar composición, foco/teclado, mouse y animaciones a 1920×1080, 1280×720, ventana y pantalla completa frente a la referencia HTML |
+| Profundidad | PASS parcial | Y-sort, polígonos y regiones de profundidad están configurados; oclusión/escala no revisadas en pantalla |
+| Interacción visual con ratón | NOT RUN | No se pudo obtener una captura visual utilizable de la ventana Godot en esta sesión; las llamadas headless no certifican hitboxes percibidos ni presentación |
+| Exportación Windows x64 | NOT RUN | No existe preset `Windows Desktop` ni se validó una build exportada |
+| Voces y arte final | NOT RUN | No hay grabaciones ni assets aprobados; quedan placeholders |
+| Aceptación visual del HUD y de las traducciones | NOT RUN | La regresión comprueba nodos, textos y recursos cargados, pero no sustituye la revisión dentro de una ventana renderizada |
+
+Comando reproducible para la regresión P0 (desde la raíz del proyecto):
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/p0_regression.gd
+```
+
+Comando reproducible para la regresión UI0:
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/menu_ui0_regression.gd
+```
+
+La regresión UI0 finalizó con código 0 y `MENU_UI0_REGRESSION=PASS`. Comprueba
+las traducciones nativas importadas desde CSV y las vistas del menú dentro del
+árbol de escena, y valida el inicio de P0; no sustituye la aceptación visual.
+Ambos runners todavía muestran advertencias/errores de recursos y RIDs al
+cerrar Godot; no se declaran resueltos.
+
+La suite se ejecutó con código de salida 0 y `P0_REGRESSION=PASS`. Usa un
+directorio de usuario único, se niega a sobrescribir un slot preexistente y
+elimina su guardado al terminar. El runner también verifica posiciones globales
+de `walk_to_point` dentro de la navegación. No verifica la apariencia final del
+HUD, el mapa o los textos en una ventana renderizada.
+
+### Avisos conocidos de ejecución
+
+- Popochiu indica que Aseprite no está configurado; no se necesita para estos
+  SVG ni para ejecutar la demo.
+- La importación muestra advertencias de UID de iconos del addon y usa sus rutas
+  de texto como fallback.
+- La regresión sigue terminando con código 0, pero Godot informa RIDs/recursos
+  pendientes al cerrar. Se corrigió una fuente del runner: `R.get_instance()`
+  crea una instancia completa de Room y no era adecuado para comprobar
+  existencia; ahora `DailySchedule` consulta el registro de Popochiu. Los
+  avisos bajaron, pero no desaparecieron.
+- El addon `PopochiuWalkableArea` crea `region_rid_no_obstacles` con
+  `NavigationServer2D.region_create()`. Su `_exit_tree()` libera los mapas, pero
+  no se encontró una liberación explícita de ese RID en el addon. Esto puede
+  explicar los `NavRegion2D` restantes; es una evidencia, no una confirmación de
+  la causa de todos los avisos. El addon permanece intacto.
+- Un inicio/cierre headless normal también produce avisos de recursos y un RID
+  `NavRegion2D`, por lo que no todos los avisos provienen del runner. No se
+  determina aquí su impacto durante una sesión visual.
+
+## Arte y narrativa pendientes
+
+- Todos los seis recursos en `assets/provisional/` son provisionales y deben
+  reemplazarse según `docs/ASSET_REQUESTS.md`.
+- Fondos actuales contienen geometría y etiquetas de demostración; pedir fondos
+  limpios y objetos interactivos en capas independientes.
+- Aren, la escena «La llave secreta», los diálogos y el acertijo son propuestas
+  pendientes de aprobación del autor.
+- El calendario, nombres de franjas, reglas de visita repetida y descanso
+  temprano están marcados como provisionales/configurables; no se fijaron fechas
+  canónicas, equivalencias de meses ni duración de jornada.
+- El soporte de cues de voz está disponible en Popochiu, pero no se grabaron ni
+  generaron voces; tampoco hay música ni efectos finales.
+- No se ha inspeccionado la GUI a 1280×720/1920×1080 con ratón/teclado ni en
+  pantalla completa.
+
+## Próximos pasos
+
+1. Aceptación manual con ratón/teclado a 1920×1080 y ventana reducida: fondo,
+   HUD, selector de idioma, apertura/cierre del mapa, destinos bloqueados,
+   descanso, movimiento, subtítulos, inventario, oclusión y guardado/carga.
+2. Investigar los avisos de cierre del motor con una reproducción mínima y
+   determinar su impacto; no ocultarlos ni atribuirles una causa sin evidencia.
+3. Obtener aprobación de narrativa y recursos; sustituir placeholders y
+   actualizar el manifest/licencias.
+4. Diseñar P1 (progresión/academia) solo tras acordar reglas y datos canónicos;
+   no implementar combate ni fechas oficiales como parte del P0.
+5. Revisar la localización completa y preparar cues de voz tras aprobar el guion.
+6. Crear preset/plantillas Windows coincidentes y probar una exportación limpia.
+
+## Integración del menú principal UI0 — 2026-12-16
+
+### Alcance realizado
+
+- La entrada del proyecto es ahora `game/gui/main_menu/main_menu.tscn`, una
+  escena nativa Godot con los recursos V2 aprobados. `MenuLauncher` abre la sala
+  Dormitorio para una partida nueva o carga una ranura válida usando Popochiu.
+- El menú construye sus cadenas desde `assets/ui/main_menu/data/menu_strings.csv`
+  y registra las traducciones es/en. El archivo CSV también se importa a
+  recursos nativos `Translation` de Godot.
+- Las secciones y entradas de créditos vienen de
+  `assets/ui/main_menu/data/credits.json`; las secciones vacías se omiten, se
+  muestra la atribución de Cormorant Garamond y el usuario puede consultar la
+  licencia OFL local.
+- Las regresiones prueban apertura de opciones, créditos y licencia, recursos
+  de traducción importados, fixtures CSV/JSON editables, compatibilidad de
+  datos de guardado y la transición Nueva partida → Dormitorio. Se corrigió
+  durante la validación un parseo roto en el menú y etiquetas que intentaban
+  traducir una clave vacía.
+
+### Validación UI0
+
+| Comprobación | Resultado |
+|---|---|
+| `Godot --headless --path <proyecto> --script res://tests/menu_ui0_regression.gd` | Código 0, `MENU_UI0_REGRESSION=PASS` |
+| `Godot --headless --path <proyecto> --script res://tests/p0_regression.gd` | Código 0, `P0_REGRESSION=PASS` |
+| Opciones, créditos y licencia local | PASS headless |
+| Traducciones importadas y cambio es/en | PASS headless |
+| Lectura de CSV/JSON editables con fixtures | PASS headless |
+| Lanzamiento de partida nueva a Dormitorio | PASS headless; no consume visita |
+| Revisión visual / comparación con referencia | NOT RUN |
+| Build exportada / inclusión de recursos en export | NOT RUN; no existe exportación validada |
+
+Las ejecuciones headless de ambas regresiones terminan con código 0, pero
+Godot aún emite avisos de `CanvasItem`, `ObjectDB`, navegación, texturas/fuentes
+y recursos pendientes al cerrar. No se atribuye aquí una causa nueva ni se
+declaran resueltos los avisos preexistentes. UI0 no completa ni cierra VS0 y no
+implementa VS1.
+
+### Condiciones pendientes
+
+1. Aceptación manual del menú en 1920×1080 y 1280×720, ventana y pantalla
+   completa; revisar composición, legibilidad, foco, navegación y efectos.
+2. Confirmar visualmente los recorridos de créditos/licencia, opciones,
+   confirmaciones, carga/continuar y retorno con ratón y teclado.
+3. Validar exportación solo cuando exista un preset/plantillas compatibles;
+   no reinstalar componentes ni afirmar que los recursos están empaquetados.
+4. Mantener pendientes de VS0 —aceptación visual P0 y triaje de cierre— antes
+   de considerar condiciones para VS1. VS1 no se inició.
+
+## Corrección de arranque UI0 — 2026-12-17
+
+La captura reportada mostraba la interfaz de verbos/HUD de Popochiu sobre el
+menú y el fondo reducido/desplazado. La GUI de Popochiu puede emitir `shown`
+durante la sala de arranque, y la `Camera2D` transforma cualquier escena
+dibujada en el canvas del mundo. Sin modificar el addon, el menú ahora se
+mantiene en un `CanvasLayer` 20, separado del canvas de cámara y por encima de
+las capas de GUI/transición. La GUI permanece oculta mientras el menú vive;
+`MenuLauncher` la restaura cuando Dormitorio está activo.
+
+| Comprobación | Resultado |
+|---|---|
+| Menú y fondo cubren el viewport activo | PASS en regresión headless |
+| GUI Popochiu permanece oculta al recibir `G.show_interface()` en el menú | PASS en regresión headless |
+| Menú permanece en coordenadas de pantalla por encima de las capas Popochiu | PASS estructural en regresión headless (`CanvasLayer` 20 y rect del viewport) |
+| Nueva partida entra en Dormitorio y restaura la GUI de Popochiu | PASS en regresión headless; visita inicial gratuita |
+| Regresión UI0 | Código 0, `MENU_UI0_REGRESSION=PASS` |
+| Regresión P0 | Código 0, `P0_REGRESSION=PASS` |
+| Arranque de escena principal | Código 0; quedan avisos de recursos/RID al cierre |
+| Inspección visual posterior al arreglo | NOT RUN; las pruebas headless no confirman la presentación final en ventana |
+
+La aceptación visual posterior a este segundo arreglo sigue pendiente. La
+prueba headless no reproduce una captura de ventana y no confirma por sí sola el
+resultado visual. Las comprobaciones VS0 previamente pendientes siguen abiertas;
+no se inició VS1.
+
+## Diálogos adaptables y licencia desplazable — 2026-12-17
+
+La revisión de la vista de licencia encontró que el panel se posicionaba como si
+su anclaje fuera superior izquierdo aunque estaba anclado al centro; esto podía
+desplazarlo fuera del área utilizable. Además, el texto largo no tenía un área
+de scroll externa con una acción Volver fija. Se cambió el panel a anclaje
+superior izquierdo y su colocación ahora se calcula en el centro. Opciones,
+carga, créditos, licencia y confirmaciones comparten cabecera y pie fijos con
+un cuerpo desplazable; rueda del ratón y Page Up/Down/Home/End recorren el
+cuerpo, y Escape actúa incluso si un control de texto tenía foco.
+
+| Comprobación | Resultado |
+|---|---|
+| Panel modal dentro del viewport | PASS en regresión headless |
+| Scroll vertical de texto OFL y rueda sobre el área visible | PASS |
+| Acción Volver permanece visible al desplazarse | PASS |
+| Volver desde licencia y Escape hasta cerrar el modal | PASS |
+| Regresión UI0 | Código 0, `MENU_UI0_REGRESSION=PASS` |
+| Regresión P0 | Código 0, `P0_REGRESSION=PASS` |
+| Inicio headless | Código 0; se mantienen avisos de recursos/RID al cierre |
+| Revisión manual en ventana/resoluciones | Pendiente; no afirmada por pruebas headless |
+
+## Centrado de la cámara de juego — 2026-12-17
+
+La captura de Dormitorio mostraba el fondo en la esquina inferior derecha. La
+causa era que las salas P0 miden exactamente 1920×1080, por lo que la rutina de
+Popochiu que amplía límites para salas grandes no los actualizaba; la cámara
+conservaba los límites retro 320×180 definidos por el addon. En `_on_room_entered`
+de Dormitorio y Herbolaria, cuando la sala coincide con la resolución lógica,
+se restauran los límites de proyecto de la cámara (0,0–1920,1080). No se editó
+Popochiu y las salas de mayor tamaño conservan el comportamiento nativo del
+plugin.
+
+| Comprobación | Resultado |
+|---|---|
+| Límites de cámara Dormitorio | PASS: 0,0–1920,1080 |
+| Límites de cámara Herbolaria | PASS: 0,0–1920,1080 |
+| Regresión P0 completa | Código 0, `P0_REGRESSION=PASS` |
+| Aceptación visual del encuadre | Pendiente; el runner headless no valida la ventana renderizada |
+
+## Auditoría VS0 contra V3 — 2026-12-16
+
+### Entorno y pruebas actuales
+
+- **Godot:** `4.7.stable.official.5b4e0cb0f`, verificado con el ejecutable
+  portable existente. **Popochiu:** `2.2.1`, verificado en
+  `addons/popochiu/plugin.cfg`; addon habilitado en `project.godot`. No se
+  reinstaló nada.
+- **Runner P0:** `Godot_v4.7-stable_win64_console.exe --headless --path
+  <proyecto> --script res://tests/p0_regression.gd`; código 0,
+  `P0_REGRESSION=PASS`. Cubre GUI es/en, mapa bloqueado, fondos, llave, runas,
+  transiciones, visita diaria y guardado/carga aislados.
+- **Inicio de escena:** `Godot_v4.7-stable_win64_console.exe --headless --path
+  <proyecto> --quit-after 10`; código 0. No constituye una prueba visual.
+- **Cierre verbose:** 14 errores `Cannot get path of node as it is not in a
+  scene tree`; además, 13 RIDs `CanvasItem`, 54 instancias `ObjectDB`, 7
+  recursos, 1 `NavRegion2D`, 1 textura, 10 recursos de texto y 1 font siguen
+  referenciados al salir. Los mensajes ocurren durante el cierre, sin un
+  backtrace que identifique la llamada GDScript; impacto durante juego normal
+  no establecido.
+- **Visual:** `NOT RUN`. Computer Use no pudo capturar la ventana de Godot
+  (solo expuso su barra de título). La ejecución de la tarea de VS Code fue
+  interrumpida por actividad del usuario; no se forzó foco ni se declaró
+  aceptación visual.
+- El directorio del proyecto no contiene metadatos Git (`git status` no está
+  disponible); no hay diff de control de versiones para comparar.
+
+### Discrepancias y límites frente a V3
+
+- `DailySchedule` aún es el calendario P0 de dos destinos y contador genérico:
+  no representa los 14 meses, 210 días ordinarios, día Auguste ni meteorología
+  fija especificados en V3. Las franjas actuales son datos técnicos P0, no
+  reglas canónicas.
+- La demo conserva Dormitorio/Herbolaria, Aren y el puzle Sol→Hoja→Luna como
+  fixtures de regresión. V3 los identifica como propuestas; no deben presentarse
+  como asignatura, historia o canon aprobados.
+- El guardado probado cubre la partida P0 y la visita activa; no implementa aún
+  el contrato completo D093 de guardado rápido/automático, perfiles e
+  importación/exportación entre cursos.
+- La vertical slice completa de V3 (pasillo, patio, Pomo, clase, diario,
+  combate, etc.) no está implementada. Es trabajo posterior y queda fuera de
+  VS0; no se inició VS1.
+
+### Puerta para VS1
+
+1. Ejecutar y registrar T02 manualmente a 1280×720 y pantalla completa:
+   escalado, fondos, movimiento/ratón, oclusión, HUD/mapa, subtítulos,
+   localización e inventario/guardado.
+2. Triage de los errores/RID de cierre: reproducir y determinar causa o dejar
+   aceptación explícita del riesgo; no ocultar los avisos.
+3. Mantener el P0 como regresión y definir en VS1 los contratos de perfil,
+   calendario y guardado contra V3, sin convertir fixtures P0 en canon.

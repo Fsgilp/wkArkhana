@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cxn5afqer874j"]
+
+[ext_resource type="Script" uid="uid://b7fnevwil38ug" path="res://game/rooms/dormitorio/hotspots/runa_luna/hotspot_runa_luna.gd" id="1_houpp"]
+
+[node name="RunaLuna" type="Area2D" unique_id=875363639]
+position = Vector2(1068, 496)
+script = ExtResource("1_houpp")
+script_name = "RunaLuna"
+description = "Runa de la luna"
+walk_to_point = Vector2(-118, 329)
+cursor = 1
+interaction_polygon = PackedVector2Array(-31, -39, 31, -39, 31, 39, -31, 39)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=64760589]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

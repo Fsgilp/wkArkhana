@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="560" viewBox="0 0 420 560">
+  <defs>
+    <linearGradient id="pot" x2="0" y2="1">
+      <stop stop-color="#9f6949"/>
+      <stop offset="1" stop-color="#533b45"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="210" cy="538" rx="139" ry="16" fill="#14172a" opacity=".38"/>
+  <path d="M207 395q-9-161-122-232m126 228q13-195 144-267m-149 265q-95-184-177-135m177 134q94-150 165-121m-166 120q-15-218 13-330" fill="none" stroke="#668b57" stroke-width="14" stroke-linecap="round"/>
+  <path d="M85 169q-59-53-78-13 27 72 107 81 20-27-29-68zm130-87q-44-68-73-37 1 81 75 107 29-17-2-70zm85 74q41-72 76-51 11 77-54 119-35-11-22-68zm-207 94q-77-29-94 12 43 59 119 50 17-28-25-62zm204 13q69-48 96-13-24 72-101 82-27-21 5-69zm-95-87q-58-53-82-17 22 74 94 87 27-20-12-70z" fill="#93b867" stroke="#3b684f" stroke-width="6"/>
+  <path d="M191 397q16-49 40-45 21 45-18 80-31 4-22-35z" fill="#bad37b" stroke="#5c8b59" stroke-width="6"/>
+  <path d="M108 386q-14 42-7 81l25 64h168l27-64q8-40-7-81-103 29-206 0z" fill="url(#pot)" stroke="#392e3c" stroke-width="10"/>
+  <path d="M99 398q110 37 220 0" fill="none" stroke="#d0a16c" stroke-width="13"/>
+  <path d="M141 452h138" stroke="#c48b5d" stroke-width="6" opacity=".7"/>
+</svg>

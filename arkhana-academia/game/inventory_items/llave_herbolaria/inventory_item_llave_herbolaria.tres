@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://c4gdbmqjo386k"]
+
+[ext_resource type="Script" path="res://game/inventory_items/llave_herbolaria/inventory_item_llave_herbolaria_state.gd" id="1_mt55q"]
+
+[resource]
+resource_name = "LlaveHerbolaria"
+script = ExtResource("1_mt55q")
+script_name = "LlaveHerbolaria"
+scene = "res://game/inventory_items/llave_herbolaria/inventory_item_llave_herbolaria.tscn"

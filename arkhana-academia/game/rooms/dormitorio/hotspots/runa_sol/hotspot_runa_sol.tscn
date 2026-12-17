@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bn7ly1f3xrmkb"]
+
+[ext_resource type="Script" uid="uid://brpag0fjecgcn" path="res://game/rooms/dormitorio/hotspots/runa_sol/hotspot_runa_sol.gd" id="1_pod1p"]
+
+[node name="RunaSol" type="Area2D" unique_id=5726404]
+position = Vector2(874, 496)
+script = ExtResource("1_pod1p")
+script_name = "RunaSol"
+description = "Runa del sol"
+walk_to_point = Vector2(76, 329)
+cursor = 1
+interaction_polygon = PackedVector2Array(-31, -39, 31, -39, 31, 39, -31, 39)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1242757298]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

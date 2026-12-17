@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://brfdohwaf0ekn"]
+
+[ext_resource type="Script" uid="uid://cu2h1b1h72sjv" path="res://game/rooms/dormitorio/props/bg/prop_bg.gd" id="1_3oekj"]
+[ext_resource type="Texture2D" uid="uid://ckoleq1713pqy" path="res://assets/provisional/dormitory_background.svg" id="2_6knvg"]
+
+[node name="Bg" type="Area2D" unique_id=212008393]
+z_index = 0
+position = Vector2(960, 540)
+input_pickable = false
+script = ExtResource("1_3oekj")
+texture = ExtResource("2_6knvg")
+script_name = "Bg"
+description = "Fondo provisional del dormitorio"
+clickable = false
+baseline = -540
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1135377729]
+texture_filter = 1
+texture = ExtResource("2_6knvg")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1001022252]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1153769942]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=289514623]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

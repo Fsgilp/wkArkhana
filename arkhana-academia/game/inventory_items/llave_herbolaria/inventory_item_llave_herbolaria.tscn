@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dp5hacswc64db"]
+
+[ext_resource type="Script" path="res://game/inventory_items/llave_herbolaria/inventory_item_llave_herbolaria.gd" id="1_5ttin"]
+[ext_resource type="Texture2D" uid="uid://dk2r72p8xdw18" path="res://assets/provisional/key_icon.svg" id="2_key_icon"]
+
+[node name="ItemLlaveHerbolaria" type="TextureRect" unique_id=768266714]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_5ttin")
+script_name = "LlaveHerbolaria"
+description = "Llave Herbolaria"
+texture = ExtResource("2_key_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1882368032]
