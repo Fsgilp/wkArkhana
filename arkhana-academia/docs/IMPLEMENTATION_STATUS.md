@@ -4,11 +4,12 @@
 
 ## Resumen
 
-**P0 técnico existente; UI0 implementado con aceptación visual pendiente; VS0
-auditado parcialmente.** El menú V2 nativo es la escena de entrada y permite
-iniciar P0 desde Dormitorio. Las regresiones headless UI0 y P0 pasan. El cierre
-headless conserva avisos/errores de recursos/RID. GDD V3 sustituye a V2 como
-diseño funcional vigente. No se añadió un motor paralelo ni se inició VS1.
+**P0 técnico existente; UI0 implementado y UI-DEATH integrado como vista de
+prueba, ambos con aceptación visual pendiente; VS0 auditado parcialmente.** El
+menú V2 nativo es la escena de entrada y permite iniciar P0 desde Dormitorio.
+Las regresiones headless UI0, P0 y UI-DEATH pasan. El cierre headless conserva
+avisos/errores de recursos/RID. GDD V3 sustituye a V2 como diseño funcional
+vigente. No se añadió un motor paralelo ni se inició VS1.
 
 El P0 añade jornada, presupuesto de tres visitas, mapa/selector, descanso y
 persistencia del calendario, conservando el recorrido previo entre Dormitorio y
@@ -346,3 +347,57 @@ plugin.
    aceptación explícita del riesgo; no ocultar los avisos.
 3. Mantener el P0 como regresión y definir en VS1 los contratos de perfil,
    calendario y guardado contra V3, sin convertir fixtures P0 en canon.
+
+## Integración UI-DEATH — 2026-12-17
+
+Se integró la propuesta aprobada como una escena nativa e independiente. La
+escena principal sigue siendo el menú UI0 y no existe aún un evento oficial de
+muerte conectado; no se alteraron reglas, estado P0 ni guardados al mostrar la
+pantalla. Para la prueba visual, abrir
+`game/gui/death_screen/death_screen_preview.tscn` en Godot y ejecutar la escena
+actual (F6).
+
+### Recursos e implementación
+
+- Ilustración de la propuesta copiada sin recomprimir a
+  `assets/ui/death_screen/segador_trigal.jpg` (1672×941, JPEG).
+- Traducciones editables ES/EN en
+  `assets/ui/death_screen/data/death_strings.csv`, cargadas por el helper
+  compartido `GameLocale.register_csv_translations`; Cormorant Garamond y la
+  paleta se reutilizan desde los recursos/tema de UI0, sin duplicar la fuente.
+- La escena combina un lienzo a pantalla completa, velo de aparición, zoom
+  ambiental, resplandor de ojos, dos capas de niebla shader y 48 partículas
+  ligeras. Los controles de repetición, movimiento y pantalla completa son
+  propios de esta escena; el movimiento y pantalla completa leen/actualizan las
+  preferencias ya existentes de UI0. El inicio de la animación se difiere hasta
+  que Godot aplica el tamaño final del viewport para evitar el ajuste inicial
+  de la ilustración.
+- Cargar vuelve al menú y abre su selector real de ranuras de Popochiu/UI0. Si
+  no hay una ranura compatible muestra el aviso traducible de UI-DEATH. Volver
+  regresa al menú normal. Ninguna acción elimina o sobrescribe una partida.
+
+| Comprobación | Resultado |
+|---|---|
+| Importación de recursos y escaneo del proyecto | Código 0; JPEG/CSV importados; avisos UID/Aseprite de Popochiu ya conocidos |
+| Escena, capa, ilustración y tipografía | PASS en regresión headless |
+| Traducciones de muerte ES/EN y aviso de guardados incompatibles | PASS en regresión headless |
+| Preferencia UI0 de movimiento reducido | PASS estructural: niebla, partículas y zoom quedan desactivados |
+| Inicio de animación tras aplicar layout | PASS en regresión headless; la apariencia en ventana debe confirmarse manualmente |
+| Cargar → selector UI0; volver → menú UI0 | PASS en regresión headless; no se carga ni modifica una ranura |
+| Inicio headless normal | Código 0; `project.godot` sigue apuntando al menú UI0 |
+| Regresión UI-DEATH | Código 0, `DEATH_SCREEN_REGRESSION=PASS` |
+| Regresión UI0 | Código 0, `MENU_UI0_REGRESSION=PASS` |
+| Regresión P0 | Código 0, `P0_REGRESSION=PASS` |
+| Comparación visual con HTML a 1920×1080 y 1280×720 | NOT RUN; las regresiones headless no validan composición renderizada |
+| Evento oficial de muerte y conexión a reglas de juego | No implementado; fuera del alcance autorizado |
+
+Comando para repetir UI-DEATH:
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/death_screen_regression.gd
+```
+
+La importación y los tres runners aún producen algunos avisos/errores de RID,
+ObjectDB y recursos pendientes al cerrar, como las regresiones existentes. No
+se investigaron ni atribuyeron a esta integración. La revisión manual en una
+ventana gráfica sigue pendiente; no se declara fidelidad visual aceptada.

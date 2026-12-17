@@ -41,3 +41,18 @@ fixtures temporales y no requiere borrar ni sobrescribir ranuras personales.
 Es una prueba lógica headless; no valida composición, animación ni legibilidad
 visual. Los resultados y pendientes están en
 [`../docs/IMPLEMENTATION_STATUS.md`](../docs/IMPLEMENTATION_STATUS.md).
+
+## Regresión de la pantalla UI-DEATH
+
+Desde la raíz del proyecto, ejecuta:
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/death_screen_regression.gd
+```
+
+Comprueba carga de la escena y la ilustración, fuente y textos ES/EN, preferencia
+de movimiento reducido de UI0, apertura del selector real de ranuras y retorno
+al menú. No carga, borra ni sobrescribe partidas. Es una regresión headless y
+no confirma la composición visual. Para verla en Godot, abre
+`game/gui/death_screen/death_screen_preview.tscn` y ejecuta la escena actual
+con F6; no está conectada a un evento oficial de muerte.

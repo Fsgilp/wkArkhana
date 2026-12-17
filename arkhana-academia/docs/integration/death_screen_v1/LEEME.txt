@@ -1,0 +1,11 @@
+ARKHANA — EL SEGADOR | PANTALLA DE MUERTE V1
+
+Extrae todos los archivos del ZIP y abre ARKHANA_PANTALLA_MUERTE_V1.html en Chrome o Edge. No necesita Internet.
+
+Contiene la ilustración original propuesta, con efecto de aparición, movimiento de cámara, niebla, partículas de viento y resplandor de los ojos; botones de demostración y controles de pausa y pantalla completa. El personaje y el trigo pertenecen a la pintura base: no hay animación esquelética ni deformación independiente. No hay música ni guardados reales en el HTML.
+
+El diseño del Segador como entidad sobrenatural sin clan especificado es una propuesta para aprobación del autor. No establece poderes, origen ni relación oficial con Chronos, Auguste u otros Grandes Arkhanos.
+
+El archivo death_strings.csv está destinado a la futura localización del menú Godot. Los textos del HTML de revisión son una maqueta independiente.
+
+La fuente Cormorant Garamond se reutiliza del menú V2, bajo SIL OFL 1.1; licencia incluida.

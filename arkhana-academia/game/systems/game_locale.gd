@@ -165,6 +165,53 @@ func set_locale(locale: String) -> void:
 		push_error("Could not save language settings: %s" % error_string(error))
 
 
+func register_csv_translations(path: String, description: String) -> bool:
+	if not FileAccess.file_exists(path):
+		push_error("%s localization CSV is missing: %s" % [description, path])
+		return false
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		push_error(
+			"Could not open %s localization CSV: %s"
+			% [description, error_string(FileAccess.get_open_error())]
+		)
+		return false
+	var header := file.get_csv_line()
+	if header.size() < 3 or header[0] != "keys" or header[1] != "es" or header[2] != "en":
+		push_error("%s localization CSV must have keys, es and en columns." % description)
+		file.close()
+		return false
+
+	var translations := {"es": Translation.new(), "en": Translation.new()}
+	translations["es"].locale = "es"
+	translations["en"].locale = "en"
+	var seen_keys: Dictionary = {}
+	var line_number := 1
+	while not file.eof_reached():
+		line_number += 1
+		var row := file.get_csv_line()
+		if row.is_empty() or row.size() == 1 and row[0].is_empty():
+			continue
+		if row.size() != 3 or row[0].is_empty():
+			push_error("%s localization CSV has an invalid row at line %d." % [description, line_number])
+			file.close()
+			return false
+		if seen_keys.has(row[0]):
+			push_error("%s localization CSV has duplicate key: %s" % [description, row[0]])
+			file.close()
+			return false
+		seen_keys[row[0]] = true
+		if not row[1].is_empty():
+			translations["es"].add_message(row[0], row[1])
+		if not row[2].is_empty():
+			translations["en"].add_message(row[0], row[2])
+	file.close()
+
+	TranslationServer.add_translation(translations["es"])
+	TranslationServer.add_translation(translations["en"])
+	return true
+
+
 func _apply_locale(locale: String) -> void:
 	current_locale = locale
 	TranslationServer.set_locale(locale)

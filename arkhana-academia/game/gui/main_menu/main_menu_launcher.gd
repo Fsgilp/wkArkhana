@@ -32,12 +32,13 @@ func launch_new_game() -> void:
 	launch_failed.emit("MENU_LOAD_ERROR")
 
 
-func load_saved_game(slot: int) -> void:
+func load_saved_game(slot: int, from_death_recovery := false) -> void:
+	var load_error_key := "DEATH_LOAD_ERROR" if from_death_recovery else "MENU_LOAD_ERROR"
 	G.hide_interface()
 	var error := get_tree().change_scene_to_file(P0_ENTRY_SCENE)
 	if error != OK:
 		push_error("Could not open the P0 entry scene for loading: %s" % error_string(error))
-		launch_failed.emit("MENU_LOAD_ERROR")
+		launch_failed.emit(load_error_key)
 		return
 
 	for _frame in ROOM_READY_FRAME_LIMIT:
@@ -48,7 +49,7 @@ func load_saved_game(slot: int) -> void:
 	if not E.in_room or not is_instance_valid(R.current):
 		push_error("Popochiu did not finish initializing the P0 entry room.")
 		await _return_to_menu()
-		launch_failed.emit("MENU_LOAD_ERROR")
+		launch_failed.emit(load_error_key)
 		return
 
 	var load_finished := false
@@ -67,7 +68,19 @@ func load_saved_game(slot: int) -> void:
 		E.game_loaded.disconnect(on_game_loaded)
 	push_error("Popochiu did not finish loading save slot %d." % slot)
 	await _return_to_menu()
-	launch_failed.emit("MENU_LOAD_ERROR")
+	launch_failed.emit(load_error_key)
+
+
+func return_to_menu(open_load_view := false) -> void:
+	await _return_to_menu()
+	if not open_load_view:
+		return
+
+	var menu := get_tree().current_scene.find_child("MainMenu", true, false)
+	if menu == null:
+		push_error("Main menu loaded without its MainMenu control.")
+		return
+	menu.call("open_load_view", true)
 
 
 func _return_to_menu() -> void:

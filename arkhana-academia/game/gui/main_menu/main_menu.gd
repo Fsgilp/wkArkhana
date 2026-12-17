@@ -28,6 +28,7 @@ var _focused_before_view: Control
 var _ambience_motion := true
 var _ambience := "sunset"
 var _strings_loaded := false
+var _death_recovery_load := false
 var _keep_popochiu_gui_hidden := true
 var _background: TextureRect
 var _vignette: ColorRect
@@ -137,44 +138,7 @@ func _load_menu_translations(path: String) -> void:
 			return
 		push_error("Menu localization CSV and imported translations are missing: " + path)
 		return
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		push_error("Could not open menu localization CSV: " + error_string(FileAccess.get_open_error()))
-		return
-	var header := file.get_csv_line()
-	if header.size() < 3 or header[0] != "keys" or header[1] != "es" or header[2] != "en":
-		push_error("Menu localization CSV must have keys, es and en columns.")
-		file.close()
-		return
-
-	var translations := {"es": Translation.new(), "en": Translation.new()}
-	translations["es"].locale = "es"
-	translations["en"].locale = "en"
-	var seen_keys: Dictionary = {}
-	var line_number := 1
-	while not file.eof_reached():
-		line_number += 1
-		var row := file.get_csv_line()
-		if row.is_empty() or row.size() == 1 and row[0].is_empty():
-			continue
-		if row.size() != 3 or row[0].is_empty():
-			push_error("Invalid menu localization row at CSV line %d." % line_number)
-			file.close()
-			return
-		if seen_keys.has(row[0]):
-			push_error("Duplicate menu localization key: " + row[0])
-			file.close()
-			return
-		seen_keys[row[0]] = true
-		if not row[1].is_empty():
-			translations["es"].add_message(row[0], row[1])
-		if not row[2].is_empty():
-			translations["en"].add_message(row[0], row[2])
-	file.close()
-
-	TranslationServer.add_translation(translations["es"])
-	TranslationServer.add_translation(translations["en"])
-	_strings_loaded = true
+	_strings_loaded = GameLocale.register_csv_translations(path, "Menu")
 
 
 func _load_imported_menu_translations() -> bool:
@@ -747,6 +711,13 @@ func _on_continue() -> void:
 func _on_load_game() -> void:
 	if _save_records.is_empty():
 		return
+	_death_recovery_load = false
+	_open_view("load")
+
+
+func open_load_view(from_death_recovery := false) -> void:
+	_death_recovery_load = from_death_recovery
+	_refresh_saves()
 	_open_view("load")
 
 
@@ -779,6 +750,8 @@ func _close_view() -> void:
 	if _current_view == "license":
 		_open_view(_license_return_view)
 		return
+	if _current_view == "load":
+		_death_recovery_load = false
 	_current_view = ""
 	_overlay.visible = false
 	if is_instance_valid(_focused_before_view):
@@ -958,6 +931,13 @@ func _save_and_close_options() -> void:
 func _render_load_slots() -> void:
 	_add_panel_title("MENU_LOAD_GAME")
 	_refresh_saves()
+	var no_compatible_death_save := _death_recovery_load and _latest_valid_slot() == 0
+	if no_compatible_death_save:
+		var no_saves := _new_label(
+			"DEATH_NO_SAVES", 18, _theme_color("text", Color("#F5EEDE"))
+		)
+		no_saves.name = "DEATH_NO_SAVES"
+		_dialog_content.add_child(no_saves)
 	for slot in SLOT_IDS:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 16)
@@ -986,8 +966,11 @@ func _render_load_slots() -> void:
 				button.tooltip_text = _csv_text("MENU_SAVE_INCOMPATIBLE")
 		else:
 			button.disabled = true
-			detail.text = _csv_text("MENU_NO_SAVES")
-			button.tooltip_text = _csv_text("MENU_NO_SAVES")
+			var empty_slot_key := (
+				"DEATH_NO_SAVES" if no_compatible_death_save else "MENU_NO_SAVES"
+			)
+			detail.text = _csv_text(empty_slot_key)
+			button.tooltip_text = _csv_text(empty_slot_key)
 		row.add_child(button)
 		row.add_child(detail)
 		_dialog_content.add_child(row)
@@ -1002,7 +985,7 @@ func _launch_saved_game(slot: int) -> void:
 	_release_popochiu_gui()
 	_current_view = ""
 	_overlay.visible = false
-	MenuLauncher.load_saved_game(slot)
+	MenuLauncher.load_saved_game(slot, _death_recovery_load)
 
 
 func _render_credits() -> void:

@@ -8,9 +8,11 @@ de trabajo; no se genera automáticamente mientras los archivos cambian.
 ## Estado actual
 
 UI0 integra el menú principal nativo V2 como entrada del proyecto; P0 sigue
-accesible desde Nueva partida. Las regresiones UI0 y P0 pasan en headless, pero
-la aceptación visual del menú sigue pendiente. GDD V3 es la referencia actual;
-el detalle está en [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
+accesible desde Nueva partida. UI-DEATH está integrado como escena de prueba
+aislada, sin evento de muerte oficial ni cambios al arranque. Las regresiones
+UI0, P0 y UI-DEATH pasan en headless; la aceptación visual sigue pendiente.
+GDD V3 es la referencia actual; el detalle está en
+[IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## Registro
 
@@ -95,10 +97,32 @@ el detalle está en [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 - La regresión P0 verifica límites completos en ambas salas y pasa. No se
   modificó el addon Popochiu; revisión visual final del encuadre pendiente.
 
+### Integración UI-DEATH — 2026-12-17
+
+- Implementada la escena nativa del Segador en `game/gui/death_screen/`, con
+  CanvasLayer de pantalla, ilustración aprobada, Cormorant Garamond reutilizada,
+  paleta de UI0, texto editable ES/EN, entrada cinematográfica, ojos, niebla y
+  partículas.
+- Los botones de carga abren el selector real de ranuras de UI0; el retorno
+  vuelve al menú sin modificar partidas. Si no hay ranuras compatibles, el
+  selector muestra el aviso localizable de la pantalla de muerte.
+- El movimiento ambiental y el modo de pantalla completa reutilizan las
+  preferencias `main_menu_settings.cfg` de UI0. La escena no se conecta a P0
+  ni altera la escena principal; `death_screen_preview.tscn` permite probarla
+  de forma aislada desde Godot (F6).
+- La entrada ahora espera a que Godot aplique el tamaño final del viewport
+  antes de iniciar el zoom y el velo cinematográfico, evitando animar durante
+  el ajuste inicial de anclajes.
+- La regresión `DEATH_SCREEN_REGRESSION=PASS`; también pasan las regresiones
+  UI0 y P0. Las tres se ejecutaron headless; la comparación visual manual a
+  1920×1080 y 1280×720 sigue pendiente.
+
 ## Siguiente
 
 - Revisar visualmente el menú V2 a 1920×1080, 1280×720, ventana y pantalla
   completa; comprobar navegación/foco y guardar evidencia antes de aceptar UI0.
+- Abrir `game/gui/death_screen/death_screen_preview.tscn` y comparar el
+  encuadre, texto y animaciones con la maqueta a 1920×1080 y 1280×720.
 - Completar la revisión visual P0 en 1280×720 y pantalla completa, y registrar
   resultados antes de cerrar VS0.
 - Triar los avisos de cierre con evidencia. No empezar VS1 hasta cerrar o

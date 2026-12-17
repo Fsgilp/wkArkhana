@@ -1,0 +1,14 @@
+keys,es,en
+DEATH_STATUS,Has muerto,You have died
+DEATH_TITLE_1,El Segador,The Reaper
+DEATH_TITLE_2,viene a por ti…,is coming for you…
+DEATH_SUBTITLE,Recupera una partida guardada para continuar tu historia.,Load a saved game to continue your story.
+DEATH_LOAD,Cargar partida,Load game
+DEATH_MAIN_MENU,Volver al menú principal,Return to main menu
+DEATH_NO_SAVES,No hay partidas guardadas compatibles.,No compatible saved games.
+DEATH_LOAD_ERROR,No se ha podido cargar la partida.,Could not load the saved game.
+DEATH_REPLAY,Repetir aparición,Replay entrance
+DEATH_MOTION_PAUSE,Pausar movimiento,Pause ambient motion
+DEATH_MOTION_ENABLE,Activar movimiento,Enable ambient motion
+DEATH_FULLSCREEN_ENTER,Pantalla completa,Fullscreen
+DEATH_FULLSCREEN_EXIT,Salir de pantalla completa,Exit fullscreen
