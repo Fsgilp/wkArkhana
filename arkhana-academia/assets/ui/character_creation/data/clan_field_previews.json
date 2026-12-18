@@ -1,0 +1,444 @@
+{
+  "schema_version": 1,
+  "scope": "year1_playable_clan_field_outfit_previews",
+  "status": "approved_concept_only",
+  "canonical_catalog_unchanged": true,
+  "academy_uniform": "reuse_existing_academic_uniform; no new render in this pack",
+  "texture_format": "WebP RGBA, q92, alpha preserved",
+  "region_order": "x,y,width,height",
+  "field_previews": [
+    {
+      "clan_id": "phalantas",
+      "clan_name": "Phalantas",
+      "version_concepto": "V2",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/phalantas_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Blanco y rojo; protección ligera, capa corta, escudo ilustrativo.",
+      "illustrative_equipment_es": "Escudo",
+      "source_sha256": "53a60f43d202b2dafc4e662805a53797745327f33e2f00ab41978ccea5294cf8",
+      "webp_sha256": "9ef7e4bdb6d243a70c1293e17ab0e8f0444f5a2595fa208d0bdd099d533ec41e",
+      "source_library_file_id": "libfile_baf17f8fafec8191851798e6ca802da2"
+    },
+    {
+      "clan_id": "helena",
+      "clan_name": "Helena",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/helena_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Azul y gris, protecciones asimétricas ligeras, armas de energía azul.",
+      "illustrative_equipment_es": "Espada y arco arkhánicos",
+      "source_sha256": "04e89c00cfa8f323fb9fe849de063c9816245ea6fa8415bb6aa6e6e066080c53",
+      "webp_sha256": "0d6e50a0e1250cabf05ccca85cffdef2e1f317c32508ff25efbfa7a10ddc2cad",
+      "source_library_file_id": "libfile_934669d5e6c08191842449a9f5c9e1c7"
+    },
+    {
+      "clan_id": "kali",
+      "clan_name": "Kali",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/kali_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Blanco y naranja, ropa marcial, vendajes de puños, torso y tobillos.",
+      "illustrative_equipment_es": "Sin arma visible",
+      "source_sha256": "9c507302434ab771f7269d995184e3f6564e8134edc9166e36a49af71d0c9b0b",
+      "webp_sha256": "217f141f672cb321f36a27a60938847ee41436bff6dcf81acac5e7b9efa7bbcc",
+      "source_library_file_id": "libfile_64358ec771a0819189c43b3df3b36bd7"
+    },
+    {
+      "clan_id": "irio",
+      "clan_name": "Irio",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/irio_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          752,
+          1024
+        ],
+        "girl": [
+          752,
+          0,
+          784,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Dorado, motivos concéntricos, diadema y medallón ocular como diseño aprobado.",
+      "illustrative_equipment_es": "Libro y círculos dorados ilustrativos",
+      "source_sha256": "35279a47ad193ed29ff4f0ec166b388b45f1e0898c43a978f1a1358ddb55529b",
+      "webp_sha256": "6534a0698663612f7b88580c0c6bdbe8bd808bd512830d0352338b9dda175dfe",
+      "source_library_file_id": "libfile_f0a8de1c25908191bd32c03964bd52fe"
+    },
+    {
+      "clan_id": "orfeo",
+      "clan_name": "Orfeo",
+      "version_concepto": "V2",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/orfeo_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Tonos oscuros, abrigo largo, cadenas integradas en los correajes. Sin espada ni arco en esta referencia.",
+      "illustrative_equipment_es": "Armas de cadena",
+      "source_sha256": "2fade95fa947f1be66125a9bfdbc884652acfca8401372bd52d299432af9eacb",
+      "webp_sha256": "156a88578bbbfc9a385dac13d257c52af588d84e24193254e70119ced5b55a2e",
+      "source_library_file_id": "libfile_db5f0d1e88b48191abd00042d61b7e13"
+    },
+    {
+      "clan_id": "alauri",
+      "clan_name": "Alauri",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/alauri_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Prendas multicolores, expresivas, sin morado; herramientas según disciplina.",
+      "illustrative_equipment_es": "Laúd y útiles de pintura",
+      "source_sha256": "9d0a53aaadca9dd7375f48a193b006b911a4c5136314f452b3e95c1aa2923685",
+      "webp_sha256": "70f4c9ba4801355970e86a22b115ee6ece39916491258b98cfb313f155905064"
+    },
+    {
+      "clan_id": "vessa",
+      "clan_name": "Vessa",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/vessa_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Negro, ropa de sigilo, capucha, pañuelo, correajes y botas flexibles.",
+      "illustrative_equipment_es": "Dagas enfundadas",
+      "source_sha256": "81b218c5d0ef3dfc05bc9bd828486cdd4ee882a5ef038480cc886b053f4e8cd9",
+      "webp_sha256": "a3534d6d1235169a43fd768a69e6003009a45112d970cf22bb2b7bc863ade54d",
+      "source_library_file_id": "libfile_557130e85be08191871ed3e67fbd6bc6"
+    },
+    {
+      "clan_id": "aldaleon",
+      "clan_name": "Aldaleon",
+      "version_concepto": "V2",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/aldaleon_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Carmesí, cobre y cuero; tez morena oscura cálida según corrección del autor.",
+      "illustrative_equipment_es": "Espada y fuego ilustrativo",
+      "source_sha256": "18d3b7b8ee53f4152e9b3f3e3d6daad75b6f9bca510d3b6ea11358b3135d01c4",
+      "webp_sha256": "efac2f447972c7371380d0b3403b741ad03855728f3ad3bda42ea3947815cbc0",
+      "source_library_file_id": "libfile_e57c6c68167c81918388a9c95d72e96c"
+    },
+    {
+      "clan_id": "brisea",
+      "clan_name": "Brisea",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/brisea_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Azul claro y blanco; pañuelos flotantes, telas ligeras.",
+      "illustrative_equipment_es": "Aire y funda de armas arrojadizas",
+      "source_sha256": "11346e0d33e7ed2730ee221955f40855b26a9718e922d8bf0600afab9e1eacc3",
+      "webp_sha256": "6dbae7f2178992e324f461a0d5ca509b384e88f21f9dcfe421f331ab8d9d75b3",
+      "source_library_file_id": "libfile_617d597f9b1c819184f59b1e8a1f1976"
+    },
+    {
+      "clan_id": "portos",
+      "clan_name": "Portos",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/portos_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Marrón y gris, geometría pétrea, tez igual o ligeramente más oscura que Aldaleon.",
+      "illustrative_equipment_es": "Martillo y piedras",
+      "source_sha256": "3d2ff736889aa6b7bafde0f9de2416d95e2ed93a5ee4daf03f959a1b04506d61",
+      "webp_sha256": "9f9a277e742897e3a393095a115dbab3ba2efb818df42f3e5d4832878b65772b",
+      "source_library_file_id": "libfile_5737e52501d481919975d379e09a8c87"
+    },
+    {
+      "clan_id": "dominari",
+      "clan_name": "Dominari",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/dominari_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Azul oscuro, tejidos ondulados, plata y frasco de agua.",
+      "illustrative_equipment_es": "Lanza y agua",
+      "source_sha256": "b6cd7094719180976a64bfe0083a367bcc47c3c0c48882027f6375433682e47d",
+      "webp_sha256": "f6b1be9da9ca91520c6c220a1522e2c4159e4d767d1b0d38494ced2176d39037",
+      "source_library_file_id": "libfile_6f8d1d0ecb108191b2f157efc6d7b379"
+    },
+    {
+      "clan_id": "vendhimia",
+      "clan_name": "Vendhimia",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/vendhimia_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Verde y marrón; bordados vegetales, bolsa de herbolaria.",
+      "illustrative_equipment_es": "Frascos y hierbas",
+      "source_sha256": "55e648c8722eed9eb50ac8cebdd04ca5aa909e6ac0ef03868f18a7ce7babc24a",
+      "webp_sha256": "580226afb9c2e9b98aaef32038cd55455549a9ed92f10f2bf29031097146cbbd",
+      "source_library_file_id": "libfile_018a22afc9ac8191882a61dc0866818b"
+    },
+    {
+      "clan_id": "firan",
+      "clan_name": "Firan",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/firan_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Marrón y verde; cuero, pelaje, accesorios animales; anatomía humana del modelo base.",
+      "illustrative_equipment_es": "Sin arma visible",
+      "source_sha256": "b61c4f1a948590fe4dc9099f49ae0e49e0bc561fbc789c05f78f6bebad12143b",
+      "webp_sha256": "0fc9e0b8cbb24a81bb7e9c63abab7986575b3b75724100f354983aa734c78e93",
+      "source_library_file_id": "libfile_c4a2e284ea748191b09ce79eb8a83dcd"
+    },
+    {
+      "clan_id": "orestes",
+      "clan_name": "Orestes",
+      "version_concepto": "V1",
+      "approval": "approved_by_author",
+      "asset": "assets/field_previews/orestes_expedicion_atlas.webp",
+      "atlas_size_px": [
+        1536,
+        1024
+      ],
+      "regions_px": {
+        "boy": [
+          0,
+          0,
+          768,
+          1024
+        ],
+        "girl": [
+          768,
+          0,
+          768,
+          1024
+        ]
+      },
+      "usage": "static_selection_preview_only",
+      "visual_identity_es": "Negro y plata; sombrero metálico de pisos concéntricos, guantelete izquierdo.",
+      "illustrative_equipment_es": "Guantelete",
+      "source_sha256": "2892b26ed5dda449d43021eff6f30172aed7661f7053db3ca5c8e5458a7a419e",
+      "webp_sha256": "39beac4c123b6fff49b879b013e2bdce3f90b0d42137da888fbf03b30519a7d4",
+      "source_library_file_id": "libfile_15035a8cc4cc819189913aab15d8a13f"
+    }
+  ]
+}

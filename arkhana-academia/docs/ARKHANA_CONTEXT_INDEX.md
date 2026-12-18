@@ -7,11 +7,19 @@ Entrada principal. Leer primero decisiones, GDD y roadmap; después solo módulo
 - [DESIGN_DECISIONS_001_100](design/DESIGN_DECISIONS_001_100.md)
 - [IMPLEMENTATION_ROADMAP](design/IMPLEMENTATION_ROADMAP.md)
 - [VERTICAL_SLICE](design/VERTICAL_SLICE.md)
+- [Regla cromática de Arkhana](integration/character_creation_v2/DIRECCION_ARTISTICA_CANON.md)
 - [ACADEMY_LORE](lore/ACADEMY_LORE.md)
 - [ACADEMY_MAP](lore/ACADEMY_MAP.md)
 - [ARKHANIC_CATALOG](lore/ARKHANIC_CATALOG.md)
 - [CHARACTER_DATABASE](lore/CHARACTER_DATABASE.md)
 - [CLANS](lore/CLANS.md)
+- [Biblia visual de clanes V1](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md) — canon confirmado y propuestas artísticas por validar.
+- [Adenda artística aprobada de clanes](integration/clan_field_previews_v1/ADENDA_ARTISTICA_APROBADA.md) — prevalece artísticamente sobre propuestas anteriores cuando haya conflicto.
+- [Selector directo de clanes V1](integration/clan_selection_v1/COPILOT_SELECCION_CLAN_V1.md) y [manifiesto de vistas aprobadas](integration/clan_field_previews_v1/clan_field_previews.json).
+- [Guía de integración de la biblia](canon/visual_clanes/LEEME_COPILOT.md)
+- [Inventario de referencias de alumnos](canon/visual_clanes/alumnos_referencias.csv) — nombres de archivos, no matrículas confirmadas.
+- [Láminas de referencia de clanes](canon/visual_clanes/referencias/) — consulta, no recursos jugables.
+- [Recursos y arquitectura visual de clanes pendientes](CLAN_ASSETS_PENDING.md)
 - [SOURCES](lore/SOURCES.md)
 - [ART_BIBLE](production/ART_BIBLE.md)
 - [ASSET_REQUESTS](production/ASSET_REQUESTS.md)

@@ -91,6 +91,18 @@ func _run() -> void:
 		return
 
 	var ambient_was_enabled: bool = _death_screen.get("_ambient_motion")
+	_death_screen.set("_ambient_motion", true)
+	_death_screen.call("_apply_ambient_motion", false)
+	var initial_artwork_transform := illustration.get_transform()
+	await create_timer(0.8).timeout
+	if not _expect(
+		illustration.get_transform() == initial_artwork_transform
+		and _death_screen.find_child("LowerFog", true, false).visible
+		and _death_screen.find_child("WindParticles", true, false).visible,
+		"Death-screen fog and particles remain active without moving or resizing the illustration"
+	):
+		_finish()
+		return
 	_death_screen.set("_ambient_motion", false)
 	_death_screen.call("_apply_ambient_motion", false)
 	var fog_hidden: bool = not _death_screen.find_child("LowerFog", true, false).visible
@@ -100,7 +112,7 @@ func _run() -> void:
 	_death_screen.call("_apply_ambient_motion", false)
 	if not _expect(
 		fog_hidden and particles_hidden and static_art,
-		"UI0 reduced-motion preference disables fog, particles and camera movement"
+		"UI0 reduced-motion preference disables fog and particles while keeping the illustration still"
 	):
 		_finish()
 		return

@@ -20,7 +20,7 @@ MENU_NO_SAVES,No hay partidas guardadas.,No saved games.
 MENU_LOAD_ERROR,No se ha podido cargar la partida.,Could not load the saved game.
 MENU_SAVE_INCOMPATIBLE,Esta partida no es compatible con esta versión.,This saved game is incompatible with this version.
 MENU_CONFIRM_NEW,¿Empezar una nueva partida?,Start a new game?
-MENU_CONFIRM_NEW_WARNING,Se iniciará una nueva partida. No se eliminarán otras ranuras de guardado.,A new game will begin. Other save slots will not be deleted.
+MENU_CONFIRM_NEW_WARNING,Se abrirá la creación de personaje. No se modificarán otras ranuras de guardado.,Character creation will open. Other save slots will not be modified.
 MENU_CONFIRM_EXIT,¿Salir del juego?,Exit the game?
 MENU_SLOT_1,Ranura 1,Slot 1
 MENU_SLOT_2,Ranura 2,Slot 2

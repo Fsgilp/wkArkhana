@@ -144,7 +144,7 @@ func _run() -> void:
 		and rooms.current.script_name == "Dormitorio"
 		and schedule.visits_used == 0
 		and popochiu_gui.visible,
-		"New game from the native menu enters P0, restores its GUI and does not charge a visit"
+		"Direct P0 launcher restores the game GUI and does not charge a visit"
 	):
 		_finish()
 		return

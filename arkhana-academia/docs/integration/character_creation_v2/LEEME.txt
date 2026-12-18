@@ -1,0 +1,16 @@
+ARKHANA: LA ACADEMIA | CREACIÓN DE PERSONAJE V2
+
+1. Extrae TODOS los archivos en una misma carpeta.
+2. Abre ARKHANA_CREACION_PERSONAJE_V2.html con Chrome o Edge (funciona sin Internet).
+3. Escribe el nombre, alterna chico/chica, selecciona dificultad. Pasa el ratón por el nombre y cada opción para ver las ayudas. También aparecen con Tab (foco de teclado); Escape las oculta.
+4. Continuar abre la elección del método de clan, y puedes volver sin perder los datos. El catálogo y las siguientes etapas todavía no están implementados.
+
+CAMBIOS V2: uniformes y telas azul marino/dorado en lugar de morado, UI azul pizarra y oro, texto de prueba de la esquina inferior izquierda eliminado, ayuda contextual localizada, y más margen sobre los controles inferiores.
+
+La dificultad solo se conserva en el estado efímero de la demo. Las ayudas son intenciones de diseño, sin efectos concretos todavía. Identidad de clan, nombre máximo y reglas de ficha se validarán en su momento. No se crea ninguna partida.
+
+Si apruebas el resultado, copia el contenido de este paquete en:
+D:\WORKSPACES\wkArkhana\arkhana-academia\docs\integration\character_creation_v2\
+y pide a Copilot que lea COPILOT_CREACION_PERSONAJE_V2.md.
+No mezclar los archivos visuales antiguos V1 con V2.
+La regla cromática del autor se recoge en DIRECCION_ARTISTICA_CANON.md.

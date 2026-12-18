@@ -4,7 +4,17 @@ signal launch_failed(message_key: String)
 
 const P0_ENTRY_SCENE := "res://game/rooms/dormitorio/room_dormitorio.tscn"
 const MAIN_MENU_SCENE := "res://game/gui/main_menu/main_menu.tscn"
+const CHARACTER_CREATION_SCENE := "res://game/gui/character_creation/character_creation.tscn"
 const ROOM_READY_FRAME_LIMIT := 600
+
+
+func launch_character_creation() -> void:
+	G.hide_interface()
+	var error := get_tree().change_scene_to_file(CHARACTER_CREATION_SCENE)
+	if error != OK:
+		G.hide_interface()
+		push_error("Could not open the character creation scene: %s" % error_string(error))
+		launch_failed.emit("MENU_LOAD_ERROR")
 
 
 func launch_new_game() -> void:

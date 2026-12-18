@@ -1076,7 +1076,7 @@ func _confirm_new_game() -> void:
 	_release_popochiu_gui()
 	_current_view = ""
 	_overlay.visible = false
-	MenuLauncher.launch_new_game()
+	MenuLauncher.launch_character_creation()
 
 
 func _confirm_exit() -> void:
@@ -1126,4 +1126,6 @@ func _add_panel_button(key: String, action: Callable, focus := false) -> Button:
 
 
 func _on_launch_failed(message_key: String) -> void:
+	_keep_popochiu_gui_hidden = true
+	_enforce_popochiu_gui_hidden()
 	_show_error(message_key)

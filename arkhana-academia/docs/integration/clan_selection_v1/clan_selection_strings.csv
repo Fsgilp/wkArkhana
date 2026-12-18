@@ -1,0 +1,135 @@
+keys,es,en
+CLAN_TITLE,Elige tu clan,Choose your clan
+CLAN_YEAR,La Academia · Año I,The Academy · Year I
+CLAN_IDENTITY,Identidad,Identity
+CLAN_STEP,Clan,Clan
+CLAN_APPEARANCE,Aspecto,Appearance
+CLAN_SHEET,Ficha,Character sheet
+CLAN_BONUSES,Bonificadores,Bonuses
+CLAN_PENALTIES,Penalizadores y particularidades,Penalties and traits
+CLAN_COLORS,Colores del clan,Clan colours
+CLAN_ACADEMY,Uniforme académico,Academy uniform
+CLAN_FIELD,Vestimenta de clan,Clan attire
+CLAN_FIELD_PENDING,Diseño de vestimenta del clan pendiente de aprobación.,Clan attire design awaits approval.
+CLAN_BOY,Chico,Boy
+CLAN_GIRL,Chica,Girl
+CLAN_BACK,Volver,Back
+CLAN_CONFIRM,Elegir clan,Choose clan
+CLAN_CONFIRMED,Clan elegido,Clan chosen
+CLAN_CHOSEN_MESSAGE,Has elegido pertenecer al clan {clan}.,You have chosen to belong to clan {clan}.
+CLAN_NEXT_STEP,La personalización del aspecto será el siguiente paso.,Appearance customization will be the next step.
+CLAN_RETURN,Volver a los clanes,Return to clans
+CLAN_PAUSE,Pausar movimiento,Pause motion
+CLAN_RESUME,Activar movimiento,Resume motion
+CLAN_FULLSCREEN,Pantalla completa,Fullscreen
+CLAN_EXIT_FULLSCREEN,Salir de pantalla completa,Exit fullscreen
+CLAN_METHOD_TITLE,¿Cómo elegirás tu clan?,How will you choose your clan?
+CLAN_DIRECT,Elegir directamente,Choose directly
+CLAN_DIRECT_DETAIL,Consulta los clanes y elige tu destino.,Browse the clans and choose your destiny.
+CLAN_QUIZ,Realizar el cuestionario,Take the questionnaire
+CLAN_QUIZ_PENDING,El cuestionario de afinidad todavía no está disponible.,The affinity questionnaire is not available yet.
+CLAN_PREVIEW,Vista del personaje,Character preview
+CLAN_APPEARANCE_DESC,El uniforme es común a los alumnos. En las expediciones se utiliza la vestimenta propia del clan.,Students share a common uniform. On expeditions they wear their own clan attire.
+CLAN_HELP_CHOICE,Explora las características del clan antes de elegirlo.,Explore the clan’s traits before choosing.
+CLAN_HELP_BONUSES,Modificadores oficiales durante la creación. Las características base se calcularán en la ficha.,Official creation modifiers. Base characteristics are calculated in the character sheet.
+CLAN_HELP_PENALTIES,Las particularidades incluyen restricciones numéricas y consecuencias de juego.,Traits may include numerical restrictions and gameplay consequences.
+CLAN_HELP_ACADEMY,Uniforme común de las clases y actividades académicas.,Common uniform for classes and academic activities.
+CLAN_HELP_FIELD,Indumentaria del clan para aventuras y expediciones.,Clan attire for adventures and expeditions.
+CLAN_GROUP_CLASSIC,Clásicos,Classics
+CLAN_GROUP_ELEMENTAL,Elementales,Elementals
+CLAN_GROUP_NATURA,Natura,Natura
+CLAN_GROUP_DARK,Oscuros,Dark
+CLAN_PHALANTAS_ALIAS,Los Sabios,The Wise
+CLAN_PHALANTAS_DESCRIPTION,"Defensores de las creaciones de Madre Tierra, responsables y guiados por su sentido de la justicia. Suelen emplear escudos y armas contundentes.","Defenders of Mother Earth’s creations, driven by responsibility and a sense of justice. They often wield shields and blunt weapons."
+CLAN_PHALANTAS_CANONICAL_COLORS,Blanco y rojo,White and red
+CLAN_PHALANTAS_BONUSES_1,+20 Escudo,+20 Shield
+CLAN_PHALANTAS_BONUSES_2,+20 Primeros Auxilios,+20 First Aid
+CLAN_PHALANTAS_PENALTIES_1,−5 ITC,−5 ITC
+CLAN_HELENA_ALIAS,Los Centinelas,The Sentinels
+CLAN_HELENA_DESCRIPTION,"Vigías, informadores y mensajeros de extraordinaria visión y velocidad. Destacan por las armas a distancia enlazadas Arkhánicamente.","Lookouts, informants and messengers with exceptional sight and speed. They excel with Arkhana-linked ranged weapons."
+CLAN_HELENA_CANONICAL_COLORS,Azul y gris,Blue and grey
+CLAN_HELENA_BONUSES_1,+10 TR Estabilidad,+10 Stability resistance roll
+CLAN_HELENA_BONUSES_2,+20 Armas de Arkhana,+20 Arkhana Weapons
+CLAN_HELENA_PENALTIES_1,−5 PRE,−5 PRE
+CLAN_KALI_ALIAS,Los Guardianes,The Guardians
+CLAN_KALI_DESCRIPTION,Guerreros de élite especializados en el combate cuerpo a cuerpo. Su poder los convierte en avanzadilla contra el Muro.,Elite warriors skilled in close combat. Their power often places them at the forefront against the Wall.
+CLAN_KALI_CANONICAL_COLORS,Blanco y naranja,White and orange
+CLAN_KALI_BONUSES_1,+10 TR Dolor,+10 Pain resistance roll
+CLAN_KALI_BONUSES_2,+20 Pelea,+20 Brawling
+CLAN_KALI_PENALTIES_1,−20 a la reserva máxima inicial de Arkhana,−20 to initial maximum Arkhana reserve
+CLAN_IRIO_ALIAS,Los Mentalistas,The Mentalists
+CLAN_IRIO_DESCRIPTION,"Especialistas en la lectura, alteración y control de la mente. Suelen ejercer como interrogadores e investigadores.","Specialists in reading, altering and controlling minds. They often act as interrogators and investigators."
+CLAN_IRIO_CANONICAL_COLORS,Dorado,Gold
+CLAN_IRIO_BONUSES_1,+10 TR Arkhana,+10 Arkhana resistance roll
+CLAN_IRIO_BONUSES_2,+20 Persuadir,+20 Persuasion
+CLAN_IRIO_PENALTIES_1,−5 FUE,−5 FUE
+CLAN_ORFEO_ALIAS,Los Cazadores,The Hunters
+CLAN_ORFEO_DESCRIPTION,Protectores de los débiles y perseguidores de criminales. Reciben un entrenamiento exigente y se especializan en enfrentarse a otros Arkhanos.,Protectors of the vulnerable and hunters of criminals. They undergo demanding training and specialize in facing other Arkhanos.
+CLAN_ORFEO_CANONICAL_COLORS,Tonos oscuros,Dark tones
+CLAN_ORFEO_BONUSES_1,+20 Observar,+20 Observe
+CLAN_ORFEO_BONUSES_2,+20 Buscar,+20 Search
+CLAN_ORFEO_PENALTIES_1,−5 INT,−5 INT
+CLAN_ALAURI_ALIAS,Los Artistas,The Artists
+CLAN_ALAURI_DESCRIPTION,"Vinculados a la pintura, la escultura, la música, la poesía y otras artes. Sus Arkhánicos suelen reforzar a sus compañeros.","Bound to painting, sculpture, music, poetry and other arts. Their Arkhana abilities often strengthen their companions."
+CLAN_ALAURI_CANONICAL_COLORS,Vivos y luminosos (sin morado),"Bright, luminous colours (no purple)"
+CLAN_ALAURI_BONUSES_1,+40 a una habilidad de Arte o Música,+40 to one Art or Music skill
+CLAN_ALAURI_BONUSES_2,+20 Saber Popular,+20 Folk Knowledge
+CLAN_ALAURI_PENALTIES_1,−5 AGI,−5 AGI
+CLAN_VESSA_ALIAS,Los Asesinos,The Assassins
+CLAN_VESSA_DESCRIPTION,"Rápidos, sigilosos y difíciles de detectar. Se distinguen por su facilidad para ocultarse y explorar. Suelen tener ojos rasgados y piel pálida.","Fast, stealthy and hard to detect. They excel at concealment and exploration. They often have almond-shaped eyes and pale skin."
+CLAN_VESSA_CANONICAL_COLORS,Negro,Black
+CLAN_VESSA_BONUSES_1,+1 acción de Movimiento adicional por turno,+1 extra Movement action per turn
+CLAN_VESSA_BONUSES_2,+20 Ocultarse,+20 Hide
+CLAN_VESSA_PENALTIES_1,−5 CON,−5 CON
+CLAN_ALDALEON_ALIAS,Los Valientes,The Brave
+CLAN_ALDALEON_ELEMENT,Fuego,Fire
+CLAN_ALDALEON_DESCRIPTION,"Guerreros orgullosos, decididos y temperamentales. Dominan el Fuego y suelen combatir con armas de filo.","Proud, determined and passionate warriors. They wield Fire and often fight with bladed weapons."
+CLAN_ALDALEON_CANONICAL_COLORS,Carmesí,Crimson
+CLAN_ALDALEON_BONUSES_1,+10 FUE,+10 FUE
+CLAN_ALDALEON_BONUSES_2,+10 Armas de Filo,+10 Bladed Weapons
+CLAN_ALDALEON_PENALTIES_1,−5 ITC,−5 ITC
+CLAN_ALDALEON_PENALTIES_2,Doble daño de Arkhánicos de Agua,Double damage from Water Arkhana abilities
+CLAN_BRISEA_ALIAS,Los Viajeros,The Travellers
+CLAN_BRISEA_ELEMENT,Aire,Air
+CLAN_BRISEA_DESCRIPTION,"Viajeros sociables que se adaptan a distintas culturas. Prefieren ropas ligeras y armas arrojadizas, aprovechando el Aire.","Sociable travellers who adapt to other cultures. They prefer light clothing and thrown weapons, harnessing Air."
+CLAN_BRISEA_CANONICAL_COLORS,Azul claro,Light blue
+CLAN_BRISEA_BONUSES_1,+10 AGI,+10 AGI
+CLAN_BRISEA_BONUSES_2,+10 Armas Arrojadizas,+10 Thrown Weapons
+CLAN_BRISEA_PENALTIES_1,−5 PRE,−5 PRE
+CLAN_BRISEA_PENALTIES_2,Doble daño de Arkhánicos de Fuego,Double damage from Fire Arkhana abilities
+CLAN_PORTOS_ALIAS,Los Seguros,The Steadfast
+CLAN_PORTOS_ELEMENT,Tierra,Earth
+CLAN_PORTOS_DESCRIPTION,"Robustos, conservadores y firmes. Controlan la Tierra y prefieren armas contundentes como martillos y mazas.","Sturdy, conservative and steadfast. They wield Earth and favour blunt weapons such as hammers and maces."
+CLAN_PORTOS_CANONICAL_COLORS,Marrón y gris,Brown and grey
+CLAN_PORTOS_BONUSES_1,+10 CON,+10 CON
+CLAN_PORTOS_BONUSES_2,+10 Armas Contundentes,+10 Blunt Weapons
+CLAN_PORTOS_PENALTIES_1,−5 AGI,−5 AGI
+CLAN_PORTOS_PENALTIES_2,Doble daño de Arkhánicos de Aire,Double damage from Air Arkhana abilities
+CLAN_DOMINARI_ALIAS,Los Mentirosos,The Liars
+CLAN_DOMINARI_ELEMENT,Agua,Water
+CLAN_DOMINARI_DESCRIPTION,"Espías, investigadores y manipuladores. Dominan el Agua y prefieren las armas perforantes o de asta.","Spies, investigators and manipulators. They wield Water and favour piercing weapons or polearms."
+CLAN_DOMINARI_CANONICAL_COLORS,Azul oscuro,Dark blue
+CLAN_DOMINARI_BONUSES_1,+10 INT,+10 INT
+CLAN_DOMINARI_BONUSES_2,+10 Armas Perforantes,+10 Piercing Weapons
+CLAN_DOMINARI_PENALTIES_1,−5 FUE,−5 FUE
+CLAN_DOMINARI_PENALTIES_2,Doble daño de Arkhánicos de Rayo,Double damage from Lightning Arkhana abilities
+CLAN_VENDHIMIA_ALIAS,Los Druidas,The Druids
+CLAN_VENDHIMIA_DESCRIPTION,"Sabios consejeros unidos a plantas, bosques y ciclos naturales. Visten túnicas y suelen portar runas relacionadas con la Natura.","Wise advisers bound to plants, forests and natural cycles. They wear robes and often bear runes tied to Natura."
+CLAN_VENDHIMIA_CANONICAL_COLORS,Verde y marrón,Green and brown
+CLAN_VENDHIMIA_BONUSES_1,+10 TR Enfermedades,+10 Disease resistance roll
+CLAN_VENDHIMIA_BONUSES_2,+20 Herbolaria,+20 Herbalism
+CLAN_VENDHIMIA_PENALTIES_1,−10 TR Venenos,−10 Poison resistance roll
+CLAN_VENDHIMIA_PENALTIES_2,−20 Callejear,−20 Streetwise
+CLAN_FIRAN_ALIAS,Las Bestias,The Beasts
+CLAN_FIRAN_DESCRIPTION,Combatientes ligados a los animales. Sus Arkhánicos potencian sus capacidades físicas y pueden permitirles adoptar formas bestiales.,Fighters bound to animals. Their Arkhana abilities enhance their physical capabilities and may allow bestial forms.
+CLAN_FIRAN_CANONICAL_COLORS,Marrón y verde,Brown and green
+CLAN_FIRAN_BONUSES_1,+10 TR Venenos,+10 Poison resistance roll
+CLAN_FIRAN_BONUSES_2,+20 Domar,+20 Taming
+CLAN_FIRAN_PENALTIES_1,−10 TR Enfermedades,−10 Disease resistance roll
+CLAN_FIRAN_PENALTIES_2,−20 Persuadir,−20 Persuasion
+CLAN_ORESTES_ALIAS,Los Brujos,The Sorcerers
+CLAN_ORESTES_DESCRIPTION,"Investigadores inteligentes y curiosos, vinculados a la Arkhana Oscura. Tras la llegada del Muro, su clan fue perseguido y sigue siendo mal visto.","Intelligent, curious researchers tied to Dark Arkhana. Their clan was persecuted after the Wall arrived and remains mistrusted."
+CLAN_ORESTES_CANONICAL_COLORS,Negro y plata,Black and silver
+CLAN_ORESTES_BONUSES_1,+20 Arma: Guantelete,+20 Weapon: Gauntlet
+CLAN_ORESTES_BONUSES_2,+20 Conocimiento del Muro,+20 Knowledge of the Wall
+CLAN_ORESTES_PENALTIES_1,Mal vistos por el resto de clanes,Mistrusted by other clans

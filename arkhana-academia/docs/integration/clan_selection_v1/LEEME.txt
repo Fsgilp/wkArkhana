@@ -1,0 +1,21 @@
+ARKHANA: LA ACADEMIA — SELECCIÓN DEL CLAN V1
+
+1. Extrae TODOS los archivos en una misma carpeta.
+2. Abre ARKHANA_SELECCION_CLAN_V1.html con Chrome o Edge. Funciona sin Internet.
+3. Explora los 14 clanes; sus colores, bonificadores y penalizadores se basan en tu reglamento de Notion.
+4. En Phalantas prueba Uniforme académico / Vestimenta de clan y Chico / Chica. Phalantas es un candidato visual para validar el modelo híbrido C; la ropa de expedición de los demás clanes queda pendiente. El uniforme académico es común.
+5. Los botones ES/EN permiten revisar los textos. Los efectos de dificultad, poderes, ficha, cuestionario y guardado no se implementan ahora. La confirmación solo conserva un ID en la memoria de la demo, no crea una partida.
+6. Volver abre la elección de método. La opción de cuestionario está deshabilitada hasta su diseño.
+
+No hay textos de prueba en esquinas ni logos no aprobados. Los emblemas de clan oficiales todavía no se han incorporado. Los rasgos de cada clan pendientes de representar no se simulan cambiando la paleta de los ojos, la piel o el cabello.
+
+clans_catalog.json y clan_selection_strings.csv son los archivos de datos para Copilot. clan_strings.json y el JSON incrustado en el HTML contienen los textos de la referencia offline; editar solo el CSV no cambia la maqueta automáticamente.
+
+Cuando se apruebe, copiar este paquete a:
+D:\WORKSPACES\wkArkhana\arkhana-academia\docs\integration\clan_selection_v1\
+y seguir COPILOT_SELECCION_CLAN_V1.md. No reemplazar la implementación existente.
+
+Recursos:
+- salón y uniforme académico reutilizados de V2
+- phalantas_expedicion_atlas.webp: nueva edición ImageGen, misma identidad de ambos personajes, ropa original blanca y roja propuesta, fondo transparente.
+- Cormorant Garamond bajo OFL; licencia incluida.

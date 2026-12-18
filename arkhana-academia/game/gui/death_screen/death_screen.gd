@@ -30,7 +30,6 @@ var _particles: Control
 var _fog_layers: Array[ColorRect] = []
 var _eye_glows: Array[ColorRect] = []
 var _ambient_motion := true
-var _artwork_tween: Tween
 var _eye_tweens: Array[Tween] = []
 
 
@@ -435,22 +434,13 @@ func _apply_ambient_motion(play_entrance: bool) -> void:
 	for fog in _fog_layers:
 		fog.visible = _ambient_motion
 
-	if is_instance_valid(_artwork_tween):
-		_artwork_tween.kill()
 	for tween in _eye_tweens:
 		if is_instance_valid(tween):
 			tween.kill()
 	_eye_tweens.clear()
 
+	_artwork.scale = Vector2.ONE * 1.015
 	if _ambient_motion:
-		_artwork.scale = Vector2.ONE * 1.015
-		_artwork_tween = create_tween().set_loops()
-		_artwork_tween.tween_property(
-			_artwork, "scale", Vector2.ONE * 1.059, 26.0
-		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		_artwork_tween.tween_property(
-			_artwork, "scale", Vector2.ONE * 1.015, 26.0
-		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		for glow in _eye_glows:
 			var eye_tween := create_tween().set_loops()
 			eye_tween.tween_method(
@@ -461,7 +451,6 @@ func _apply_ambient_motion(play_entrance: bool) -> void:
 			).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			_eye_tweens.append(eye_tween)
 	else:
-		_artwork.scale = Vector2.ONE * 1.015
 		for glow in _eye_glows:
 			(glow.material as ShaderMaterial).set_shader_parameter("intensity", 0.28)
 

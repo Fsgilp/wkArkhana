@@ -1,13 +1,15 @@
 # Estado de implementación
 
-Última actualización: 2026-12-17.
+Última actualización: 2026-12-18.
 
 ## Resumen
 
-**P0 técnico existente; UI0 implementado y UI-DEATH integrado como vista de
-prueba, ambos con aceptación visual pendiente; VS0 auditado parcialmente.** El
-menú V2 nativo es la escena de entrada y permite iniciar P0 desde Dormitorio.
-Las regresiones headless UI0, P0 y UI-DEATH pasan. El cierre headless conserva
+**P0 técnico existente; UI0 implementado, creación V2 integrada y UI-DEATH
+integrado como vista de prueba, todos con aceptación visual pendiente; VS0
+auditado parcialmente.** El menú V2 nativo es la escena de entrada y Nueva
+partida abre la creación V2 aislada. P0 conserva su acceso técnico desde el
+launcher sin activarse desde el flujo de creación. Las regresiones headless
+UI0, P0 y UI-DEATH pasan. El cierre headless conserva
 avisos/errores de recursos/RID. GDD V3 sustituye a V2 como diseño funcional
 vigente. No se añadió un motor paralelo ni se inició VS1.
 
@@ -80,6 +82,20 @@ sea canon.
 - `docs/ASSET_REQUESTS.md` ampliado por categoría y
   `docs/ASSET_MANIFEST.csv` actualizado con los seis placeholders actuales.
 - README actualizado con ejecución, controles, recorrido y límites.
+- `game/gui/character_creation/` integra la identidad y el método de clan de
+  la pantalla V2 con recursos entregados, atlas boy/girl, Cormorant, ayudas
+  contextuales, localización ES/EN y preferencia de movimiento reducido.
+  Nueva partida abre esta escena aislada; no crea partidas ni asigna clan.
+  El cuestionario, la personalización y los efectos de dificultad permanecen pendientes.
+- La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
+  y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
+  documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
+  distinguiendo uniforme académico común y expedición. El selector directo
+  muestra los datos de presentación y 28 conceptos aprobados, sin aplicar
+  reglas; guarda la elección solo en memoria. No hay composición de capas ni
+  contrato de guardado. La referencia de uniforme usa las cuatro variantes
+  entregadas de Aldaleon/Portos por clan y sexo; el resto conserva el atlas
+  común. No se modifica la tez por código.
 
 ## Pruebas ejecutadas
 
@@ -95,9 +111,12 @@ sea canon.
 | Calendario y mapa P0 | PASS headless | Inicio gratuito en Dormitorio, panel de mapa que abre/cierra, destino de Herbolaria deshabilitado hasta desbloquearlo, repetición que consume visita, visita activa entre salas, tres visitas, rechazo de la cuarta y reinicio al descansar |
 | Guardado/carga de visita activa | PASS | Popochiu guarda y restaura día, franja, cupo e identidad del destino activo; slot 4 y directorio de prueba aislados y eliminados |
 | Idiomas del juego | PASS parcial | Traducciones es/en registradas; prueba de cambio en vivo de verbos y botón del mapa. Falta revisión visual/editorial completa de todas las pantallas |
-| Menú principal UI0 | PASS headless | `tests/menu_ui0_regression.gd`: escena y acciones nativas, cambio es/en, recursos de traducción CSV, opciones, créditos/JSON/licencia y transición desde Nueva partida a Dormitorio sin cobrar visita |
+| Menú principal UI0 | PASS headless | `tests/menu_ui0_regression.gd`: escena y acciones nativas, cambio es/en, recursos de traducción CSV, opciones, créditos/JSON/licencia y acceso técnico directo a P0 |
 | Texto y créditos editables del menú | PASS headless | Fixtures temporales aislados demuestran lectura de CSV/JSON; se comprueba la licencia OFL incluida. El menú se apoya en recursos importados; no se certifica una build exportada |
-| Nueva partida desde el menú | PASS headless | La prueba llama a `MenuLauncher.launch_new_game()` y confirma Dormitorio activo y contador de visitas intacto |
+| Nueva partida desde el menú | PASS headless | La regresión de creación comprueba que la confirmación abre la escena V2 sin modificar guardados; todavía no inicia P0 |
+| Creación V2 y selector | PASS headless | `tests/character_creation_v2_regression.gd`: 14 IDs, hashes y 28 regiones, cuatro variantes académicas y sus transiciones, ES/EN, foco, borrador, navegación y geometría lógica a 1280×720 y 1920×1080; sin aceptación visual interactiva ni prueba de pantalla completa real |
+| Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
+| Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |
 | Revisión visual del menú V2 | NOT RUN | Pendiente comprobar composición, foco/teclado, mouse y animaciones a 1920×1080, 1280×720, ventana y pantalla completa frente a la referencia HTML |
 | Profundidad | PASS parcial | Y-sort, polígonos y regiones de profundidad están configurados; oclusión/escala no revisadas en pantalla |
 | Interacción visual con ratón | NOT RUN | No se pudo obtener una captura visual utilizable de la ventana Godot en esta sesión; las llamadas headless no certifican hitboxes percibidos ni presentación |
@@ -365,8 +384,8 @@ actual (F6).
   `assets/ui/death_screen/data/death_strings.csv`, cargadas por el helper
   compartido `GameLocale.register_csv_translations`; Cormorant Garamond y la
   paleta se reutilizan desde los recursos/tema de UI0, sin duplicar la fuente.
-- La escena combina un lienzo a pantalla completa, velo de aparición, zoom
-  ambiental, resplandor de ojos, dos capas de niebla shader y 48 partículas
+- La escena combina un lienzo a pantalla completa, velo de aparición,
+  resplandor de ojos, dos capas de niebla shader y 48 partículas
   ligeras. Los controles de repetición, movimiento y pantalla completa son
   propios de esta escena; el movimiento y pantalla completa leen/actualizan las
   preferencias ya existentes de UI0. El inicio de la animación se difiere hasta
@@ -381,7 +400,7 @@ actual (F6).
 | Importación de recursos y escaneo del proyecto | Código 0; JPEG/CSV importados; avisos UID/Aseprite de Popochiu ya conocidos |
 | Escena, capa, ilustración y tipografía | PASS en regresión headless |
 | Traducciones de muerte ES/EN y aviso de guardados incompatibles | PASS en regresión headless |
-| Preferencia UI0 de movimiento reducido | PASS estructural: niebla, partículas y zoom quedan desactivados |
+| Preferencia UI0 de movimiento reducido | PASS estructural: niebla, partículas y pulsación de ojos quedan desactivados; el fondo permanece fijo |
 | Inicio de animación tras aplicar layout | PASS en regresión headless; la apariencia en ventana debe confirmarse manualmente |
 | Cargar → selector UI0; volver → menú UI0 | PASS en regresión headless; no se carga ni modifica una ranura |
 | Inicio headless normal | Código 0; `project.godot` sigue apuntando al menú UI0 |

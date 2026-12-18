@@ -1,0 +1,40 @@
+keys,es,en
+CREATE_TITLE,Crea tu personaje,Create your character
+CREATE_COURSE,La Academia · Año I,The Academy · Year I
+CREATE_IDENTITY,Identidad,Identity
+CREATE_CLAN,Clan,Clan
+CREATE_APPEARANCE,Aspecto,Appearance
+CREATE_SHEET,Ficha,Character sheet
+CREATE_NAME,Nombre,Name
+CREATE_NAME_PLACEHOLDER,Escribe tu nombre,Enter your name
+CREATE_SEX,Sexo,Sex
+CREATE_BOY,Chico,Boy
+CREATE_GIRL,Chica,Girl
+CREATE_DIFFICULTY,Dificultad,Difficulty
+CREATE_EASY,Fácil,Easy
+CREATE_NORMAL,Normal,Normal
+CREATE_HARD,Difícil,Hard
+CREATE_NEXT,Continuar,Continue
+CREATE_BACK,Volver,Back
+CREATE_NEW_BOY,Nuevo alumno,New student
+CREATE_NEW_GIRL,Nueva alumna,New student
+CREATE_UNASSIGNED,Primer curso · Sin clan asignado,First year · No clan assigned
+CREATE_CLAN_METHOD,¿Cómo elegirás tu clan?,How will you choose your clan?
+CREATE_DIRECT,Elegir directamente,Choose directly
+CREATE_DIRECT_DETAIL,Explora los clanes disponibles y elige tu destino.,Explore available clans and choose your destiny.
+CREATE_QUIZ,Realizar el cuestionario,Take the questionnaire
+CREATE_QUIZ_DETAIL,Descubre qué clan encaja contigo. Tú tendrás la última palabra.,Find the clan that fits you. The final choice is yours.
+CREATE_HELP_NAME,Escribe el nombre de tu personaje en Kizo. Puedes usar hasta 32 caracteres.,Enter your character’s name in Kizo. You can use up to 32 characters.
+CREATE_HELP_BOY,Crea un alumno de primer curso. La apariencia se podrá personalizar tras elegir el clan.,Create a first-year male student. Appearance customization follows clan selection.
+CREATE_HELP_GIRL,Crea una alumna de primer curso. La apariencia se podrá personalizar tras elegir el clan.,Create a first-year female student. Appearance customization follows clan selection.
+CREATE_HELP_EASY,"Para descubrir Arkhana con menos exigencia, familiarizarte con sus reglas y centrarte en la historia.","Discover Arkhana with less pressure, learn its rules and focus on the story."
+CREATE_HELP_NORMAL,"La experiencia equilibrada, pensada para disfrutar tanto de la aventura como de sus desafíos.","A balanced experience, designed for both adventure and its challenges."
+CREATE_HELP_HARD,Para jugadores que buscan una aventura más exigente y decisiones tácticas más desafiantes.,For players seeking a more demanding adventure and more challenging tactical decisions.
+CREATE_HELP_DIRECT,Consulta los clanes disponibles y elige tú mismo a cuál pertenecer.,Browse the available clans and choose which one to join.
+CREATE_HELP_QUIZ,Responde a un cuestionario que te orientará hacia un clan. La recomendación no es obligatoria.,Answer a questionnaire for a clan recommendation. The final choice remains yours.
+CREATE_MOTION_PAUSE,Pausar movimiento,Pause motion
+CREATE_MOTION_RESUME,Activar movimiento,Resume motion
+CREATE_FULLSCREEN,Pantalla completa,Fullscreen
+CREATE_FULLSCREEN_EXIT,Salir de pantalla completa,Exit fullscreen
+CREATE_FULLSCREEN_ERROR,Pantalla completa no disponible,Fullscreen unavailable
+CREATE_DRAFT_CLAN_HINT,El catálogo y las preguntas oficiales se incorporarán en la siguiente pantalla.,The official catalogue and questions will be added to the next screen.

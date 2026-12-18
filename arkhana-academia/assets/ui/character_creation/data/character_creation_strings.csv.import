@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://caab1jy06sobr"
+
+[deps]
+
+files=["res://assets/ui/character_creation/data/character_creation_strings.es.translation", "res://assets/ui/character_creation/data/character_creation_strings.en.translation"]
+
+source_file="res://assets/ui/character_creation/data/character_creation_strings.csv"
+dest_files=["res://assets/ui/character_creation/data/character_creation_strings.es.translation", "res://assets/ui/character_creation/data/character_creation_strings.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

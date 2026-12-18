@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "scope": "year1_playable_clans_only",
+  "sources": [
+    "https://app.notion.com/p/e4c31faed66d4d489d36fb761afc4a4b",
+    "https://app.notion.com/p/2adffd3facc98071a0cafa571598e4f3"
+  ],
+  "rules_status": "display_only_official_values; not yet applied to creation or simulation",
+  "groups": [
+    {
+      "id": "classic",
+      "label": {
+        "es": "Clásicos",
+        "en": "Classics"
+      }
+    },
+    {
+      "id": "elemental",
+      "label": {
+        "es": "Elementales",
+        "en": "Elementals"
+      }
+    },
+    {
+      "id": "natura",
+      "label": {
+        "es": "Natura",
+        "en": "Natura"
+      }
+    },
+    {
+      "id": "dark",
+      "label": {
+        "es": "Oscuros",
+        "en": "Dark"
+      }
+    }
+  ],
+  "excluded": [
+    "hire",
+    "auguste",
+    "chronos",
+    "sentimiento"
+  ],
+  "clans": [
+    {
+      "id": "phalantas",
+      "name": "Phalantas",
+      "type": "classic",
+      "alias": {
+        "es": "Los Sabios",
+        "en": "The Wise"
+      },
+      "element": null,
+      "description": {
+        "es": "Defensores de las creaciones de Madre Tierra, responsables y guiados por su sentido de la justicia. Suelen emplear escudos y armas contundentes.",
+        "en": "Defenders of Mother Earth’s creations, driven by responsibility and a sense of justice. They often wield shields and blunt weapons."
+      },
+      "canonical_colors": {
+        "es": "Blanco y rojo",
+        "en": "White and red"
+      },
+      "display_swatches": [
+        "#eee8df",
+        "#9d3432"
+      ],
+      "bonuses": [
+        {
+          "es": "+20 Escudo",
+          "en": "+20 Shield"
+        },
+        {
+          "es": "+20 Primeros Auxilios",
+          "en": "+20 First Aid"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 ITC",
+          "en": "−5 ITC"
+        }
+      ],
+      "field_preview": "phalantas_expedicion_atlas.webp"
+    },
+    {
+      "id": "helena",
+      "name": "Helena",
+      "type": "classic",
+      "alias": {
+        "es": "Los Centinelas",
+        "en": "The Sentinels"
+      },
+      "element": null,
+      "description": {
+        "es": "Vigías, informadores y mensajeros de extraordinaria visión y velocidad. Destacan por las armas a distancia enlazadas Arkhánicamente.",
+        "en": "Lookouts, informants and messengers with exceptional sight and speed. They excel with Arkhana-linked ranged weapons."
+      },
+      "canonical_colors": {
+        "es": "Azul y gris",
+        "en": "Blue and grey"
+      },
+      "display_swatches": [
+        "#416e9b",
+        "#92989d"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 TR Estabilidad",
+          "en": "+10 Stability resistance roll"
+        },
+        {
+          "es": "+20 Armas de Arkhana",
+          "en": "+20 Arkhana Weapons"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 PRE",
+          "en": "−5 PRE"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "kali",
+      "name": "Kali",
+      "type": "classic",
+      "alias": {
+        "es": "Los Guardianes",
+        "en": "The Guardians"
+      },
+      "element": null,
+      "description": {
+        "es": "Guerreros de élite especializados en el combate cuerpo a cuerpo. Su poder los convierte en avanzadilla contra el Muro.",
+        "en": "Elite warriors skilled in close combat. Their power often places them at the forefront against the Wall."
+      },
+      "canonical_colors": {
+        "es": "Blanco y naranja",
+        "en": "White and orange"
+      },
+      "display_swatches": [
+        "#eee8df",
+        "#d77d37"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 TR Dolor",
+          "en": "+10 Pain resistance roll"
+        },
+        {
+          "es": "+20 Pelea",
+          "en": "+20 Brawling"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−20 a la reserva máxima inicial de Arkhana",
+          "en": "−20 to initial maximum Arkhana reserve"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "irio",
+      "name": "Irio",
+      "type": "classic",
+      "alias": {
+        "es": "Los Mentalistas",
+        "en": "The Mentalists"
+      },
+      "element": null,
+      "description": {
+        "es": "Especialistas en la lectura, alteración y control de la mente. Suelen ejercer como interrogadores e investigadores.",
+        "en": "Specialists in reading, altering and controlling minds. They often act as interrogators and investigators."
+      },
+      "canonical_colors": {
+        "es": "Dorado",
+        "en": "Gold"
+      },
+      "display_swatches": [
+        "#cfac50"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 TR Arkhana",
+          "en": "+10 Arkhana resistance roll"
+        },
+        {
+          "es": "+20 Persuadir",
+          "en": "+20 Persuasion"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 FUE",
+          "en": "−5 FUE"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "orfeo",
+      "name": "Orfeo",
+      "type": "classic",
+      "alias": {
+        "es": "Los Cazadores",
+        "en": "The Hunters"
+      },
+      "element": null,
+      "description": {
+        "es": "Protectores de los débiles y perseguidores de criminales. Reciben un entrenamiento exigente y se especializan en enfrentarse a otros Arkhanos.",
+        "en": "Protectors of the vulnerable and hunters of criminals. They undergo demanding training and specialize in facing other Arkhanos."
+      },
+      "canonical_colors": {
+        "es": "Tonos oscuros",
+        "en": "Dark tones"
+      },
+      "display_swatches": [
+        "#252e32"
+      ],
+      "bonuses": [
+        {
+          "es": "+20 Observar",
+          "en": "+20 Observe"
+        },
+        {
+          "es": "+20 Buscar",
+          "en": "+20 Search"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 INT",
+          "en": "−5 INT"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "alauri",
+      "name": "Alauri",
+      "type": "classic",
+      "alias": {
+        "es": "Los Artistas",
+        "en": "The Artists"
+      },
+      "element": null,
+      "description": {
+        "es": "Vinculados a la pintura, la escultura, la música, la poesía y otras artes. Sus Arkhánicos suelen reforzar a sus compañeros.",
+        "en": "Bound to painting, sculpture, music, poetry and other arts. Their Arkhana abilities often strengthen their companions."
+      },
+      "canonical_colors": {
+        "es": "Vivos y luminosos (sin morado)",
+        "en": "Bright, luminous colours (no purple)"
+      },
+      "display_swatches": [],
+      "bonuses": [
+        {
+          "es": "+40 a una habilidad de Arte o Música",
+          "en": "+40 to one Art or Music skill"
+        },
+        {
+          "es": "+20 Saber Popular",
+          "en": "+20 Folk Knowledge"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 AGI",
+          "en": "−5 AGI"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "vessa",
+      "name": "Vessa",
+      "type": "classic",
+      "alias": {
+        "es": "Los Asesinos",
+        "en": "The Assassins"
+      },
+      "element": null,
+      "description": {
+        "es": "Rápidos, sigilosos y difíciles de detectar. Se distinguen por su facilidad para ocultarse y explorar. Suelen tener ojos rasgados y piel pálida.",
+        "en": "Fast, stealthy and hard to detect. They excel at concealment and exploration. They often have almond-shaped eyes and pale skin."
+      },
+      "canonical_colors": {
+        "es": "Negro",
+        "en": "Black"
+      },
+      "display_swatches": [
+        "#222427"
+      ],
+      "bonuses": [
+        {
+          "es": "+1 acción de Movimiento adicional por turno",
+          "en": "+1 extra Movement action per turn"
+        },
+        {
+          "es": "+20 Ocultarse",
+          "en": "+20 Hide"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 CON",
+          "en": "−5 CON"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "aldaleon",
+      "name": "Aldaleon",
+      "type": "elemental",
+      "alias": {
+        "es": "Los Valientes",
+        "en": "The Brave"
+      },
+      "element": {
+        "es": "Fuego",
+        "en": "Fire"
+      },
+      "description": {
+        "es": "Guerreros orgullosos, decididos y temperamentales. Dominan el Fuego y suelen combatir con armas de filo.",
+        "en": "Proud, determined and passionate warriors. They wield Fire and often fight with bladed weapons."
+      },
+      "canonical_colors": {
+        "es": "Carmesí",
+        "en": "Crimson"
+      },
+      "display_swatches": [
+        "#ad3634"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 FUE",
+          "en": "+10 FUE"
+        },
+        {
+          "es": "+10 Armas de Filo",
+          "en": "+10 Bladed Weapons"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 ITC",
+          "en": "−5 ITC"
+        },
+        {
+          "es": "Doble daño de Arkhánicos de Agua",
+          "en": "Double damage from Water Arkhana abilities"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "brisea",
+      "name": "Brisea",
+      "type": "elemental",
+      "alias": {
+        "es": "Los Viajeros",
+        "en": "The Travellers"
+      },
+      "element": {
+        "es": "Aire",
+        "en": "Air"
+      },
+      "description": {
+        "es": "Viajeros sociables que se adaptan a distintas culturas. Prefieren ropas ligeras y armas arrojadizas, aprovechando el Aire.",
+        "en": "Sociable travellers who adapt to other cultures. They prefer light clothing and thrown weapons, harnessing Air."
+      },
+      "canonical_colors": {
+        "es": "Azul claro",
+        "en": "Light blue"
+      },
+      "display_swatches": [
+        "#89b7ce"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 AGI",
+          "en": "+10 AGI"
+        },
+        {
+          "es": "+10 Armas Arrojadizas",
+          "en": "+10 Thrown Weapons"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 PRE",
+          "en": "−5 PRE"
+        },
+        {
+          "es": "Doble daño de Arkhánicos de Fuego",
+          "en": "Double damage from Fire Arkhana abilities"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "portos",
+      "name": "Portos",
+      "type": "elemental",
+      "alias": {
+        "es": "Los Seguros",
+        "en": "The Steadfast"
+      },
+      "element": {
+        "es": "Tierra",
+        "en": "Earth"
+      },
+      "description": {
+        "es": "Robustos, conservadores y firmes. Controlan la Tierra y prefieren armas contundentes como martillos y mazas.",
+        "en": "Sturdy, conservative and steadfast. They wield Earth and favour blunt weapons such as hammers and maces."
+      },
+      "canonical_colors": {
+        "es": "Marrón y gris",
+        "en": "Brown and grey"
+      },
+      "display_swatches": [
+        "#8d6749",
+        "#9b9e9d"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 CON",
+          "en": "+10 CON"
+        },
+        {
+          "es": "+10 Armas Contundentes",
+          "en": "+10 Blunt Weapons"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 AGI",
+          "en": "−5 AGI"
+        },
+        {
+          "es": "Doble daño de Arkhánicos de Aire",
+          "en": "Double damage from Air Arkhana abilities"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "dominari",
+      "name": "Dominari",
+      "type": "elemental",
+      "alias": {
+        "es": "Los Mentirosos",
+        "en": "The Liars"
+      },
+      "element": {
+        "es": "Agua",
+        "en": "Water"
+      },
+      "description": {
+        "es": "Espías, investigadores y manipuladores. Dominan el Agua y prefieren las armas perforantes o de asta.",
+        "en": "Spies, investigators and manipulators. They wield Water and favour piercing weapons or polearms."
+      },
+      "canonical_colors": {
+        "es": "Azul oscuro",
+        "en": "Dark blue"
+      },
+      "display_swatches": [
+        "#254568"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 INT",
+          "en": "+10 INT"
+        },
+        {
+          "es": "+10 Armas Perforantes",
+          "en": "+10 Piercing Weapons"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−5 FUE",
+          "en": "−5 FUE"
+        },
+        {
+          "es": "Doble daño de Arkhánicos de Rayo",
+          "en": "Double damage from Lightning Arkhana abilities"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "vendhimia",
+      "name": "Vendhimia",
+      "type": "natura",
+      "alias": {
+        "es": "Los Druidas",
+        "en": "The Druids"
+      },
+      "element": null,
+      "description": {
+        "es": "Sabios consejeros unidos a plantas, bosques y ciclos naturales. Visten túnicas y suelen portar runas relacionadas con la Natura.",
+        "en": "Wise advisers bound to plants, forests and natural cycles. They wear robes and often bear runes tied to Natura."
+      },
+      "canonical_colors": {
+        "es": "Verde y marrón",
+        "en": "Green and brown"
+      },
+      "display_swatches": [
+        "#55764c",
+        "#886347"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 TR Enfermedades",
+          "en": "+10 Disease resistance roll"
+        },
+        {
+          "es": "+20 Herbolaria",
+          "en": "+20 Herbalism"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−10 TR Venenos",
+          "en": "−10 Poison resistance roll"
+        },
+        {
+          "es": "−20 Callejear",
+          "en": "−20 Streetwise"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "firan",
+      "name": "Firan",
+      "type": "natura",
+      "alias": {
+        "es": "Las Bestias",
+        "en": "The Beasts"
+      },
+      "element": null,
+      "description": {
+        "es": "Combatientes ligados a los animales. Sus Arkhánicos potencian sus capacidades físicas y pueden permitirles adoptar formas bestiales.",
+        "en": "Fighters bound to animals. Their Arkhana abilities enhance their physical capabilities and may allow bestial forms."
+      },
+      "canonical_colors": {
+        "es": "Marrón y verde",
+        "en": "Brown and green"
+      },
+      "display_swatches": [
+        "#876044",
+        "#647d48"
+      ],
+      "bonuses": [
+        {
+          "es": "+10 TR Venenos",
+          "en": "+10 Poison resistance roll"
+        },
+        {
+          "es": "+20 Domar",
+          "en": "+20 Taming"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "−10 TR Enfermedades",
+          "en": "−10 Disease resistance roll"
+        },
+        {
+          "es": "−20 Persuadir",
+          "en": "−20 Persuasion"
+        }
+      ],
+      "field_preview": null
+    },
+    {
+      "id": "orestes",
+      "name": "Orestes",
+      "type": "dark",
+      "alias": {
+        "es": "Los Brujos",
+        "en": "The Sorcerers"
+      },
+      "element": null,
+      "description": {
+        "es": "Investigadores inteligentes y curiosos, vinculados a la Arkhana Oscura. Tras la llegada del Muro, su clan fue perseguido y sigue siendo mal visto.",
+        "en": "Intelligent, curious researchers tied to Dark Arkhana. Their clan was persecuted after the Wall arrived and remains mistrusted."
+      },
+      "canonical_colors": {
+        "es": "Negro y plata",
+        "en": "Black and silver"
+      },
+      "display_swatches": [
+        "#222427",
+        "#b6c0c6"
+      ],
+      "bonuses": [
+        {
+          "es": "+20 Arma: Guantelete",
+          "en": "+20 Weapon: Gauntlet"
+        },
+        {
+          "es": "+20 Conocimiento del Muro",
+          "en": "+20 Knowledge of the Wall"
+        }
+      ],
+      "penalties": [
+        {
+          "es": "Mal vistos por el resto de clanes",
+          "en": "Mistrusted by other clans"
+        }
+      ],
+      "field_preview": null
+    }
+  ]
+}

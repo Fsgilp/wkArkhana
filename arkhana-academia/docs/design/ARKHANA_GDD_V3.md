@@ -11,7 +11,24 @@ Estado: especificación funcional inicial. Los contratos técnicos son propuesta
 - D100: Vertical slice completo antes de producir todo el curso.
 
 ## Visión
-Aventura gráfica 2D point-and-click y RPG táctico, estética anime y fondos pictóricos de fantasía oscura, interfaz morada/dorada y pergamino. Academia como núcleo social, académico y exploratorio. La formación de siete años prepara el enfrentamiento contra el Muro; no hay una trama anual obligatoria. Producto inicial comercial: Año I completo; primera entrega interna: vertical slice, no curso entero. Referencia estética Monkey Island 3, no copiar propiedad intelectual.
+Aventura gráfica 2D point-and-click y RPG táctico, estética anime y fondos pictóricos de fantasía oscura, interfaz azul marino/dorada y pergamino. Academia como núcleo social, académico y exploratorio. La formación de siete años prepara el enfrentamiento contra el Muro; no hay una trama anual obligatoria. Producto inicial comercial: Año I completo; primera entrega interna: vertical slice, no curso entero. Referencia estética Monkey Island 3, no copiar propiedad intelectual.
+
+## Adenda cromática vinculante
+
+La dirección artística prohibe el morado en ropajes, telas, ojos y rasgos
+ordinarios ajenos al Muro de Oscuridad y sus lokis. La restricción comprende
+violeta, lila, malva y púrpura. El azul marino con oro es una propuesta
+provisional para uniformes sin clan, no una identidad oficial de clan.
+Aplicación y reservas: [regla cromática](../integration/character_creation_v2/DIRECCION_ARTISTICA_CANON.md).
+
+## Adenda artística de clanes
+
+Uniforme académico común en clases y vestimenta de clan en expediciones. Las
+decisiones visuales aprobadas del autor y sus límites figuran en la
+[adenda artística](../integration/clan_field_previews_v1/ADENDA_ARTISTICA_APROBADA.md):
+complementan la biblia y sustituyen propuestas artísticas anteriores cuando
+haya conflicto explícito; no alteran reglas ni decisiones D001–D100.
+
 ## Bucle
 Consultar calendario y diario → elegir hasta tres destinos → explorar, estudiar, investigar, colaborar o entrenar → resolver acciones/puzles/combates según reglas → persistir consecuencias → descansar. Expediciones congelan calendario académico. Exámenes opcionales y consecuencias contextuales. 210 días ordinarios (14×15) y un día Auguste. Orientación no vinculante 35/15/50 de visitas ordinarias entre clases, estudio y aventuras/social.
 ## Sistemas

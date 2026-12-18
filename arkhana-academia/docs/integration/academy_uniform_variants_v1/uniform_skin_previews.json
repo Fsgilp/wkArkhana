@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "purpose": "academy_uniform_preview_only",
+  "size": [
+    768,
+    1024
+  ],
+  "variants": {
+    "aldaleon": {
+      "boy": "assets/academy_uniforms/aldaleon_boy_academy.png",
+      "girl": "assets/academy_uniforms/aldaleon_girl_academy.png"
+    },
+    "portos": {
+      "boy": "assets/academy_uniforms/portos_boy_academy.png",
+      "girl": "assets/academy_uniforms/portos_girl_academy.png"
+    }
+  }
+}

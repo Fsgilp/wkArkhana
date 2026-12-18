@@ -36,7 +36,7 @@ Desde la raíz del proyecto, ejecuta el runner headless:
 
 Comprueba la escena nativa del menú, el cambio de idioma es/en, las vistas de
 opciones, créditos y licencia, la lectura editable de CSV/JSON con fixtures,
-la validación de partidas y el lanzamiento de P0 desde Nueva partida. Usa
+la validación de partidas y el lanzamiento técnico directo de P0. Usa
 fixtures temporales y no requiere borrar ni sobrescribir ranuras personales.
 Es una prueba lógica headless; no valida composición, animación ni legibilidad
 visual. Los resultados y pendientes están en
@@ -51,8 +51,26 @@ Desde la raíz del proyecto, ejecuta:
 ```
 
 Comprueba carga de la escena y la ilustración, fuente y textos ES/EN, preferencia
-de movimiento reducido de UI0, apertura del selector real de ranuras y retorno
-al menú. No carga, borra ni sobrescribe partidas. Es una regresión headless y
+de movimiento reducido de UI0, fondo estable con efectos ambientales activos,
+apertura del selector real de ranuras y retorno al menú. No carga, borra ni
+sobrescribe partidas. Es una regresión headless y
 no confirma la composición visual. Para verla en Godot, abre
 `game/gui/death_screen/death_screen_preview.tscn` y ejecuta la escena actual
 con F6; no está conectada a un evento oficial de muerte.
+
+## Regresión de creación de personaje V2
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_creation_v2_regression.gd
+```
+
+Comprueba el arranque, las selecciones, la navegación desde UI0 y el retorno,
+el borrador, la ausencia de cambios en guardados, ES/EN, movimiento reducido y
+ayudas mediante señales de ratón y foco. Verifica la geometría lógica a
+1280×720 y 1920×1080, el encaje ES/EN y el tamaño de texto al escalar a
+720p, el centrado del formulario, los 14 IDs y hashes de atlas, las 28 regiones
+de expedición, las cuatro variantes académicas y transiciones, navegación,
+localización, ayudas y la estabilidad del fondo; no
+sustituye la revisión visual interactiva ni prueba pantalla completa real.
+La elección del clan se conserva solo en el borrador; cuestionario y aspecto
+todavía no están implementados.

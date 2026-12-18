@@ -1,0 +1,146 @@
+{
+  "CLAN_TITLE": {
+    "es": "Elige tu clan",
+    "en": "Choose your clan"
+  },
+  "CLAN_YEAR": {
+    "es": "La Academia · Año I",
+    "en": "The Academy · Year I"
+  },
+  "CLAN_IDENTITY": {
+    "es": "Identidad",
+    "en": "Identity"
+  },
+  "CLAN_STEP": {
+    "es": "Clan",
+    "en": "Clan"
+  },
+  "CLAN_APPEARANCE": {
+    "es": "Aspecto",
+    "en": "Appearance"
+  },
+  "CLAN_SHEET": {
+    "es": "Ficha",
+    "en": "Character sheet"
+  },
+  "CLAN_BONUSES": {
+    "es": "Bonificadores",
+    "en": "Bonuses"
+  },
+  "CLAN_PENALTIES": {
+    "es": "Penalizadores y particularidades",
+    "en": "Penalties and traits"
+  },
+  "CLAN_COLORS": {
+    "es": "Colores del clan",
+    "en": "Clan colours"
+  },
+  "CLAN_ACADEMY": {
+    "es": "Uniforme académico",
+    "en": "Academy uniform"
+  },
+  "CLAN_FIELD": {
+    "es": "Vestimenta de clan",
+    "en": "Clan attire"
+  },
+  "CLAN_FIELD_PENDING": {
+    "es": "Diseño de vestimenta del clan pendiente de aprobación.",
+    "en": "Clan attire design awaits approval."
+  },
+  "CLAN_BOY": {
+    "es": "Chico",
+    "en": "Boy"
+  },
+  "CLAN_GIRL": {
+    "es": "Chica",
+    "en": "Girl"
+  },
+  "CLAN_BACK": {
+    "es": "Volver",
+    "en": "Back"
+  },
+  "CLAN_CONFIRM": {
+    "es": "Elegir clan",
+    "en": "Choose clan"
+  },
+  "CLAN_CONFIRMED": {
+    "es": "Clan elegido",
+    "en": "Clan chosen"
+  },
+  "CLAN_CHOSEN_MESSAGE": {
+    "es": "Has elegido pertenecer al clan {clan}.",
+    "en": "You have chosen to belong to clan {clan}."
+  },
+  "CLAN_NEXT_STEP": {
+    "es": "La personalización del aspecto será el siguiente paso.",
+    "en": "Appearance customization will be the next step."
+  },
+  "CLAN_RETURN": {
+    "es": "Volver a los clanes",
+    "en": "Return to clans"
+  },
+  "CLAN_PAUSE": {
+    "es": "Pausar movimiento",
+    "en": "Pause motion"
+  },
+  "CLAN_RESUME": {
+    "es": "Activar movimiento",
+    "en": "Resume motion"
+  },
+  "CLAN_FULLSCREEN": {
+    "es": "Pantalla completa",
+    "en": "Fullscreen"
+  },
+  "CLAN_EXIT_FULLSCREEN": {
+    "es": "Salir de pantalla completa",
+    "en": "Exit fullscreen"
+  },
+  "CLAN_METHOD_TITLE": {
+    "es": "¿Cómo elegirás tu clan?",
+    "en": "How will you choose your clan?"
+  },
+  "CLAN_DIRECT": {
+    "es": "Elegir directamente",
+    "en": "Choose directly"
+  },
+  "CLAN_DIRECT_DETAIL": {
+    "es": "Consulta los clanes y elige tu destino.",
+    "en": "Browse the clans and choose your destiny."
+  },
+  "CLAN_QUIZ": {
+    "es": "Realizar el cuestionario",
+    "en": "Take the questionnaire"
+  },
+  "CLAN_QUIZ_PENDING": {
+    "es": "El cuestionario de afinidad todavía no está disponible.",
+    "en": "The affinity questionnaire is not available yet."
+  },
+  "CLAN_PREVIEW": {
+    "es": "Vista del personaje",
+    "en": "Character preview"
+  },
+  "CLAN_APPEARANCE_DESC": {
+    "es": "El uniforme es común a los alumnos. En las expediciones se utiliza la vestimenta propia del clan.",
+    "en": "Students share a common uniform. On expeditions they wear their own clan attire."
+  },
+  "CLAN_HELP_CHOICE": {
+    "es": "Explora las características del clan antes de elegirlo.",
+    "en": "Explore the clan’s traits before choosing."
+  },
+  "CLAN_HELP_BONUSES": {
+    "es": "Modificadores oficiales durante la creación. Las características base se calcularán en la ficha.",
+    "en": "Official creation modifiers. Base characteristics are calculated in the character sheet."
+  },
+  "CLAN_HELP_PENALTIES": {
+    "es": "Las particularidades incluyen restricciones numéricas y consecuencias de juego.",
+    "en": "Traits may include numerical restrictions and gameplay consequences."
+  },
+  "CLAN_HELP_ACADEMY": {
+    "es": "Uniforme común de las clases y actividades académicas.",
+    "en": "Common uniform for classes and academic activities."
+  },
+  "CLAN_HELP_FIELD": {
+    "es": "Indumentaria del clan para aventuras y expediciones.",
+    "en": "Clan attire for adventures and expeditions."
+  }
+}

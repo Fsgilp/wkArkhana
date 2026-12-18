@@ -3,18 +3,75 @@
 Registro breve de cambios y próximos pasos. Se actualiza al cerrar cada bloque
 de trabajo; no se genera automáticamente mientras los archivos cambian.
 
-**Actualizado:** 2026-12-17
+**Actualizado:** 2026-12-18
 
 ## Estado actual
 
-UI0 integra el menú principal nativo V2 como entrada del proyecto; P0 sigue
-accesible desde Nueva partida. UI-DEATH está integrado como escena de prueba
+UI0 integra el menú principal nativo V2 como entrada del proyecto; Nueva partida
+abre la creación V2 aislada. P0 conserva su acceso técnico desde el launcher,
+pero todavía no se inicia desde el flujo incompleto de creación.
+UI-DEATH está integrado como escena de prueba
 aislada, sin evento de muerte oficial ni cambios al arranque. Las regresiones
 UI0, P0 y UI-DEATH pasan en headless; la aceptación visual sigue pendiente.
 GDD V3 es la referencia actual; el detalle está en
 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## Registro
+
+### 2026-12-18
+
+- Integradas las cuatro vistas académicas entregadas de Aldaleon y Portos,
+  según clan inspeccionado y sexo. Al volver a Identidad se muestra la variante
+  del clan confirmado; expedición y demás clanes conservan sus recursos. Las
+  cuatro regresiones headless pasan (código 0) con avisos previos de RID; se
+  revisaron capturas aisladas de las cuatro variantes a 1280×720 y 1920×1080.
+  La aceptación visual interactiva y la pantalla completa real siguen pendientes.
+- Integrado el selector directo nativo V1 con el catálogo de 14 clanes y las
+  28 vistas de expedición aprobadas; Irio utiliza sus regiones particulares.
+  La elección permanece en el borrador y no aplica modificadores ni guarda
+  partida; el cuestionario y aspecto siguen pendientes. En esa etapa el uniforme
+  era una referencia genérica sin variantes de tez Aldaleon/Portos.
+  La adenda artística está indexada; las cuatro regresiones headless pasan
+  con código 0 y persisten los avisos previos de recursos/RID. Revisadas
+  capturas renderizadas aisladas y montaje de los 28 recortes; la interacción
+  manual en Godot y la pantalla completa real quedan pendientes.
+- Indexada la biblia visual de clanes, sus 141 referencias y láminas. Revisada
+  la creación actual y preparada la arquitectura documental de apariencia y el
+  [inventario de recursos pendientes](CLAN_ASSETS_PENDING.md): uniforme común
+  separado de expedición, variantes y animación por aprobar. Sin cambios en
+  pantallas, lógica, guardados ni recursos jugables.
+- Integrada la creación V2 como escena nativa aislada: identidad, chico/chica,
+  dificultades temporales y elección del método directo/cuestionario. Se
+  conserva el borrador al volver de Clan a Identidad sin crear partida ni
+  asignar clan.
+- Importados el fondo y el atlas entregados, con dos regiones `768×1024`,
+  Cormorant, movimiento reducido y textos ES/EN editables. Nueva partida pasa
+  por esta escena antes de cualquier inicio P0 futuro.
+- Registrada la regla cromática vinculante: el morado queda prohibido en
+  ropajes, telas, ojos y rasgos ordinarios ajenos al Muro y sus lokis.
+  En esa fase el catálogo aún estaba pendiente; preguntas, atributos y efectos
+  concretos siguen pendientes.
+- Corregidos errores de inicialización de la vista previa y del runner V2.
+  Con Godot 4.7 pasan las regresiones headless de creación, UI0, P0 y UI-DEATH;
+  arranque principal y vista previa también terminan con código 0. Persisten
+  los avisos previos de recursos/RID al cierre. La geometría lógica se comprobó
+  a 1280×720 y 1920×1080; la revisión renderizada y la pantalla completa real
+  siguen pendientes.
+- Ampliados textos, campos, botones y ayudas de creación, conservando Cormorant
+  y la paleta azul y oro. Comprobadas capturas renderizadas de Identidad y Clan
+  en un viewport aislado y geometría ES/EN a ambas resoluciones. Las regresiones
+  de creación, UI0, P0 y UI-DEATH pasan en headless; siguen pendientes la
+  aceptación visual del autor y la prueba de pantalla completa real.
+- Equilibrado el espacio vertical del formulario junto a sus ayudas. Eliminado
+  el zoom continuo de los fondos de creación y muerte; se conservan una luz
+  ambiental suave en creación y la niebla, partículas y ojos del Segador.
+  Las regresiones comprueban fondos inmóviles y movimiento reducido; una prueba
+  renderizada comparó los píxeles de los fondos durante 1,2 s en ambas
+  resoluciones lógicas. La pantalla completa real sigue pendiente.
+- Ampliadas verticalmente las opciones de elección de clan. La ayuda no se
+  abre por el foco automático al entrar o volver: aparece al interactuar y se
+  muestra en un espacio propio sin ocultar el título ni las opciones. Se
+  mantiene disponible mediante foco de teclado.
 
 ### 2026-12-16
 

@@ -2,10 +2,19 @@
 
 ## Objetivo visual
 
-Fondos de fantasía pictóricos detallados y personajes anime 2D, con paleta
-nocturna azul/violeta, luz cálida dorada, arquitectura mágica e interfaz
-ornamental púrpura y oro. Es una dirección provisional hasta recibir aprobación
-visual del autor.
+Fondos de fantasía pictóricos detallados y personajes anime 2D, con luz cálida
+dorada, arquitectura mágica e interfaz ornamental azul marino, crema y oro.
+Esta dirección general debe respetar la
+[regla cromática vinculante](integration/character_creation_v2/DIRECCION_ARTISTICA_CANON.md).
+
+## Adenda cromática vinculante
+
+El morado está prohibido en ropajes, telas, ojos y rasgos ordinarios de
+personajes ajenos al Muro de Oscuridad y sus lokis. No usar morado, violeta,
+lila, malva, púrpura ni variantes percibidas como moradas en uniformes,
+accesorios textiles, cortinas, estandartes, iris, cabello o rasgos ordinarios.
+El significado cromático del morado se reserva al Muro y sus lokis; no atribuye
+por sí mismo una relación, condición o penalización narrativa.
 
 No copiar una obra de referencia. El Peludo debe conservar la silueta y
 proporciones descritas en `ARKHANA_CANON.md`; su diseño final necesita aprobación.

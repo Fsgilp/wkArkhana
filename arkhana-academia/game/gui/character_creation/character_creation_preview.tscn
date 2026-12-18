@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ce10i5kt0mbch"]
+
+[ext_resource type="PackedScene" path="res://game/gui/character_creation/character_creation.tscn" id="1"]
+
+[node name="CharacterCreationPreview" unique_id=88530052 instance=ExtResource("1")]
