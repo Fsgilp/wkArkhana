@@ -16,6 +16,8 @@ Entrada principal. Leer primero decisiones, GDD y roadmap; después solo módulo
 - [Biblia visual de clanes V1](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md) — canon confirmado y propuestas artísticas por validar.
 - [Adenda artística aprobada de clanes](integration/clan_field_previews_v1/ADENDA_ARTISTICA_APROBADA.md) — prevalece artísticamente sobre propuestas anteriores cuando haya conflicto.
 - [Selector directo de clanes V1](integration/clan_selection_v1/COPILOT_SELECCION_CLAN_V1.md) y [manifiesto de vistas aprobadas](integration/clan_field_previews_v1/clan_field_previews.json).
+- [Cuestionario de afinidad V1](integration/clan_questionnaire_v1/COPILOT_CUESTIONARIO_CLAN_V1.md): autorizado para integrar por el autor el 2026-12-19; orientación no vinculante, no reglas oficiales. El JSON y CSV activos están en `assets/ui/character_creation/data/`.
+- [Emblemas de clanes V1](integration/clan_emblems_v1/COPILOT_EMBLEMAS_CLANES_V1.md) y [manifiesto](integration/clan_emblems_v1/clan_emblems_manifest.json): diseños aprobados por el autor el 2026-12-19. El catálogo del juego determina los 14 clanes elegibles; los otros cuatro emblemas permanecen reservados.
 - [Guía de integración de la biblia](canon/visual_clanes/LEEME_COPILOT.md)
 - [Inventario de referencias de alumnos](canon/visual_clanes/alumnos_referencias.csv) — nombres de archivos, no matrículas confirmadas.
 - [Láminas de referencia de clanes](canon/visual_clanes/referencias/) — consulta, no recursos jugables.

@@ -2,7 +2,7 @@
 
 Estado: 28 conceptos estáticos de expedición aprobados e integrados como vistas
 de selección, más cuatro vistas académicas entregadas e integradas para
-Aldaleon y Portos. No son sprites ni capas. La arquitectura modular, las rutas
+Aldaleon y Portos y 14 emblemas jugables aprobados e integrados. No son sprites ni capas. La arquitectura modular, las rutas
 de producción futura y sus dimensiones siguen siendo propuestas sin aprobación.
 
 ## Fuentes y alcance
@@ -21,6 +21,11 @@ de producción futura y sus dimensiones siguen siendo propuestas sin aprobación
   contiene versiones, hashes y regiones de las 28 ilustraciones.
 - El [paquete de uniformes](integration/academy_uniform_variants_v1/COPILOT_UNIFORMES_ALDALEON_PORTOS.md)
   aporta cuatro imágenes completas para la vista académica; no aporta capas.
+- El [paquete de emblemas](integration/clan_emblems_v1/COPILOT_EMBLEMAS_CLANES_V1.md)
+  fue aprobado por el autor. Los 14 jugables están en
+  `assets/ui/character_creation/emblems/`; Auguste, Chronos, Hire e Infinito
+  se conservan únicamente en `docs/integration/clan_emblems_v1/assets/emblems/`
+  como reserva. No se infiere que Infinito sea Sentimiento.
 - Las 18 láminas de `canon/visual_clanes/referencias/` son consultas, no
   recursos jugables; `.gdignore` impide su importación. Conservar el RAR
   original fuera de los recursos de producción. No convertir las cartas en
@@ -32,12 +37,14 @@ de producción futura y sus dimensiones siguen siendo propuestas sin aprobación
 `assets/ui/character_creation/alumnos_base_atlas.webp` con dos regiones
 de 768×1024, una por chico/chica. El selector directo muestra el catálogo de
 14 clanes y los 14 atlas de expedición según el sexo del borrador; distingue
-clan consultado y confirmado en memoria. El cuestionario y el paso de aspecto
-no están implementados. El flujo no crea partida, no aplica modificadores y
+clan consultado y confirmado en memoria. El cuestionario orientativo usa el
+mismo selector; el paso de aspecto no está implementado. El flujo no crea partida, no aplica modificadores y
 no hay contrato de apariencia en guardados. El uniforme académico es una
 referencia estática, no un avatar personalizable. Aldaleon y Portos usan las
 cuatro vistas suministradas según clan y sexo; los demás clanes conservan el
 atlas común. Identidad utiliza el clan confirmado al volver desde el selector.
+Los emblemas son ornamentales, independientes del sexo y compartidos entre lista,
+detalle y afinidades; no se usan en las respuestas del cuestionario.
 
 ## Variantes académicas entregadas
 
@@ -87,7 +94,7 @@ Separar el catálogo validado del clan, el borrador de creación y los recursos
 visuales. Son responsabilidades futuras, no archivos ni API implementados:
 
 1. **Catálogo:** el selector ya usa el catálogo de presentación V1 y claves de
-   localización. El cuestionario futuro deberá usar el mismo catálogo autorizado;
+   localización. El cuestionario integrado usa el mismo catálogo autorizado;
    ni el CSV de cartas ni esta tabla son datos de ejecución. Sin atributos,
    poderes o preguntas inferidos de las ilustraciones.
 2. **Borrador de apariencia:** clan elegido, opción chico/chica y referencias

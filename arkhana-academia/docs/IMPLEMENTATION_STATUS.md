@@ -1,6 +1,6 @@
 # Estado de implementación
 
-Última actualización: 2026-12-18.
+Última actualización: 2026-12-19.
 
 ## Resumen
 
@@ -85,8 +85,15 @@ sea canon.
 - `game/gui/character_creation/` integra la identidad y el método de clan de
   la pantalla V2 con recursos entregados, atlas boy/girl, Cormorant, ayudas
   contextuales, localización ES/EN y preferencia de movimiento reducido.
-  Nueva partida abre esta escena aislada; no crea partidas ni asigna clan.
-  El cuestionario, la personalización y los efectos de dificultad permanecen pendientes.
+  Nueva partida abre esta escena aislada; no crea partidas ni asigna clan
+  automáticamente. La personalización y los efectos de dificultad permanecen pendientes.
+- Cuestionario de afinidad V1 integrado por autorización del autor, como
+  orientación editorial, no como regla. Valida el banco frente al catálogo de
+  14 clanes, baraja con RNG local una vez por intento y conserva respuestas
+  y orden en el borrador temporal. Recalcula resultados con todos los empates.
+  Cada recomendación confirma directamente el clan en el borrador y muestra
+  que Aspecto está pendiente; el catálogo sigue disponible para cualquier clan.
+  No altera otros sistemas.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -96,6 +103,10 @@ sea canon.
   contrato de guardado. La referencia de uniforme usa las cuatro variantes
   entregadas de Aldaleon/Portos por clan y sexo; el resto conserva el atlas
   común. No se modifica la tez por código.
+- Emblemas V1 aprobados por el autor: los 14 recursos de creación se comparten
+  entre lista, detalle y tarjetas de afinidad mediante una tabla visual por ID.
+  Los cuatro restantes se conservan en documentación como reserva, sin
+  incorporarlos al catálogo ni inferir equivalencias.
 
 ## Pruebas ejecutadas
 
@@ -115,6 +126,8 @@ sea canon.
 | Texto y créditos editables del menú | PASS headless | Fixtures temporales aislados demuestran lectura de CSV/JSON; se comprueba la licencia OFL incluida. El menú se apoya en recursos importados; no se certifica una build exportada |
 | Nueva partida desde el menú | PASS headless | La regresión de creación comprueba que la confirmación abre la escena V2 sin modificar guardados; todavía no inicia P0 |
 | Creación V2 y selector | PASS headless | `tests/character_creation_v2_regression.gd`: 14 IDs, hashes y 28 regiones, cuatro variantes académicas y sus transiciones, ES/EN, foco, borrador, navegación y geometría lógica a 1280×720 y 1920×1080; sin aceptación visual interactiva ni prueba de pantalla completa real |
+| Emblemas V1 | PASS headless | Las regresiones de creación y cuestionario verifican los 14 archivos, hashes, transparencia, identidad de textura y encaje en lista, detalle y recomendaciones, también con empates y ES/EN. No se ha revisado la composición interactiva en ventana ni pantalla completa. |
+| Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |
 | Revisión visual del menú V2 | NOT RUN | Pendiente comprobar composición, foco/teclado, mouse y animaciones a 1920×1080, 1280×720, ventana y pantalla completa frente a la referencia HTML |

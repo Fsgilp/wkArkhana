@@ -70,7 +70,21 @@ ayudas mediante señales de ratón y foco. Verifica la geometría lógica a
 1280×720 y 1920×1080, el encaje ES/EN y el tamaño de texto al escalar a
 720p, el centrado del formulario, los 14 IDs y hashes de atlas, las 28 regiones
 de expedición, las cuatro variantes académicas y transiciones, navegación,
-localización, ayudas y la estabilidad del fondo; no
+los 14 emblemas, localización, ayudas y la estabilidad del fondo; no
 sustituye la revisión visual interactiva ni prueba pantalla completa real.
-La elección del clan se conserva solo en el borrador; cuestionario y aspecto
-todavía no están implementados.
+La elección del clan se conserva solo en el borrador; el aspecto todavía no
+está implementado.
+
+## Regresión del cuestionario de afinidad
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/clan_questionnaire_regression.gd
+```
+
+Valida el banco, puntuaciones, empates, exclusiones, navegación, conservación
+del intento, elección directa desde resultados, emblemas y geometría lógica
+de preguntas y tarjetas en ES/EN. Los mensajes de
+error por respuestas incompletas e inválidas son deliberados. No verifica la
+apariencia renderizada ni la interacción en ventana o pantalla completa.
+Las pruebas Node de referencia se ejecutan desde `docs/integration/clan_questionnaire_v1/`
+con `node test_questionnaire.js` y `node test_preview_logic.js`.

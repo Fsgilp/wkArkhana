@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "status": "proposal_for_author_approval",
+  "eligible_clan_ids": [
+    "phalantas",
+    "helena",
+    "kali",
+    "irio",
+    "orfeo",
+    "alauri",
+    "vessa",
+    "aldaleon",
+    "brisea",
+    "portos",
+    "dominari",
+    "vendhimia",
+    "firan",
+    "orestes"
+  ],
+  "excluded_clan_ids": [
+    "hire",
+    "auguste",
+    "chronos",
+    "sentimiento"
+  ],
+  "settings": {
+    "question_count": 14,
+    "options_per_question": 4,
+    "required_answers": 14,
+    "primary_weight": 2,
+    "secondary_weight": 1,
+    "recommendation_limit": 3,
+    "include_ties_at_cutoff": true,
+    "shuffle_options_once_per_attempt": true,
+    "question_order": "fixed",
+    "max_score_per_clan": 12,
+    "score_type": "affinity_points_not_probability"
+  },
+  "source_notes": {
+    "basis": "Previously established selection catalogue, clans_catalog.json, ARKHANA_SELECCION_CLAN_V1; user-confirmed mixed selection and 14 eligible clans.",
+    "questionnaire": "New situational writing and scoring proposal, not official tabletop rules; hypothetical scenes, not fixed quests."
+  },
+  "ui": {
+    "eyebrow": {
+      "es": "LA ACADEMIA · AÑO I",
+      "en": "THE ACADEMY · YEAR I"
+    },
+    "title": {
+      "es": "Tu afinidad de clan",
+      "en": "Your clan affinity"
+    },
+    "identity": {
+      "es": "Identidad",
+      "en": "Identity"
+    },
+    "clan": {
+      "es": "Clan",
+      "en": "Clan"
+    },
+    "appearance": {
+      "es": "Aspecto",
+      "en": "Appearance"
+    },
+    "sheet": {
+      "es": "Ficha",
+      "en": "Character sheet"
+    },
+    "intro": {
+      "es": "No hay respuestas correctas. Elige la opción que mejor represente tu manera de actuar. El resultado es orientativo: tú eliges tu clan.",
+      "en": "There are no right answers. Choose the option that best reflects how you would act. The result is a recommendation: the final choice is yours."
+    },
+    "question_count": {
+      "es": "Pregunta {current} de {total}",
+      "en": "Question {current} of {total}"
+    },
+    "back": {
+      "es": "Anterior",
+      "en": "Previous"
+    },
+    "next": {
+      "es": "Siguiente",
+      "en": "Next"
+    },
+    "results": {
+      "es": "Ver afinidades",
+      "en": "See affinities"
+    },
+    "direct": {
+      "es": "Elegir clan directamente",
+      "en": "Choose clan directly"
+    },
+    "restart": {
+      "es": "Repetir cuestionario",
+      "en": "Retake questionnaire"
+    },
+    "leave_confirm": {
+      "es": "¿Reiniciar el cuestionario? Se borrarán únicamente las respuestas de este intento.",
+      "en": "Restart the questionnaire? Only this attempt’s answers will be cleared."
+    },
+    "result_title": {
+      "es": "Tu posible camino",
+      "en": "Your possible path"
+    },
+    "result_intro": {
+      "es": "Estas son las afinidades más próximas a tus respuestas. No estás obligado a elegir ninguno de estos clanes.",
+      "en": "These affinities best match your answers. You are not required to choose any of these clans."
+    },
+    "top": {
+      "es": "Mayor afinidad",
+      "en": "Highest affinity"
+    },
+    "other": {
+      "es": "Afinidad destacada",
+      "en": "Strong affinity"
+    },
+    "tie": {
+      "es": "Varios clanes comparten la mayor afinidad. Todos tienen la misma prioridad en esta orientación.",
+      "en": "Several clans share the highest affinity. They have equal priority in this recommendation."
+    },
+    "all_clans": {
+      "es": "Ver los 14 clanes",
+      "en": "View all 14 clans"
+    },
+    "choose": {
+      "es": "Elegir este clan",
+      "en": "Choose this clan"
+    },
+    "confirm": {
+      "es": "Confirmar clan",
+      "en": "Confirm clan"
+    },
+    "catalog_title": {
+      "es": "Elige tu clan",
+      "en": "Choose your clan"
+    },
+    "catalog_intro": {
+      "es": "Puedes seleccionar cualquier clan disponible, con independencia del resultado del cuestionario.",
+      "en": "You may choose any available clan, regardless of the questionnaire result."
+    },
+    "review_answers": {
+      "es": "Revisar respuestas",
+      "en": "Review answers"
+    },
+    "return_results": {
+      "es": "Volver a afinidades",
+      "en": "Back to affinities"
+    },
+    "return_quiz": {
+      "es": "Volver al cuestionario",
+      "en": "Back to questionnaire"
+    },
+    "selected": {
+      "es": "Clan seleccionado",
+      "en": "Selected clan"
+    },
+    "selected_desc": {
+      "es": "Has elegido {clan}. Puedes cambiar tu elección antes de continuar.",
+      "en": "You have chosen {clan}. You can change your choice before continuing."
+    },
+    "change": {
+      "es": "Cambiar elección",
+      "en": "Change choice"
+    },
+    "error": {
+      "es": "Selecciona una respuesta para continuar.",
+      "en": "Select an answer to continue."
+    },
+    "nothing_saved": {
+      "es": "La elección se conserva en esta pantalla.",
+      "en": "Your choice is retained on this screen."
+    }
+  },
+  "reasons": {
+    "phalantas": {
+      "es": "Tus decisiones muestran responsabilidad, protección y sentido de la justicia.",
+      "en": "Your choices show responsibility, protection and a sense of justice."
+    },
+    "helena": {
+      "es": "Tus respuestas valoran la vigilancia, la atención y la información fiable.",
+      "en": "Your answers value vigilance, attention and reliable information."
+    },
+    "kali": {
+      "es": "Tus respuestas favorecen la disciplina física, el entrenamiento y el dominio del combate cercano.",
+      "en": "Your answers favour physical discipline, training and mastery of close combat."
+    },
+    "irio": {
+      "es": "Te interesa comprender la mente, las emociones y la influencia sobre los demás.",
+      "en": "You are interested in understanding minds, emotions and influence on others."
+    },
+    "orfeo": {
+      "es": "Tus decisiones apuntan a la búsqueda de pruebas, la defensa de los débiles y la justicia.",
+      "en": "Your choices point to gathering evidence, defending the vulnerable and justice."
+    },
+    "alauri": {
+      "es": "Tus respuestas destacan la creatividad, la expresión artística y la cooperación.",
+      "en": "Your answers emphasise creativity, artistic expression and cooperation."
+    },
+    "vessa": {
+      "es": "Te atraen la discreción, la exploración silenciosa y encontrar caminos que otros no ven.",
+      "en": "You are drawn to discretion, quiet exploration and finding paths others overlook."
+    },
+    "aldaleon": {
+      "es": "Tus respuestas destacan el valor, la determinación y la iniciativa ante las dificultades.",
+      "en": "Your answers emphasise courage, determination and initiative in the face of difficulty."
+    },
+    "brisea": {
+      "es": "Te atraen los viajes, la adaptación a nuevas culturas y la comunicación.",
+      "en": "You are drawn to travel, adapting to new cultures and communication."
+    },
+    "portos": {
+      "es": "Tus decisiones favorecen la firmeza, la estabilidad y las soluciones duraderas.",
+      "en": "Your choices favour steadfastness, stability and lasting solutions."
+    },
+    "dominari": {
+      "es": "Te interesa investigar información, detectar contradicciones y comprender intenciones.",
+      "en": "You are interested in investigating information, detecting contradictions and understanding intentions."
+    },
+    "vendhimia": {
+      "es": "Tus respuestas destacan el cuidado de las plantas, la naturaleza y sus ciclos.",
+      "en": "Your answers emphasise care for plants, nature and its cycles."
+    },
+    "firan": {
+      "es": "Te atraen los animales, sus instintos y el aprendizaje de sus capacidades.",
+      "en": "You are drawn to animals, their instincts and learning from their abilities."
+    },
+    "orestes": {
+      "es": "Tus decisiones muestran curiosidad por fenómenos desconocidos e interés por la investigación.",
+      "en": "Your choices show curiosity about unfamiliar phenomena and an interest in research."
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "title": {
+        "es": "La primera impresión",
+        "en": "First impressions"
+      },
+      "question": {
+        "es": "Acabas de llegar a la Academia. Un grupo de alumnos nuevos se ha desorientado en los pasillos y uno de ellos parece asustado. ¿Qué haces?",
+        "en": "You have just arrived at the Academy. A group of new students has lost its way in the corridors and one of them looks frightened. What do you do?"
+      },
+      "options": [
+        {
+          "id": "q01_1",
+          "text": {
+            "es": "Me acerco al compañero que lo está pasando peor y me ofrezco a acompañarlo hasta que esté a salvo.",
+            "en": "I approach the student who is struggling most and offer to stay with them until they are safe."
+          },
+          "weights": {
+            "phalantas": 2,
+            "aldaleon": 1
+          }
+        },
+        {
+          "id": "q01_2",
+          "text": {
+            "es": "Observo las señales, las puertas y los puntos de referencia para localizar una ruta segura.",
+            "en": "I study the signs, doors and landmarks to find a safe route."
+          },
+          "weights": {
+            "helena": 2,
+            "orfeo": 1
+          }
+        },
+        {
+          "id": "q01_3",
+          "text": {
+            "es": "Hablo con distintos alumnos y averiguo, con preguntas discretas, quién conoce el camino.",
+            "en": "I talk to different students and discreetly find out who knows the way."
+          },
+          "weights": {
+            "brisea": 2,
+            "dominari": 1
+          }
+        },
+        {
+          "id": "q01_4",
+          "text": {
+            "es": "Reúno al grupo en un punto seguro y compruebo que nadie se ha quedado atrás.",
+            "en": "I gather the group in a safe spot and make sure no one has been left behind."
+          },
+          "weights": {
+            "portos": 2,
+            "firan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "title": {
+        "es": "Una acusación",
+        "en": "An accusation"
+      },
+      "question": {
+        "es": "Un objeto ha desaparecido de un aula y dos alumnos ofrecen versiones contradictorias. Un profesor pide ayuda para aclararlo. ¿Qué harías?",
+        "en": "An object has gone missing from a classroom and two students give conflicting accounts. A teacher asks for help clearing it up. What would you do?"
+      },
+      "options": [
+        {
+          "id": "q02_1",
+          "text": {
+            "es": "Busco indicios verificables y reconstruyo lo ocurrido antes de acusar a nadie.",
+            "en": "I look for verifiable evidence and reconstruct what happened before blaming anyone."
+          },
+          "weights": {
+            "orfeo": 2,
+            "helena": 1
+          }
+        },
+        {
+          "id": "q02_2",
+          "text": {
+            "es": "Escucho con paciencia a cada alumno e intento comprender por qué recuerda los hechos de esa manera.",
+            "en": "I listen patiently to each student and try to understand why they remember events that way."
+          },
+          "weights": {
+            "irio": 2,
+            "portos": 1
+          }
+        },
+        {
+          "id": "q02_3",
+          "text": {
+            "es": "Comparo lo que cada uno cuenta con lo que omite y consulto otras fuentes para detectar contradicciones.",
+            "en": "I compare what each person says with what they leave out and consult other sources for inconsistencies."
+          },
+          "weights": {
+            "dominari": 2,
+            "orestes": 1
+          }
+        },
+        {
+          "id": "q02_4",
+          "text": {
+            "es": "Exploro discretamente las zonas autorizadas que nadie ha revisado, probando rutas alternativas.",
+            "en": "I discreetly explore permitted areas nobody has checked, trying alternative routes."
+          },
+          "weights": {
+            "vessa": 2,
+            "brisea": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "title": {
+        "es": "Una tarde libre",
+        "en": "A free afternoon"
+      },
+      "question": {
+        "es": "Tienes una tarde libre antes de la siguiente clase. ¿Qué actividad te atrae más?",
+        "en": "You have a free afternoon before your next class. Which activity appeals to you most?"
+      },
+      "options": [
+        {
+          "id": "q03_1",
+          "text": {
+            "es": "Practicar una técnica de combate cuerpo a cuerpo hasta que pueda ejecutar cada movimiento con confianza.",
+            "en": "Practise a close-combat technique until I can perform every movement confidently."
+          },
+          "weights": {
+            "kali": 2,
+            "aldaleon": 1
+          }
+        },
+        {
+          "id": "q03_2",
+          "text": {
+            "es": "Preparar una pieza musical o artística que transmita una emoción a mis compañeros.",
+            "en": "Create a piece of music or art that conveys an emotion to my classmates."
+          },
+          "weights": {
+            "alauri": 2,
+            "irio": 1
+          }
+        },
+        {
+          "id": "q03_3",
+          "text": {
+            "es": "Observar animales, aprender sus comportamientos y anotar preguntas sobre sus instintos.",
+            "en": "Observe animals, learn their behaviour and note questions about their instincts."
+          },
+          "weights": {
+            "firan": 2,
+            "orestes": 1
+          }
+        },
+        {
+          "id": "q03_4",
+          "text": {
+            "es": "Cuidar las plantas del invernadero y descubrir cuáles podrían servir para ayudar a los demás.",
+            "en": "Care for the greenhouse plants and discover which might help others."
+          },
+          "weights": {
+            "vendhimia": 2,
+            "phalantas": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "title": {
+        "es": "Una reacción inesperada",
+        "en": "An unexpected reaction"
+      },
+      "question": {
+        "es": "Durante una demostración supervisada, un artefacto desconocido reacciona al acercarlo a una rama. El profesor permite estudiar el fenómeno con seguridad. ¿Qué propones?",
+        "en": "During a supervised demonstration, an unfamiliar artefact reacts when brought close to a branch. The teacher allows safe investigation. What do you suggest?"
+      },
+      "options": [
+        {
+          "id": "q04_1",
+          "text": {
+            "es": "Comparar sus marcas con los registros y estudiar qué relación podría tener la reacción con la rama.",
+            "en": "Compare its markings with records and investigate how the reaction might relate to the branch."
+          },
+          "weights": {
+            "orestes": 2,
+            "vendhimia": 1
+          }
+        },
+        {
+          "id": "q04_2",
+          "text": {
+            "es": "Observar desde un punto donde pueda distinguir los cambios más pequeños sin alterar el experimento.",
+            "en": "Watch from a spot where I can notice the smallest changes without disturbing the experiment."
+          },
+          "weights": {
+            "helena": 2,
+            "vessa": 1
+          }
+        },
+        {
+          "id": "q04_3",
+          "text": {
+            "es": "Ofrecerme para realizar la siguiente prueba autorizada, siguiendo el procedimiento con decisión.",
+            "en": "Volunteer to conduct the next authorised test, following the procedure with determination."
+          },
+          "weights": {
+            "aldaleon": 2,
+            "kali": 1
+          }
+        },
+        {
+          "id": "q04_4",
+          "text": {
+            "es": "Estabilizar la mesa y comprobar que el material está bien asegurado para proteger al grupo.",
+            "en": "Stabilise the table and secure the materials to protect the group."
+          },
+          "weights": {
+            "portos": 2,
+            "phalantas": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "title": {
+        "es": "Un camino distinto",
+        "en": "A different path"
+      },
+      "question": {
+        "es": "En una expedición de entrenamiento, el camino previsto ha quedado cerrado. El tutor pide alternativas. ¿Qué sugieres?",
+        "en": "On a training expedition, the planned route has been closed. The tutor requests alternatives. What do you suggest?"
+      },
+      "options": [
+        {
+          "id": "q05_1",
+          "text": {
+            "es": "Preguntar a quienes conocen el lugar y buscar un punto elevado desde el que reconocer el terreno.",
+            "en": "Ask people familiar with the area and find a vantage point to survey the terrain."
+          },
+          "weights": {
+            "brisea": 2,
+            "helena": 1
+          }
+        },
+        {
+          "id": "q05_2",
+          "text": {
+            "es": "Examinar con discreción los senderos cercanos y buscar rastros de una ruta segura que haya pasado inadvertida.",
+            "en": "Discreetly inspect nearby trails and look for signs of a safe route others have overlooked."
+          },
+          "weights": {
+            "vessa": 2,
+            "orfeo": 1
+          }
+        },
+        {
+          "id": "q05_3",
+          "text": {
+            "es": "Interpretar las huellas de animales y el estado de la vegetación para orientarnos.",
+            "en": "Read animal tracks and the condition of the vegetation to find our bearings."
+          },
+          "weights": {
+            "firan": 2,
+            "vendhimia": 1
+          }
+        },
+        {
+          "id": "q05_4",
+          "text": {
+            "es": "Contrastar mapas, fuentes y relatos locales antes de proponer un desvío que otros no hayan considerado.",
+            "en": "Compare maps, sources and local accounts before proposing a detour others have not considered."
+          },
+          "weights": {
+            "dominari": 2,
+            "orestes": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "title": {
+        "es": "Bajo presión",
+        "en": "Under pressure"
+      },
+      "question": {
+        "es": "Tu equipo participa en una prueba cooperativa. El tiempo se agota y los alumnos empiezan a perder la coordinación. ¿Cómo contribuyes?",
+        "en": "Your team is taking part in a cooperative trial. Time is running short and the students are losing coordination. How do you contribute?"
+      },
+      "options": [
+        {
+          "id": "q06_1",
+          "text": {
+            "es": "Me aseguro de que todos tengan apoyo y establezco una posición desde la que el grupo pueda reorganizarse.",
+            "en": "I make sure everyone has support and establish a position from which the team can regroup."
+          },
+          "weights": {
+            "phalantas": 2,
+            "portos": 1
+          }
+        },
+        {
+          "id": "q06_2",
+          "text": {
+            "es": "Me concentro en las tareas físicas más exigentes y ajusto mis movimientos con precisión.",
+            "en": "I concentrate on the most demanding physical tasks and adapt my movements precisely."
+          },
+          "weights": {
+            "kali": 2,
+            "firan": 1
+          }
+        },
+        {
+          "id": "q06_3",
+          "text": {
+            "es": "Propongo un ritmo o una señal común que ayude a todos a recuperar la concentración.",
+            "en": "I suggest a shared rhythm or signal that helps everyone regain focus."
+          },
+          "weights": {
+            "alauri": 2,
+            "irio": 1
+          }
+        },
+        {
+          "id": "q06_4",
+          "text": {
+            "es": "Tomo la iniciativa ante el problema inmediato, dispuesto a cambiar de estrategia si hace falta.",
+            "en": "I take the initiative on the immediate problem, ready to change strategy if necessary."
+          },
+          "weights": {
+            "aldaleon": 2,
+            "brisea": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "title": {
+        "es": "El invernadero",
+        "en": "The greenhouse"
+      },
+      "question": {
+        "es": "Varias plantas de la Academia están marchitas y los animales cercanos se muestran inquietos. Un profesor te permite colaborar en la investigación. ¿Por dónde empiezas?",
+        "en": "Several Academy plants are wilting and nearby animals seem uneasy. A teacher lets you help investigate. Where do you start?"
+      },
+      "options": [
+        {
+          "id": "q07_1",
+          "text": {
+            "es": "Reviso la humedad, la tierra y los ciclos de las plantas para recuperar su equilibrio.",
+            "en": "I check moisture, soil and plant cycles to restore their balance."
+          },
+          "weights": {
+            "vendhimia": 2,
+            "portos": 1
+          }
+        },
+        {
+          "id": "q07_2",
+          "text": {
+            "es": "Me acerco con cautela a los animales y trato de tranquilizarlos mientras averiguo qué les inquieta.",
+            "en": "I cautiously approach the animals and try to calm them while learning what is troubling them."
+          },
+          "weights": {
+            "firan": 2,
+            "aldaleon": 1
+          }
+        },
+        {
+          "id": "q07_3",
+          "text": {
+            "es": "Registro los cambios más insólitos y consulto con el profesor si hay un fenómeno desconocido detrás.",
+            "en": "I record the most unusual changes and ask the teacher whether an unfamiliar phenomenon is involved."
+          },
+          "weights": {
+            "orestes": 2,
+            "helena": 1
+          }
+        },
+        {
+          "id": "q07_4",
+          "text": {
+            "es": "Averiguo discretamente qué ha cambiado en las tareas del invernadero y quién podría aportar información.",
+            "en": "I discreetly find out what has changed in greenhouse routines and who might have useful information."
+          },
+          "weights": {
+            "dominari": 2,
+            "vessa": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "title": {
+        "es": "Dos maneras de trabajar",
+        "en": "Two ways of working"
+      },
+      "question": {
+        "es": "Dos compañeros no consiguen ponerse de acuerdo sobre cómo preparar una práctica. Ambos creen tener razón. ¿Qué papel prefieres adoptar?",
+        "en": "Two classmates cannot agree on how to prepare for a practical lesson. Both think they are right. What role would you prefer to take?"
+      },
+      "options": [
+        {
+          "id": "q08_1",
+          "text": {
+            "es": "Comprender qué necesita cada uno y descubrir si hay un motivo que ninguno está expresando.",
+            "en": "Understand what each person needs and discover whether there is a reason neither is expressing."
+          },
+          "weights": {
+            "irio": 2,
+            "dominari": 1
+          }
+        },
+        {
+          "id": "q08_2",
+          "text": {
+            "es": "Revisar los hechos y las normas de la práctica para proponer una solución justa para ambos.",
+            "en": "Review the facts and rules of the exercise to propose a fair solution for both."
+          },
+          "weights": {
+            "orfeo": 2,
+            "phalantas": 1
+          }
+        },
+        {
+          "id": "q08_3",
+          "text": {
+            "es": "Idear una tercera alternativa que combine lo mejor de sus propuestas y les haga colaborar.",
+            "en": "Devise a third alternative that combines their best ideas and gets them working together."
+          },
+          "weights": {
+            "alauri": 2,
+            "brisea": 1
+          }
+        },
+        {
+          "id": "q08_4",
+          "text": {
+            "es": "Proponer un plan de trabajo estable, con tareas claras y una rutina que podamos cumplir.",
+            "en": "Propose a stable work plan with clear tasks and a routine we can follow."
+          },
+          "weights": {
+            "portos": 2,
+            "kali": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "title": {
+        "es": "El mensaje incompleto",
+        "en": "The incomplete message"
+      },
+      "question": {
+        "es": "En una actividad de búsqueda de pistas, aparece un mensaje del que faltan varias partes. El equipo tiene permiso para buscar en los lugares señalados. ¿Qué método eliges?",
+        "en": "In a clue-finding exercise, a message appears with several pieces missing. The team has permission to search the marked locations. Which method do you choose?"
+      },
+      "options": [
+        {
+          "id": "q09_1",
+          "text": {
+            "es": "Observar el lugar desde distintos ángulos y contrastar los detalles que aparentemente no encajan.",
+            "en": "Observe the area from different angles and compare details that seemingly do not fit."
+          },
+          "weights": {
+            "helena": 2,
+            "dominari": 1
+          }
+        },
+        {
+          "id": "q09_2",
+          "text": {
+            "es": "Explorar en silencio los rincones menos evidentes y probar un recorrido alternativo.",
+            "en": "Quietly explore the least obvious corners and try an alternative route."
+          },
+          "weights": {
+            "vessa": 2,
+            "brisea": 1
+          }
+        },
+        {
+          "id": "q09_3",
+          "text": {
+            "es": "Organizar las pruebas y preguntar a quienes vieron el mensaje para comprobar sus testimonios.",
+            "en": "Organise the evidence and question the people who saw the message to check their accounts."
+          },
+          "weights": {
+            "orfeo": 2,
+            "irio": 1
+          }
+        },
+        {
+          "id": "q09_4",
+          "text": {
+            "es": "Consultar textos antiguos y probar interpretaciones originales de los fragmentos.",
+            "en": "Consult old texts and try original interpretations of the fragments."
+          },
+          "weights": {
+            "orestes": 2,
+            "alauri": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": {
+        "es": "Un proyecto propio",
+        "en": "A project of your own"
+      },
+      "question": {
+        "es": "Puedes presentar un proyecto voluntario al claustro. ¿Cuál te gustaría preparar?",
+        "en": "You can present an optional project to the teaching staff. What would you like to prepare?"
+      },
+      "options": [
+        {
+          "id": "q10_1",
+          "text": {
+            "es": "Crear una obra original y experimentar con materiales o técnicas poco habituales.",
+            "en": "Create an original work and experiment with unfamiliar materials or techniques."
+          },
+          "weights": {
+            "alauri": 2,
+            "orestes": 1
+          }
+        },
+        {
+          "id": "q10_2",
+          "text": {
+            "es": "Diseñar un espacio vegetal que favorezca también el bienestar de los animales.",
+            "en": "Design a planted space that also supports the well-being of animals."
+          },
+          "weights": {
+            "vendhimia": 2,
+            "firan": 1
+          }
+        },
+        {
+          "id": "q10_3",
+          "text": {
+            "es": "Construir una estructura resistente y perfeccionarla mediante pruebas repetidas.",
+            "en": "Build a durable structure and perfect it through repeated testing."
+          },
+          "weights": {
+            "portos": 2,
+            "kali": 1
+          }
+        },
+        {
+          "id": "q10_4",
+          "text": {
+            "es": "Estudiar cómo motivar a un equipo y comprender las distintas formas de influir en sus decisiones.",
+            "en": "Study how to motivate a team and understand different ways of influencing its decisions."
+          },
+          "weights": {
+            "irio": 2,
+            "dominari": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "title": {
+        "es": "Más allá de los muros",
+        "en": "Beyond the walls"
+      },
+      "question": {
+        "es": "El tutor describe varios destinos para futuras expediciones. ¿Qué tipo de experiencia te gustaría vivir primero?",
+        "en": "The tutor describes several destinations for future expeditions. What kind of experience would you most like to have first?"
+      },
+      "options": [
+        {
+          "id": "q11_1",
+          "text": {
+            "es": "Conocer otras costumbres y descubrir, a pie y sin llamar la atención, rincones que pocas personas visitan.",
+            "en": "Experience other customs and quietly explore little-visited places on foot."
+          },
+          "weights": {
+            "brisea": 2,
+            "vessa": 1
+          }
+        },
+        {
+          "id": "q11_2",
+          "text": {
+            "es": "Reconocer el terreno, localizar puntos de vigilancia y transmitir información fiable al equipo.",
+            "en": "Survey the terrain, identify lookout points and relay reliable information to the team."
+          },
+          "weights": {
+            "helena": 2,
+            "orfeo": 1
+          }
+        },
+        {
+          "id": "q11_3",
+          "text": {
+            "es": "Superar una prueba exigente que requiera valor, entrenamiento y determinación.",
+            "en": "Overcome a demanding trial that requires courage, training and determination."
+          },
+          "weights": {
+            "aldaleon": 2,
+            "kali": 1
+          }
+        },
+        {
+          "id": "q11_4",
+          "text": {
+            "es": "Recorrer paisajes naturales y aprender de los animales y los lugares donde viven.",
+            "en": "Explore natural landscapes and learn from animals and their habitats."
+          },
+          "weights": {
+            "firan": 2,
+            "vendhimia": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "title": {
+        "es": "El simulacro",
+        "en": "The drill"
+      },
+      "question": {
+        "es": "En un simulacro de emergencia, una zona queda aislada y los alumnos deben actuar bajo las indicaciones del tutor. ¿Qué tarea te gustaría asumir?",
+        "en": "In an emergency drill, an area becomes isolated and students must act under the tutor's instructions. Which task would you like to take on?"
+      },
+      "options": [
+        {
+          "id": "q12_1",
+          "text": {
+            "es": "Ayudar a organizar el refugio, proteger a los compañeros y reforzar el punto seguro.",
+            "en": "Help organise the shelter, protect classmates and reinforce the safe area."
+          },
+          "weights": {
+            "phalantas": 2,
+            "portos": 1
+          }
+        },
+        {
+          "id": "q12_2",
+          "text": {
+            "es": "Asumir las tareas físicas de la prueba, manteniendo el control y reaccionando con agilidad.",
+            "en": "Take on the physical tasks of the drill, maintaining control and reacting with agility."
+          },
+          "weights": {
+            "kali": 2,
+            "firan": 1
+          }
+        },
+        {
+          "id": "q12_3",
+          "text": {
+            "es": "Responder con decisión a un obstáculo inesperado, improvisando una solución dentro de las normas.",
+            "en": "Respond decisively to an unexpected obstacle, improvising a solution within the rules."
+          },
+          "weights": {
+            "aldaleon": 2,
+            "alauri": 1
+          }
+        },
+        {
+          "id": "q12_4",
+          "text": {
+            "es": "Estudiar la causa del incidente simulado y comprender cómo afecta a las reacciones del equipo.",
+            "en": "Study the cause of the simulated incident and understand how it affects the team's reactions."
+          },
+          "weights": {
+            "orestes": 2,
+            "irio": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "title": {
+        "es": "Lo que deseas aprender",
+        "en": "What you want to learn"
+      },
+      "question": {
+        "es": "Imagina que puedes dedicar un tiempo especial a un área del conocimiento Arkhano. ¿Cuál te despierta más interés?",
+        "en": "Imagine you can devote extra time to one area of Arkhana knowledge. Which interests you most?"
+      },
+      "options": [
+        {
+          "id": "q13_1",
+          "text": {
+            "es": "Los ciclos de la naturaleza y cómo aprovechar ese conocimiento para cuidar el mundo y a sus habitantes.",
+            "en": "The cycles of nature and how that knowledge can help care for the world and its inhabitants."
+          },
+          "weights": {
+            "vendhimia": 2,
+            "phalantas": 1
+          }
+        },
+        {
+          "id": "q13_2",
+          "text": {
+            "es": "Los secretos de la información: cómo descubrir engaños y aclarar situaciones difíciles.",
+            "en": "The secrets of information: how to uncover deception and resolve difficult situations."
+          },
+          "weights": {
+            "dominari": 2,
+            "orfeo": 1
+          }
+        },
+        {
+          "id": "q13_3",
+          "text": {
+            "es": "El pensamiento, las emociones y cómo una idea puede transformar lo que perciben los demás.",
+            "en": "Thought, emotion and how an idea can transform what others perceive."
+          },
+          "weights": {
+            "irio": 2,
+            "alauri": 1
+          }
+        },
+        {
+          "id": "q13_4",
+          "text": {
+            "es": "La exploración discreta y la capacidad de observar sin alterar lo que sucede a mi alrededor.",
+            "en": "Discreet exploration and the ability to observe without disturbing what happens around me."
+          },
+          "weights": {
+            "vessa": 2,
+            "helena": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "title": {
+        "es": "Tu propósito",
+        "en": "Your purpose"
+      },
+      "question": {
+        "es": "El Muro amenaza a Kizo. Tras siete años de formación, ¿cómo te gustaría contribuir como Arkhano?",
+        "en": "The Wall threatens Kizo. After seven years of training, how would you like to contribute as an Arkhano?"
+      },
+      "options": [
+        {
+          "id": "q14_1",
+          "text": {
+            "es": "Proteger a las personas y las creaciones de Madre Tierra para que otros puedan seguir adelante.",
+            "en": "Protect people and Mother Earth's creations so that others can carry on."
+          },
+          "weights": {
+            "phalantas": 2,
+            "vendhimia": 1
+          }
+        },
+        {
+          "id": "q14_2",
+          "text": {
+            "es": "Unir a pueblos diferentes, compartir sus culturas y encontrar nuevas formas de cooperar.",
+            "en": "Bring different peoples together, share their cultures and find new ways to cooperate."
+          },
+          "weights": {
+            "brisea": 2,
+            "alauri": 1
+          }
+        },
+        {
+          "id": "q14_3",
+          "text": {
+            "es": "Descubrir y perseguir a quienes ponen a otros en peligro, incluso cuando pasan inadvertidos.",
+            "en": "Uncover and pursue those who endanger others, even when they go unnoticed."
+          },
+          "weights": {
+            "orfeo": 2,
+            "vessa": 1
+          }
+        },
+        {
+          "id": "q14_4",
+          "text": {
+            "es": "Prepararme con disciplina para estar en primera línea cuando sea necesaria mi fuerza y mi valentía.",
+            "en": "Train with discipline to stand on the front line when my strength and courage are needed."
+          },
+          "weights": {
+            "kali": 2,
+            "aldaleon": 1
+          }
+        }
+      ]
+    }
+  ]
+}

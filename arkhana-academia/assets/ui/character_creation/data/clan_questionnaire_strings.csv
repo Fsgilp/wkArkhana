@@ -1,0 +1,136 @@
+keys,es,en
+CLAN_QUIZ_EYEBROW,LA ACADEMIA · AÑO I,THE ACADEMY · YEAR I
+CLAN_QUIZ_TITLE,Tu afinidad de clan,Your clan affinity
+CLAN_QUIZ_IDENTITY,Identidad,Identity
+CLAN_QUIZ_CLAN,Clan,Clan
+CLAN_QUIZ_APPEARANCE,Aspecto,Appearance
+CLAN_QUIZ_SHEET,Ficha,Character sheet
+CLAN_QUIZ_INTRO,No hay respuestas correctas. Elige la opción que mejor represente tu manera de actuar. El resultado es orientativo: tú eliges tu clan.,There are no right answers. Choose the option that best reflects how you would act. The result is a recommendation: the final choice is yours.
+CLAN_QUIZ_QUESTION_COUNT,Pregunta {current} de {total},Question {current} of {total}
+CLAN_QUIZ_BACK,Anterior,Previous
+CLAN_QUIZ_NEXT,Siguiente,Next
+CLAN_QUIZ_RESULTS,Ver afinidades,See affinities
+CLAN_QUIZ_DIRECT,Elegir clan directamente,Choose clan directly
+CLAN_QUIZ_RESTART,Repetir cuestionario,Retake questionnaire
+CLAN_QUIZ_LEAVE_CONFIRM,¿Reiniciar el cuestionario? Se borrarán únicamente las respuestas de este intento.,Restart the questionnaire? Only this attempt’s answers will be cleared.
+CLAN_QUIZ_RESULT_TITLE,Tu posible camino,Your possible path
+CLAN_QUIZ_RESULT_INTRO,Estas son las afinidades más próximas a tus respuestas. No estás obligado a elegir ninguno de estos clanes.,These affinities best match your answers. You are not required to choose any of these clans.
+CLAN_QUIZ_TOP,Mayor afinidad,Highest affinity
+CLAN_QUIZ_OTHER,Afinidad destacada,Strong affinity
+CLAN_QUIZ_TIE,Varios clanes comparten la mayor afinidad. Todos tienen la misma prioridad en esta orientación.,Several clans share the highest affinity. They have equal priority in this recommendation.
+CLAN_QUIZ_ALL_CLANS,Ver los 14 clanes,View all 14 clans
+CLAN_QUIZ_CHOOSE,Elegir este clan,Choose this clan
+CLAN_QUIZ_CONFIRM,Confirmar clan,Confirm clan
+CLAN_QUIZ_CATALOG_TITLE,Elige tu clan,Choose your clan
+CLAN_QUIZ_CATALOG_INTRO,"Puedes seleccionar cualquier clan disponible, con independencia del resultado del cuestionario.","You may choose any available clan, regardless of the questionnaire result."
+CLAN_QUIZ_REVIEW_ANSWERS,Revisar respuestas,Review answers
+CLAN_QUIZ_RETURN_RESULTS,Volver a afinidades,Back to affinities
+CLAN_QUIZ_RETURN_QUIZ,Volver al cuestionario,Back to questionnaire
+CLAN_QUIZ_SELECTED,Clan seleccionado,Selected clan
+CLAN_QUIZ_SELECTED_DESC,Has elegido {clan}. Puedes cambiar tu elección antes de continuar.,You have chosen {clan}. You can change your choice before continuing.
+CLAN_QUIZ_CHANGE,Cambiar elección,Change choice
+CLAN_QUIZ_ERROR,Selecciona una respuesta para continuar.,Select an answer to continue.
+CLAN_QUIZ_DATA_ERROR,No se ha podido cargar el cuestionario. Puedes elegir un clan directamente.,The questionnaire could not be loaded. You can choose a clan directly.
+CLAN_QUIZ_EXIT_CONFIRM,¿Salir de la creación? Se descartará este intento y el borrador.,Leave character creation? This attempt and your draft will be discarded.
+CLAN_QUIZ_CANCEL,Cancelar,Cancel
+CLAN_QUIZ_ACCEPT,Confirmar,Confirm
+CLAN_QUIZ_APPEARANCE_PENDING,Clan confirmado. La personalización de aspecto todavía no está disponible.,Clan confirmed. Appearance customization is not available yet.
+CLAN_QUIZ_NOTHING_SAVED,La elección se conserva en esta pantalla.,Your choice is retained on this screen.
+CLAN_QUIZ_REASON_PHALANTAS,"Tus decisiones muestran responsabilidad, protección y sentido de la justicia.","Your choices show responsibility, protection and a sense of justice."
+CLAN_QUIZ_REASON_HELENA,"Tus respuestas valoran la vigilancia, la atención y la información fiable.","Your answers value vigilance, attention and reliable information."
+CLAN_QUIZ_REASON_KALI,"Tus respuestas favorecen la disciplina física, el entrenamiento y el dominio del combate cercano.","Your answers favour physical discipline, training and mastery of close combat."
+CLAN_QUIZ_REASON_IRIO,"Te interesa comprender la mente, las emociones y la influencia sobre los demás.","You are interested in understanding minds, emotions and influence on others."
+CLAN_QUIZ_REASON_ORFEO,"Tus decisiones apuntan a la búsqueda de pruebas, la defensa de los débiles y la justicia.","Your choices point to gathering evidence, defending the vulnerable and justice."
+CLAN_QUIZ_REASON_ALAURI,"Tus respuestas destacan la creatividad, la expresión artística y la cooperación.","Your answers emphasise creativity, artistic expression and cooperation."
+CLAN_QUIZ_REASON_VESSA,"Te atraen la discreción, la exploración silenciosa y encontrar caminos que otros no ven.","You are drawn to discretion, quiet exploration and finding paths others overlook."
+CLAN_QUIZ_REASON_ALDALEON,"Tus respuestas destacan el valor, la determinación y la iniciativa ante las dificultades.","Your answers emphasise courage, determination and initiative in the face of difficulty."
+CLAN_QUIZ_REASON_BRISEA,"Te atraen los viajes, la adaptación a nuevas culturas y la comunicación.","You are drawn to travel, adapting to new cultures and communication."
+CLAN_QUIZ_REASON_PORTOS,"Tus decisiones favorecen la firmeza, la estabilidad y las soluciones duraderas.","Your choices favour steadfastness, stability and lasting solutions."
+CLAN_QUIZ_REASON_DOMINARI,"Te interesa investigar información, detectar contradicciones y comprender intenciones.","You are interested in investigating information, detecting contradictions and understanding intentions."
+CLAN_QUIZ_REASON_VENDHIMIA,"Tus respuestas destacan el cuidado de las plantas, la naturaleza y sus ciclos.","Your answers emphasise care for plants, nature and its cycles."
+CLAN_QUIZ_REASON_FIRAN,"Te atraen los animales, sus instintos y el aprendizaje de sus capacidades.","You are drawn to animals, their instincts and learning from their abilities."
+CLAN_QUIZ_REASON_ORESTES,Tus decisiones muestran curiosidad por fenómenos desconocidos e interés por la investigación.,Your choices show curiosity about unfamiliar phenomena and an interest in research.
+CLAN_QUIZ_Q01_TITLE,La primera impresión,First impressions
+CLAN_QUIZ_Q01_QUESTION,Acabas de llegar a la Academia. Un grupo de alumnos nuevos se ha desorientado en los pasillos y uno de ellos parece asustado. ¿Qué haces?,You have just arrived at the Academy. A group of new students has lost its way in the corridors and one of them looks frightened. What do you do?
+CLAN_QUIZ_Q01_1,Me acerco al compañero que lo está pasando peor y me ofrezco a acompañarlo hasta que esté a salvo.,I approach the student who is struggling most and offer to stay with them until they are safe.
+CLAN_QUIZ_Q01_2,"Observo las señales, las puertas y los puntos de referencia para localizar una ruta segura.","I study the signs, doors and landmarks to find a safe route."
+CLAN_QUIZ_Q01_3,"Hablo con distintos alumnos y averiguo, con preguntas discretas, quién conoce el camino.",I talk to different students and discreetly find out who knows the way.
+CLAN_QUIZ_Q01_4,Reúno al grupo en un punto seguro y compruebo que nadie se ha quedado atrás.,I gather the group in a safe spot and make sure no one has been left behind.
+CLAN_QUIZ_Q02_TITLE,Una acusación,An accusation
+CLAN_QUIZ_Q02_QUESTION,Un objeto ha desaparecido de un aula y dos alumnos ofrecen versiones contradictorias. Un profesor pide ayuda para aclararlo. ¿Qué harías?,An object has gone missing from a classroom and two students give conflicting accounts. A teacher asks for help clearing it up. What would you do?
+CLAN_QUIZ_Q02_1,Busco indicios verificables y reconstruyo lo ocurrido antes de acusar a nadie.,I look for verifiable evidence and reconstruct what happened before blaming anyone.
+CLAN_QUIZ_Q02_2,Escucho con paciencia a cada alumno e intento comprender por qué recuerda los hechos de esa manera.,I listen patiently to each student and try to understand why they remember events that way.
+CLAN_QUIZ_Q02_3,Comparo lo que cada uno cuenta con lo que omite y consulto otras fuentes para detectar contradicciones.,I compare what each person says with what they leave out and consult other sources for inconsistencies.
+CLAN_QUIZ_Q02_4,"Exploro discretamente las zonas autorizadas que nadie ha revisado, probando rutas alternativas.","I discreetly explore permitted areas nobody has checked, trying alternative routes."
+CLAN_QUIZ_Q03_TITLE,Una tarde libre,A free afternoon
+CLAN_QUIZ_Q03_QUESTION,Tienes una tarde libre antes de la siguiente clase. ¿Qué actividad te atrae más?,You have a free afternoon before your next class. Which activity appeals to you most?
+CLAN_QUIZ_Q03_1,Practicar una técnica de combate cuerpo a cuerpo hasta que pueda ejecutar cada movimiento con confianza.,Practise a close-combat technique until I can perform every movement confidently.
+CLAN_QUIZ_Q03_2,Preparar una pieza musical o artística que transmita una emoción a mis compañeros.,Create a piece of music or art that conveys an emotion to my classmates.
+CLAN_QUIZ_Q03_3,"Observar animales, aprender sus comportamientos y anotar preguntas sobre sus instintos.","Observe animals, learn their behaviour and note questions about their instincts."
+CLAN_QUIZ_Q03_4,Cuidar las plantas del invernadero y descubrir cuáles podrían servir para ayudar a los demás.,Care for the greenhouse plants and discover which might help others.
+CLAN_QUIZ_Q04_TITLE,Una reacción inesperada,An unexpected reaction
+CLAN_QUIZ_Q04_QUESTION,"Durante una demostración supervisada, un artefacto desconocido reacciona al acercarlo a una rama. El profesor permite estudiar el fenómeno con seguridad. ¿Qué propones?","During a supervised demonstration, an unfamiliar artefact reacts when brought close to a branch. The teacher allows safe investigation. What do you suggest?"
+CLAN_QUIZ_Q04_1,Comparar sus marcas con los registros y estudiar qué relación podría tener la reacción con la rama.,Compare its markings with records and investigate how the reaction might relate to the branch.
+CLAN_QUIZ_Q04_2,Observar desde un punto donde pueda distinguir los cambios más pequeños sin alterar el experimento.,Watch from a spot where I can notice the smallest changes without disturbing the experiment.
+CLAN_QUIZ_Q04_3,"Ofrecerme para realizar la siguiente prueba autorizada, siguiendo el procedimiento con decisión.","Volunteer to conduct the next authorised test, following the procedure with determination."
+CLAN_QUIZ_Q04_4,Estabilizar la mesa y comprobar que el material está bien asegurado para proteger al grupo.,Stabilise the table and secure the materials to protect the group.
+CLAN_QUIZ_Q05_TITLE,Un camino distinto,A different path
+CLAN_QUIZ_Q05_QUESTION,"En una expedición de entrenamiento, el camino previsto ha quedado cerrado. El tutor pide alternativas. ¿Qué sugieres?","On a training expedition, the planned route has been closed. The tutor requests alternatives. What do you suggest?"
+CLAN_QUIZ_Q05_1,Preguntar a quienes conocen el lugar y buscar un punto elevado desde el que reconocer el terreno.,Ask people familiar with the area and find a vantage point to survey the terrain.
+CLAN_QUIZ_Q05_2,Examinar con discreción los senderos cercanos y buscar rastros de una ruta segura que haya pasado inadvertida.,Discreetly inspect nearby trails and look for signs of a safe route others have overlooked.
+CLAN_QUIZ_Q05_3,Interpretar las huellas de animales y el estado de la vegetación para orientarnos.,Read animal tracks and the condition of the vegetation to find our bearings.
+CLAN_QUIZ_Q05_4,"Contrastar mapas, fuentes y relatos locales antes de proponer un desvío que otros no hayan considerado.","Compare maps, sources and local accounts before proposing a detour others have not considered."
+CLAN_QUIZ_Q06_TITLE,Bajo presión,Under pressure
+CLAN_QUIZ_Q06_QUESTION,Tu equipo participa en una prueba cooperativa. El tiempo se agota y los alumnos empiezan a perder la coordinación. ¿Cómo contribuyes?,Your team is taking part in a cooperative trial. Time is running short and the students are losing coordination. How do you contribute?
+CLAN_QUIZ_Q06_1,Me aseguro de que todos tengan apoyo y establezco una posición desde la que el grupo pueda reorganizarse.,I make sure everyone has support and establish a position from which the team can regroup.
+CLAN_QUIZ_Q06_2,Me concentro en las tareas físicas más exigentes y ajusto mis movimientos con precisión.,I concentrate on the most demanding physical tasks and adapt my movements precisely.
+CLAN_QUIZ_Q06_3,Propongo un ritmo o una señal común que ayude a todos a recuperar la concentración.,I suggest a shared rhythm or signal that helps everyone regain focus.
+CLAN_QUIZ_Q06_4,"Tomo la iniciativa ante el problema inmediato, dispuesto a cambiar de estrategia si hace falta.","I take the initiative on the immediate problem, ready to change strategy if necessary."
+CLAN_QUIZ_Q07_TITLE,El invernadero,The greenhouse
+CLAN_QUIZ_Q07_QUESTION,Varias plantas de la Academia están marchitas y los animales cercanos se muestran inquietos. Un profesor te permite colaborar en la investigación. ¿Por dónde empiezas?,Several Academy plants are wilting and nearby animals seem uneasy. A teacher lets you help investigate. Where do you start?
+CLAN_QUIZ_Q07_1,"Reviso la humedad, la tierra y los ciclos de las plantas para recuperar su equilibrio.","I check moisture, soil and plant cycles to restore their balance."
+CLAN_QUIZ_Q07_2,Me acerco con cautela a los animales y trato de tranquilizarlos mientras averiguo qué les inquieta.,I cautiously approach the animals and try to calm them while learning what is troubling them.
+CLAN_QUIZ_Q07_3,Registro los cambios más insólitos y consulto con el profesor si hay un fenómeno desconocido detrás.,I record the most unusual changes and ask the teacher whether an unfamiliar phenomenon is involved.
+CLAN_QUIZ_Q07_4,Averiguo discretamente qué ha cambiado en las tareas del invernadero y quién podría aportar información.,I discreetly find out what has changed in greenhouse routines and who might have useful information.
+CLAN_QUIZ_Q08_TITLE,Dos maneras de trabajar,Two ways of working
+CLAN_QUIZ_Q08_QUESTION,Dos compañeros no consiguen ponerse de acuerdo sobre cómo preparar una práctica. Ambos creen tener razón. ¿Qué papel prefieres adoptar?,Two classmates cannot agree on how to prepare for a practical lesson. Both think they are right. What role would you prefer to take?
+CLAN_QUIZ_Q08_1,Comprender qué necesita cada uno y descubrir si hay un motivo que ninguno está expresando.,Understand what each person needs and discover whether there is a reason neither is expressing.
+CLAN_QUIZ_Q08_2,Revisar los hechos y las normas de la práctica para proponer una solución justa para ambos.,Review the facts and rules of the exercise to propose a fair solution for both.
+CLAN_QUIZ_Q08_3,Idear una tercera alternativa que combine lo mejor de sus propuestas y les haga colaborar.,Devise a third alternative that combines their best ideas and gets them working together.
+CLAN_QUIZ_Q08_4,"Proponer un plan de trabajo estable, con tareas claras y una rutina que podamos cumplir.",Propose a stable work plan with clear tasks and a routine we can follow.
+CLAN_QUIZ_Q09_TITLE,El mensaje incompleto,The incomplete message
+CLAN_QUIZ_Q09_QUESTION,"En una actividad de búsqueda de pistas, aparece un mensaje del que faltan varias partes. El equipo tiene permiso para buscar en los lugares señalados. ¿Qué método eliges?","In a clue-finding exercise, a message appears with several pieces missing. The team has permission to search the marked locations. Which method do you choose?"
+CLAN_QUIZ_Q09_1,Observar el lugar desde distintos ángulos y contrastar los detalles que aparentemente no encajan.,Observe the area from different angles and compare details that seemingly do not fit.
+CLAN_QUIZ_Q09_2,Explorar en silencio los rincones menos evidentes y probar un recorrido alternativo.,Quietly explore the least obvious corners and try an alternative route.
+CLAN_QUIZ_Q09_3,Organizar las pruebas y preguntar a quienes vieron el mensaje para comprobar sus testimonios.,Organise the evidence and question the people who saw the message to check their accounts.
+CLAN_QUIZ_Q09_4,Consultar textos antiguos y probar interpretaciones originales de los fragmentos.,Consult old texts and try original interpretations of the fragments.
+CLAN_QUIZ_Q10_TITLE,Un proyecto propio,A project of your own
+CLAN_QUIZ_Q10_QUESTION,Puedes presentar un proyecto voluntario al claustro. ¿Cuál te gustaría preparar?,You can present an optional project to the teaching staff. What would you like to prepare?
+CLAN_QUIZ_Q10_1,Crear una obra original y experimentar con materiales o técnicas poco habituales.,Create an original work and experiment with unfamiliar materials or techniques.
+CLAN_QUIZ_Q10_2,Diseñar un espacio vegetal que favorezca también el bienestar de los animales.,Design a planted space that also supports the well-being of animals.
+CLAN_QUIZ_Q10_3,Construir una estructura resistente y perfeccionarla mediante pruebas repetidas.,Build a durable structure and perfect it through repeated testing.
+CLAN_QUIZ_Q10_4,Estudiar cómo motivar a un equipo y comprender las distintas formas de influir en sus decisiones.,Study how to motivate a team and understand different ways of influencing its decisions.
+CLAN_QUIZ_Q11_TITLE,Más allá de los muros,Beyond the walls
+CLAN_QUIZ_Q11_QUESTION,El tutor describe varios destinos para futuras expediciones. ¿Qué tipo de experiencia te gustaría vivir primero?,The tutor describes several destinations for future expeditions. What kind of experience would you most like to have first?
+CLAN_QUIZ_Q11_1,"Conocer otras costumbres y descubrir, a pie y sin llamar la atención, rincones que pocas personas visitan.",Experience other customs and quietly explore little-visited places on foot.
+CLAN_QUIZ_Q11_2,"Reconocer el terreno, localizar puntos de vigilancia y transmitir información fiable al equipo.","Survey the terrain, identify lookout points and relay reliable information to the team."
+CLAN_QUIZ_Q11_3,"Superar una prueba exigente que requiera valor, entrenamiento y determinación.","Overcome a demanding trial that requires courage, training and determination."
+CLAN_QUIZ_Q11_4,Recorrer paisajes naturales y aprender de los animales y los lugares donde viven.,Explore natural landscapes and learn from animals and their habitats.
+CLAN_QUIZ_Q12_TITLE,El simulacro,The drill
+CLAN_QUIZ_Q12_QUESTION,"En un simulacro de emergencia, una zona queda aislada y los alumnos deben actuar bajo las indicaciones del tutor. ¿Qué tarea te gustaría asumir?","In an emergency drill, an area becomes isolated and students must act under the tutor's instructions. Which task would you like to take on?"
+CLAN_QUIZ_Q12_1,"Ayudar a organizar el refugio, proteger a los compañeros y reforzar el punto seguro.","Help organise the shelter, protect classmates and reinforce the safe area."
+CLAN_QUIZ_Q12_2,"Asumir las tareas físicas de la prueba, manteniendo el control y reaccionando con agilidad.","Take on the physical tasks of the drill, maintaining control and reacting with agility."
+CLAN_QUIZ_Q12_3,"Responder con decisión a un obstáculo inesperado, improvisando una solución dentro de las normas.","Respond decisively to an unexpected obstacle, improvising a solution within the rules."
+CLAN_QUIZ_Q12_4,Estudiar la causa del incidente simulado y comprender cómo afecta a las reacciones del equipo.,Study the cause of the simulated incident and understand how it affects the team's reactions.
+CLAN_QUIZ_Q13_TITLE,Lo que deseas aprender,What you want to learn
+CLAN_QUIZ_Q13_QUESTION,Imagina que puedes dedicar un tiempo especial a un área del conocimiento Arkhano. ¿Cuál te despierta más interés?,Imagine you can devote extra time to one area of Arkhana knowledge. Which interests you most?
+CLAN_QUIZ_Q13_1,Los ciclos de la naturaleza y cómo aprovechar ese conocimiento para cuidar el mundo y a sus habitantes.,The cycles of nature and how that knowledge can help care for the world and its inhabitants.
+CLAN_QUIZ_Q13_2,Los secretos de la información: cómo descubrir engaños y aclarar situaciones difíciles.,The secrets of information: how to uncover deception and resolve difficult situations.
+CLAN_QUIZ_Q13_3,"El pensamiento, las emociones y cómo una idea puede transformar lo que perciben los demás.","Thought, emotion and how an idea can transform what others perceive."
+CLAN_QUIZ_Q13_4,La exploración discreta y la capacidad de observar sin alterar lo que sucede a mi alrededor.,Discreet exploration and the ability to observe without disturbing what happens around me.
+CLAN_QUIZ_Q14_TITLE,Tu propósito,Your purpose
+CLAN_QUIZ_Q14_QUESTION,"El Muro amenaza a Kizo. Tras siete años de formación, ¿cómo te gustaría contribuir como Arkhano?","The Wall threatens Kizo. After seven years of training, how would you like to contribute as an Arkhano?"
+CLAN_QUIZ_Q14_1,Proteger a las personas y las creaciones de Madre Tierra para que otros puedan seguir adelante.,Protect people and Mother Earth's creations so that others can carry on.
+CLAN_QUIZ_Q14_2,"Unir a pueblos diferentes, compartir sus culturas y encontrar nuevas formas de cooperar.","Bring different peoples together, share their cultures and find new ways to cooperate."
+CLAN_QUIZ_Q14_3,"Descubrir y perseguir a quienes ponen a otros en peligro, incluso cuando pasan inadvertidos.","Uncover and pursue those who endanger others, even when they go unnoticed."
+CLAN_QUIZ_Q14_4,Prepararme con disciplina para estar en primera línea cuando sea necesaria mi fuerza y mi valentía.,Train with discipline to stand on the front line when my strength and courage are needed.

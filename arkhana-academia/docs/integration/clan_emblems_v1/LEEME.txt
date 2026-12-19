@@ -1,0 +1,7 @@
+ARKHANA · Emblemas de clan V1
+============================
+1. Revisa CATALOGO_EMBLEMAS.jpg: lámina con los 18 diseños.
+2. Abre VISTA_EMBLEMAS_EN_CREACION.html desde la carpeta descomprimida. Muestra dos ejemplos de uso en creación (sin modificar el juego).
+3. Tras aprobar el arte, descomprime el ZIP en arkhana-academia/docs/integration/clan_emblems_v1/.
+4. Pide a Copilot que lea COPILOT_EMBLEMAS_CLANES_V1.md.
+Los 18 PNG se suministran por separado, con canal alfa y tamaño 512x512. En la creación se utilizan los 14 clanes jugables; los otros cuatro emblemas se reservan. Los símbolos se redibujaron a partir de los bocetos, por lo que algunos trazos pueden variar ligeramente. No se ha ejecutado Godot ni se ha probado visualmente el HTML en un navegador en este entorno.

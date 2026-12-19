@@ -1,0 +1,5 @@
+PASS: 14 clans, 14 questions, 56 options; primary/secondary 4+4 per clan, maximum 12; 42 points per attempt.
+PASS: validation, fixed per-attempt option order, overwrite, deterministic scores, cutoff ties.
+PASS: 20,000 simulated attempts; all 14 clans can be unique leaders; leader ties: 5897 cutoff ties: 10429
+PASS: embedded JS syntax and controller logic using a DOM stub: answer, next/back, ES/EN, direct catalog, results, choose non-recommended clan, review, restart. No actual browser rendering tested.
+NOT RUN: live Chromium visual/interaction acceptance (Chromium executable unavailable in environment); Godot integration and runtime not performed.

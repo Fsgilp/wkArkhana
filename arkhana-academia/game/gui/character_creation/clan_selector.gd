@@ -2,6 +2,7 @@ extends Control
 
 const CATALOG_PATH := "res://assets/ui/character_creation/data/clans_catalog.json"
 const PREVIEWS_PATH := "res://assets/ui/character_creation/data/clan_field_previews.json"
+const EMBLEMS := preload("res://game/gui/character_creation/clan_emblems.gd")
 const ASSET_DIR := "res://assets/ui/character_creation/field_previews/"
 const ACADEMY_VARIANTS := {
 	"aldaleon": {
@@ -109,7 +110,7 @@ func _build() -> void:
 		groups.add_child(heading)
 		_group_labels[group["id"]] = heading
 		var grid := GridContainer.new()
-		grid.columns = 2
+		grid.columns = 1
 		grid.add_theme_constant_override("h_separation", 6)
 		grid.add_theme_constant_override("v_separation", 6)
 		groups.add_child(grid)
@@ -119,7 +120,12 @@ func _build() -> void:
 			var button := _button("Clan_" + str(clan["id"]), 25)
 			button.text = clan["name"]
 			button.toggle_mode = true
-			button.custom_minimum_size.y = 42
+			button.icon = EMBLEMS.texture(str(clan["id"]))
+			button.expand_icon = true
+			button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			button.add_theme_constant_override("icon_max_width", 88)
+			button.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			button.custom_minimum_size.y = 96
 			button.pressed.connect(inspect.bind(str(clan["id"])))
 			grid.add_child(button)
 			_buttons[clan["id"]] = button
@@ -267,6 +273,7 @@ func refresh() -> void:
 	for id in _buttons:
 		(_buttons[id] as Button).button_pressed = id == inspected_id
 	for child in _details.get_children():
+		_details.remove_child(child)
 		child.queue_free()
 	var clan := _current_clan()
 	var key := "CLAN_" + inspected_id.to_upper() + "_"
@@ -274,8 +281,23 @@ func refresh() -> void:
 	if clan["element"] != null:
 		type_text += " · " + tr(key + "ELEMENT")
 	_add_detail(type_text, 23, Color("#cfb786"))
-	_add_detail(str(clan["name"]), 48, Color("#f1d5a5"))
-	_add_detail(tr(key + "ALIAS"), 27, Color("#c5d5dd"))
+	var heading := HBoxContainer.new()
+	heading.name = "ClanDetailHeading"
+	heading.add_theme_constant_override("separation", 10)
+	_details.add_child(heading)
+	heading.add_child(EMBLEMS.view(inspected_id, 128))
+	var heading_text := VBoxContainer.new()
+	heading_text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading_text.alignment = BoxContainer.ALIGNMENT_CENTER
+	heading.add_child(heading_text)
+	var clan_name := _label("ClanDetailName", 48, Color("#f1d5a5"))
+	clan_name.text = str(clan["name"])
+	clan_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	heading_text.add_child(clan_name)
+	var alias := _label("ClanDetailAlias", 27, Color("#c5d5dd"))
+	alias.text = tr(key + "ALIAS")
+	alias.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	heading_text.add_child(alias)
 	_add_detail(tr(key + "DESCRIPTION"), 23, Color("#e3dfd5"))
 	_add_help_heading("CLAN_BONUSES", "CLAN_HELP_BONUSES")
 	for index in clan["bonuses"].size():
@@ -376,3 +398,4 @@ func _refresh_confirmation() -> void:
 				confirmed_name = clan["name"]
 				break
 		_confirmation.text = tr("CLAN_CHOSEN_MESSAGE").replace("{clan}", confirmed_name)
+		_confirmation.text += "\n" + tr("CLAN_QUIZ_APPEARANCE_PENDING")

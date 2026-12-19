@@ -7,6 +7,8 @@ const FONT_PATH := "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"
 const SETTINGS_PATH := "user://main_menu_settings.cfg"
 const SELECTOR_SCRIPT := preload("res://game/gui/character_creation/clan_selector.gd")
 const CLAN_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_selection_strings.csv"
+const QUIZ_SCRIPT := preload("res://game/gui/character_creation/clan_questionnaire.gd")
+const QUIZ_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_questionnaire_strings.csv"
 
 var _font: Font
 var _background: TextureRect
@@ -29,6 +31,11 @@ var _quiz_button: Button
 var _clan_method := ""
 var _selector: Control
 var _selector_ready := false
+var _questionnaire: Control
+var _questionnaire_state: Dictionary = {}
+var _selector_origin := "clan"
+var _exit_confirmation: ConfirmationDialog
+var _quiz_started := false
 var _confirmed_clan := ""
 var _help_panel: PanelContainer
 var _help_label: RichTextLabel
@@ -52,9 +59,12 @@ func _ready() -> void:
 	call_deferred("_on_popochiu_gui_shown")
 	GameLocale.register_csv_translations(STRINGS_PATH, "Character creation")
 	GameLocale.register_csv_translations(CLAN_STRINGS_PATH, "Clan selection")
+	var quiz_translations_ready: bool = GameLocale.register_csv_translations(QUIZ_STRINGS_PATH, "Clan questionnaire")
 	GameLocale.locale_changed.connect(_on_locale_changed)
 	_load_preferences()
 	_build_scene()
+	if not quiz_translations_ready:
+		_quiz_button.disabled = true
 	_scene_built = true
 	_refresh_text()
 	_show_identity()
@@ -69,6 +79,8 @@ func _notification(what: int) -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		_hide_help()
+		if _stage == "quiz":
+			_on_back_pressed()
 		get_viewport().set_input_as_handled()
 
 
@@ -148,8 +160,20 @@ func _build_scene() -> void:
 	if not _selector_ready:
 		push_error("Direct clan selector could not be initialized.")
 		_direct_button.disabled = true
+	_questionnaire = QUIZ_SCRIPT.new()
+	_questionnaire.visible = false
+	add_child(_questionnaire)
+	_questionnaire.call("setup", _font, _selector.get("catalog"), _questionnaire_state)
+	_questionnaire.connect("state_changed", _on_questionnaire_changed)
+	_questionnaire.connect("open_catalog", _on_questionnaire_catalog)
+	_questionnaire.connect("choose_clan", _on_questionnaire_choose)
 	_build_footer()
 	_build_help()
+	_exit_confirmation = ConfirmationDialog.new()
+	_exit_confirmation.name = "ExitCreationConfirmation"
+	_exit_confirmation.add_theme_font_override("font", _font)
+	_exit_confirmation.confirmed.connect(MenuLauncher.return_to_menu)
+	add_child(_exit_confirmation)
 
 
 func _make_label(name: String, font_size: int, color: Color) -> Label:
@@ -779,6 +803,8 @@ func _update_next_state() -> void:
 		_next_button.disabled = true
 	elif _stage == "selector":
 		_next_button.disabled = not _selector_ready
+	elif _stage == "quiz":
+		_next_button.disabled = not _questionnaire.call("can_advance")
 
 
 func _show_identity() -> void:
@@ -787,6 +813,7 @@ func _show_identity() -> void:
 	_identity_page.visible = true
 	_clan_page.visible = false
 	_selector.visible = false
+	_questionnaire.visible = false
 	_refresh_identity_portrait()
 	_refresh_text()
 	_update_progress()
@@ -802,6 +829,7 @@ func _show_clan() -> void:
 	_identity_page.visible = false
 	_clan_page.visible = true
 	_selector.visible = false
+	_questionnaire.visible = false
 	_refresh_text()
 	_update_progress()
 	_update_clan_method()
@@ -822,7 +850,53 @@ func _select_clan_method(value: String) -> void:
 	_update_clan_method()
 	_update_next_state()
 	if value == "direct" and _selector_ready:
+		_selector_origin = "clan"
 		_show_selector()
+	elif value == "quiz":
+		_show_questionnaire()
+
+
+func _show_questionnaire() -> void:
+	_hide_help()
+	_quiz_started = true
+	_stage = "quiz"
+	_identity_page.visible = false
+	_clan_page.visible = false
+	_selector.visible = false
+	_questionnaire.visible = true
+	_questionnaire.call("set_confirmed_clan", _confirmed_clan)
+	_questionnaire.call("refresh")
+	_refresh_text()
+	_update_progress()
+	_update_next_state()
+	_questionnaire.call("focus_current")
+
+
+func _on_questionnaire_changed() -> void:
+	if _stage == "quiz" and is_instance_valid(_next_button):
+		_refresh_text()
+		_update_next_state()
+
+
+func _on_questionnaire_catalog(clan_id: String) -> void:
+	if not _selector_ready:
+		push_error("Cannot open the clan selector.")
+		return
+	_selector_origin = "quiz"
+	if not clan_id.is_empty():
+		_selector.call("inspect", clan_id)
+	_show_selector()
+
+
+func _on_questionnaire_choose(clan_id: String) -> void:
+	var result: Dictionary = _questionnaire.get("result")
+	if not _selector_ready or not result.get("recommendations", []).has(clan_id):
+		push_error("Cannot confirm questionnaire clan: " + clan_id)
+		return
+	_selector.call("inspect", clan_id)
+	_confirmed_clan = _selector.call("confirm")
+	_questionnaire.call("set_confirmed_clan", _confirmed_clan)
+	_questionnaire.call("show_confirmation")
 
 
 func _show_selector() -> void:
@@ -830,6 +904,7 @@ func _show_selector() -> void:
 	_stage = "selector"
 	_identity_page.visible = false
 	_clan_page.visible = false
+	_questionnaire.visible = false
 	_selector.visible = true
 	_selector.call("set_sex", _selected_sex)
 	_selector.call("refresh")
@@ -851,14 +926,25 @@ func _update_clan_method() -> void:
 func _on_back_pressed() -> void:
 	_hide_help()
 	if _stage == "selector":
-		_show_clan()
-		call_deferred("_focus_without_help", _direct_button)
+		if _selector_origin == "quiz":
+			_show_questionnaire()
+		else:
+			_show_clan()
+			call_deferred("_focus_without_help", _direct_button)
+		return
+	if _stage == "quiz":
+		if not _questionnaire.call("back"):
+			_show_clan()
+			call_deferred("_focus_without_help", _quiz_button)
 		return
 	if _stage == "clan":
 		_show_identity()
 		call_deferred("_focus_without_help", _name_input)
 		return
-	MenuLauncher.return_to_menu()
+	if _quiz_started:
+		_exit_confirmation.popup_centered()
+	else:
+		MenuLauncher.return_to_menu()
 
 
 func _on_next_pressed() -> void:
@@ -868,6 +954,8 @@ func _on_next_pressed() -> void:
 		call_deferred("_focus_without_help", _direct_button)
 	elif _stage == "selector":
 		_confirmed_clan = _selector.call("confirm")
+	elif _stage == "quiz":
+		_questionnaire.call("advance")
 
 
 func _on_motion_pressed() -> void:
@@ -922,10 +1010,15 @@ func _refresh_text() -> void:
 	if course != null:
 		course.text = tr("CREATE_COURSE")
 	if title != null:
-		title.text = tr("CLAN_TITLE") if _stage == "selector" else tr("CREATE_TITLE")
+		title.text = tr("CLAN_TITLE") if _stage == "selector" else (tr("CLAN_QUIZ_TITLE") if _stage == "quiz" else tr("CREATE_TITLE"))
 	_name_input.placeholder_text = tr("CREATE_NAME_PLACEHOLDER")
 	_back_button.text = tr("CREATE_BACK")
 	_next_button.text = tr("CLAN_CONFIRM") if _stage == "selector" else tr("CREATE_NEXT")
+	_next_button.visible = _stage != "quiz" or _questionnaire.get("mode") == "question"
+	if _stage == "quiz":
+		_back_button.text = tr("CLAN_QUIZ_BACK")
+		var is_last: bool = int(_questionnaire.get("index")) == 13
+		_next_button.text = tr("CLAN_QUIZ_RESULTS") if is_last else tr("CLAN_QUIZ_NEXT")
 	var name_label := find_child("NameLabel", true, false) as Label
 	var sex_label := find_child("SexLabel", true, false) as Label
 	var difficulty_label := find_child("DifficultyLabel", true, false) as Label
@@ -963,10 +1056,18 @@ func _refresh_text() -> void:
 		(find_child("DraftClanHint", true, false) as Label).text = tr("CREATE_DRAFT_CLAN_HINT")
 	if _selector_ready:
 		_selector.call("refresh")
+	if is_instance_valid(_exit_confirmation):
+		_exit_confirmation.dialog_text = tr("CLAN_QUIZ_EXIT_CONFIRM")
+		_exit_confirmation.ok_button_text = tr("CLAN_QUIZ_ACCEPT")
+		_exit_confirmation.cancel_button_text = tr("CLAN_QUIZ_CANCEL")
 	_refresh_preview_name()
 
 
 func _on_locale_changed(_locale: String) -> void:
 	_refresh_text()
+	if is_instance_valid(_questionnaire):
+		_questionnaire.call("refresh")
+		if _stage == "quiz":
+			_questionnaire.call("focus_current")
 	if is_instance_valid(_help_owner) and _help_panel.visible:
 		_show_help_for_owner()

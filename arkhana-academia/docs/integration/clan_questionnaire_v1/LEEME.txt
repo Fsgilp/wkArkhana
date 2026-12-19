@@ -1,0 +1,10 @@
+ARKHANA — Cuestionario de afinidad V1
+====================================
+1. Abre ARKHANA_CUESTIONARIO_CLAN_V1.html directamente en tu navegador para revisar las preguntas y probar el flujo (sin conexión ni servidor). No escribe una partida.
+2. El banco consta de 14 preguntas, cuatro alternativas por pregunta y 14 clanes. Los resultados son orientativos: no determinan el clan.
+3. Tras aprobar el contenido y diseño, descomprime el ZIP en el proyecto:
+   arkhana-academia/docs/integration/clan_questionnaire_v1/
+4. Pide a Copilot que lea COPILOT_CUESTIONARIO_CLAN_V1.md y que integre respetando la implementación actual.
+
+Los textos son nuevos y editables, en ES/EN. El algoritmo y la ponderación son propuestas de diseño, no reglamento oficial.
+Los resultados de pruebas de datos y lógica están en TEST_RESULTS.txt. No se ha ejecutado Godot ni se ha podido abrir Chromium en este entorno (falta el ejecutable).

@@ -324,11 +324,13 @@ func _run() -> void:
 	quiz.emit_signal("pressed")
 	await process_frame
 	if not _expect(
-		quiz.button_pressed and not direct.button_pressed and next_button.disabled,
-		"Quiz method is selectable without assigning a clan or starting a game"
+		_creation.get("_stage") == "quiz" and quiz.button_pressed and not direct.button_pressed and next_button.disabled,
+		"Quiz opens without assigning a clan or starting a game"
 	):
 		_finish()
 		return
+	_creation.call("_on_back_pressed")
+	await process_frame
 	if is_instance_valid(root.gui_get_focus_owner()):
 		root.gui_get_focus_owner().release_focus()
 	for control in [direct, quiz]:
@@ -389,6 +391,36 @@ func _run() -> void:
 				_finish()
 				return
 			for clan: Dictionary in catalog["clans"]:
+				var id: String = clan["id"]
+				var clan_button := selector.find_child("Clan_" + id, true, false) as Button
+				var emblem_path := "res://assets/ui/character_creation/emblems/" + id + ".png"
+				var text_width := clan_button.get_theme_font("font").get_string_size(clan_button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, clan_button.get_theme_font_size("font_size")).x
+				if not _expect(
+					clan_button.icon != null
+					and clan_button.icon.resource_path == emblem_path
+					and clan_button.text == clan["name"]
+					and clan_button.size.x >= text_width + 88.0 + 16.0
+					and clan_button.get_global_rect().position.x >= list.get_global_rect().position.x
+					and clan_button.get_global_rect().end.x <= list.get_global_rect().end.x,
+					"Clan name and emblem fit the list for %s in %s at %s" % [id, locale, str(viewport_size)]
+				):
+					_finish()
+					return
+				clan_button.emit_signal("pressed")
+				await process_frame
+				await process_frame
+				var detail_heading := selector.find_child("ClanDetailHeading", true, false) as HBoxContainer
+				var detail_icon := detail_heading.find_child("Emblem_" + id, true, false) as TextureRect
+				var detail_name := detail_heading.find_child("ClanDetailName", true, false) as Label
+				if not _expect(
+					detail_icon != null and detail_icon.texture == clan_button.icon
+					and detail_heading.size.x >= detail_heading.get_combined_minimum_size().x
+					and details.get_global_rect().encloses(detail_heading.get_global_rect())
+					and not detail_icon.get_global_rect().intersects(detail_name.get_global_rect()),
+					"Clan detail name and emblem fit for %s in %s at %s" % [id, locale, str(viewport_size)]
+				):
+					_finish()
+					return
 				var key := "CLAN_" + str(clan["id"]).to_upper() + "_"
 				var required := ["ALIAS", "DESCRIPTION", "CANONICAL_COLORS"]
 				if clan["element"] != null:
@@ -457,6 +489,20 @@ func _run() -> void:
 			return
 		var clan_button := selector.find_child("Clan_" + id, true, false) as Button
 		clan_button.emit_signal("pressed")
+		var detail_emblem := selector.find_child("Emblem_" + id, true, false) as TextureRect
+		var emblem_path := "res://assets/ui/character_creation/emblems/" + id + ".png"
+		var original_path := "res://docs/integration/clan_emblems_v1/assets/emblems/" + id + ".png"
+		if not _expect(
+			detail_emblem != null and detail_emblem.texture == clan_button.icon
+			and detail_emblem.texture.get_size() == Vector2(512, 512)
+			and detail_emblem.texture.get_image().get_pixel(0, 0).a == 0.0
+			and detail_emblem.modulate == Color.WHITE
+			and detail_emblem.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR
+			and FileAccess.get_sha256(emblem_path) == FileAccess.get_sha256(original_path),
+			"List and detail use the same unaltered approved emblem for " + id
+		):
+			_finish()
+			return
 		for selected_sex in ["boy", "girl"]:
 			selector.call("set_sex", selected_sex)
 			var texture := figure.texture as AtlasTexture
@@ -652,6 +698,11 @@ func _run() -> void:
 		return
 
 	_creation.call("_on_back_pressed")
+	var exit_confirmation := _creation.find_child("ExitCreationConfirmation", true, false) as ConfirmationDialog
+	if not _expect(exit_confirmation.visible, "Leaving an active questionnaire requests confirmation"):
+		_finish()
+		return
+	exit_confirmation.confirmed.emit()
 	for _frame in 60:
 		await process_frame
 		if current_scene != null and current_scene.scene_file_path == MAIN_MENU_SCENE_PATH:

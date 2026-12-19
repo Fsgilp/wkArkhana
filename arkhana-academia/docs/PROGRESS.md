@@ -3,7 +3,7 @@
 Registro breve de cambios y próximos pasos. Se actualiza al cerrar cada bloque
 de trabajo; no se genera automáticamente mientras los archivos cambian.
 
-**Actualizado:** 2026-12-18
+**Actualizado:** 2026-12-19
 
 ## Estado actual
 
@@ -18,6 +18,32 @@ GDD V3 es la referencia actual; el detalle está en
 
 ## Registro
 
+### 2026-12-19
+
+- Incorporados los 14 emblemas oficiales aprobados en el selector y los
+  resultados; los otros cuatro permanecen reservados. La lista usa una columna
+  para conservar legibles nombres y símbolos. Pasan las regresiones headless de
+  cuestionario, creación, UI0, UI-DEATH y P0; verificados hashes, transparencias
+  y geometría ES/EN a 1280×720 y 1920×1080. La presentación interactiva en
+  ventana y pantalla completa no se ha revisado. Persisten los avisos previos
+  de recursos/RID al cierre.
+- Ajustadas las afinidades para destacar clan y mote, con rasgos más compactos.
+  Elegir una recomendación confirma el clan sin abrir el catálogo; un aviso fijo
+  indica que Aspecto aún no está disponible. Se conserva «Ver los 14 clanes».
+  Las regresiones de cuestionario y creación pasan en headless; la revisión
+  visual interactiva sigue pendiente.
+- Por solicitud del autor, integrado el cuestionario orientativo V1 como
+  controles nativos, con banco y traducciones ES/EN editables. Conserva el
+  intento en memoria, incluye empates y permite elegir cualquiera de los 14
+  clanes mediante el selector existente. No aplica reglas ni guarda partida;
+  aspecto y ficha siguen pendientes.
+- Pruebas Godot headless de cuestionario, creación, UI0, UI-DEATH y P0: PASS,
+  código 0; también pasan los dos tests Node de referencia. Se verificó
+  geometría lógica de preguntas ES/EN a 1280×720 y 1920×1080, no una revisión
+  visual en ventana ni pantalla completa. Persisten avisos/errores previos de
+  recursos y RID al cerrar; los errores de entradas inválidas de la prueba del
+  cuestionario son deliberados.
+
 ### 2026-12-18
 
 - Integradas las cuatro vistas académicas entregadas de Aldaleon y Portos,
@@ -29,7 +55,7 @@ GDD V3 es la referencia actual; el detalle está en
 - Integrado el selector directo nativo V1 con el catálogo de 14 clanes y las
   28 vistas de expedición aprobadas; Irio utiliza sus regiones particulares.
   La elección permanece en el borrador y no aplica modificadores ni guarda
-  partida; el cuestionario y aspecto siguen pendientes. En esa etapa el uniforme
+  partida; en esa etapa el cuestionario y aspecto seguían pendientes. El uniforme
   era una referencia genérica sin variantes de tez Aldaleon/Portos.
   La adenda artística está indexada; las cuatro regresiones headless pasan
   con código 0 y persisten los avisos previos de recursos/RID. Revisadas

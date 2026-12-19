@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "kind": "clan_emblem_assets",
+  "status": "pending_author_visual_approval",
+  "image_size": [
+    512,
+    512
+  ],
+  "alpha": true,
+  "eligible_clan_ids_reference": [
+    "phalantas",
+    "helena",
+    "kali",
+    "irio",
+    "orfeo",
+    "alauri",
+    "vessa",
+    "aldaleon",
+    "brisea",
+    "portos",
+    "dominari",
+    "vendhimia",
+    "firan",
+    "orestes"
+  ],
+  "non_selectable_emblem_ids": [
+    "auguste",
+    "chronos",
+    "hire",
+    "infinito"
+  ],
+  "notes": "The playable roster comes from the existing game catalog; the manifest is asset mapping only. Infinito is included as supplied artwork, not an asserted playable clan or alias. No identity mapping to Sentimiento is inferred.",
+  "emblems": {
+    "alauri": {
+      "name": "Alauri",
+      "file": "assets/emblems/alauri.png",
+      "selection_preview_candidate": true
+    },
+    "aldaleon": {
+      "name": "Aldaleon",
+      "file": "assets/emblems/aldaleon.png",
+      "selection_preview_candidate": true
+    },
+    "auguste": {
+      "name": "Auguste",
+      "file": "assets/emblems/auguste.png",
+      "selection_preview_candidate": false
+    },
+    "brisea": {
+      "name": "Brisea",
+      "file": "assets/emblems/brisea.png",
+      "selection_preview_candidate": true
+    },
+    "chronos": {
+      "name": "Chronos",
+      "file": "assets/emblems/chronos.png",
+      "selection_preview_candidate": false
+    },
+    "dominari": {
+      "name": "Dominari",
+      "file": "assets/emblems/dominari.png",
+      "selection_preview_candidate": true
+    },
+    "firan": {
+      "name": "Firan",
+      "file": "assets/emblems/firan.png",
+      "selection_preview_candidate": true
+    },
+    "helena": {
+      "name": "Helena",
+      "file": "assets/emblems/helena.png",
+      "selection_preview_candidate": true
+    },
+    "hire": {
+      "name": "Hire",
+      "file": "assets/emblems/hire.png",
+      "selection_preview_candidate": false
+    },
+    "infinito": {
+      "name": "Infinito",
+      "file": "assets/emblems/infinito.png",
+      "selection_preview_candidate": false
+    },
+    "irio": {
+      "name": "Irio",
+      "file": "assets/emblems/irio.png",
+      "selection_preview_candidate": true
+    },
+    "kali": {
+      "name": "Kali",
+      "file": "assets/emblems/kali.png",
+      "selection_preview_candidate": true
+    },
+    "orestes": {
+      "name": "Orestes",
+      "file": "assets/emblems/orestes.png",
+      "selection_preview_candidate": true
+    },
+    "orfeo": {
+      "name": "Orfeo",
+      "file": "assets/emblems/orfeo.png",
+      "selection_preview_candidate": true
+    },
+    "phalantas": {
+      "name": "Phalantas",
+      "file": "assets/emblems/phalantas.png",
+      "selection_preview_candidate": true
+    },
+    "portos": {
+      "name": "Portos",
+      "file": "assets/emblems/portos.png",
+      "selection_preview_candidate": true
+    },
+    "vendhimia": {
+      "name": "Vendhimia",
+      "file": "assets/emblems/vendhimia.png",
+      "selection_preview_candidate": true
+    },
+    "vessa": {
+      "name": "Vessa",
+      "file": "assets/emblems/vessa.png",
+      "selection_preview_candidate": true
+    }
+  }
+}
