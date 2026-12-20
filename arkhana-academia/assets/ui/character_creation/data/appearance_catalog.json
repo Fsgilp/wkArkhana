@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "clans": {
+    "phalantas": "res://assets/ui/character_creation/data/appearance_pilot_manifest.json"
+  }
+}

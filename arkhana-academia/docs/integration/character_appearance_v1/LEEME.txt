@@ -1,0 +1,11 @@
+ARKHANA · ASPECTO V1 — PILOTO PHALANTAS
+1. Abre ARKHANA_ASPECTO_V1.html (sin instalación ni conexión).
+2. Prueba los tres aspectos con Chico/Chica y Uniforme/Expedición.
+   Pulsa Confirmar aspecto para revisar la selección. No es el guardado real de Godot.
+3. Si apruebas los diseños, descomprime el paquete en:
+   D:\WORKSPACES\wkArkhana\arkhana-academia\docs\integration\character_appearance_v1\
+4. Indica a Copilot que siga COPILOT_ASPECTO_V1.md y consulte appearance_pilot_manifest.json.
+   No sustituir recursos existentes, no iniciar producción de los otros clanes todavía.
+El paquete incluye sólo 4 nuevos atlas de producción (2 apariencias x 2 indumentarias, cada atlas contiene chico/chica).
+Los dos atlas base ya aprobados se incluyen únicamente embebidos en el HTML.
+Las ilustraciones no son animaciones, no hay capas editables ni reglas nuevas.

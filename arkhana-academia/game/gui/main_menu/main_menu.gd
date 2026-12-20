@@ -487,12 +487,15 @@ func _layout_menu() -> void:
 			minf(logo_width / logo_aspect, view_size.y * 0.28)
 		)
 	if is_instance_valid(_dialog_panel):
+		var panel_height := 930.0 * scale_factor
+		if _current_view == "confirmation":
+			panel_height = maxf(250.0 * scale_factor, 220.0)
 		var panel_size := Vector2(
 			minf(900.0 * scale_factor, view_size.x - 36.0),
-			minf(930.0 * scale_factor, view_size.y - 36.0)
+			minf(panel_height, view_size.y - 36.0)
 		)
-		_dialog_panel.position = (view_size - panel_size) * 0.5
 		_dialog_panel.size = panel_size
+		_dialog_panel.position = (view_size - _dialog_panel.size) * 0.5
 
 
 func _new_label(key: String, font_size: int, color: Color) -> Label:
@@ -761,10 +764,13 @@ func _close_view() -> void:
 func _render_view(view_name: String) -> void:
 	_dialog_scroll.scroll_vertical = 0
 	for child in _dialog_header.get_children():
+		_dialog_header.remove_child(child)
 		child.queue_free()
 	for child in _dialog_content.get_children():
+		_dialog_content.remove_child(child)
 		child.queue_free()
 	for child in _dialog_footer.get_children():
+		_dialog_footer.remove_child(child)
 		child.queue_free()
 	match view_name:
 		"options":
@@ -777,6 +783,7 @@ func _render_view(view_name: String) -> void:
 			_render_license()
 		"confirmation":
 			_render_confirmation()
+	_layout_menu()
 
 
 func _render_options() -> void:
@@ -1061,15 +1068,25 @@ func _render_confirmation(error_key := "") -> void:
 		return
 	if _confirm_action == "new_game":
 		_add_panel_title("MENU_CONFIRM_NEW")
-		_dialog_content.add_child(_new_label(
+		var warning := _new_label(
 			"MENU_CONFIRM_NEW_WARNING", 18, _theme_color("text", Color("#F5EEDE"))
-		))
-		_add_panel_button("MENU_CANCEL", _close_view)
-		_add_panel_button("MENU_CONFIRM", _confirm_new_game, true)
+		)
+		warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_dialog_content.add_child(warning)
+		_add_confirmation_buttons(_confirm_new_game)
 	elif _confirm_action == "exit":
 		_add_panel_title("MENU_CONFIRM_EXIT")
-		_add_panel_button("MENU_CANCEL", _close_view)
-		_add_panel_button("MENU_CONFIRM", _confirm_exit, true)
+		_add_confirmation_buttons(_confirm_exit)
+
+
+func _add_confirmation_buttons(confirm_action: Callable) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	_dialog_footer.add_child(row)
+	var cancel := _add_panel_button("MENU_CANCEL", _close_view, false, row)
+	var confirm := _add_panel_button("MENU_CONFIRM", confirm_action, true, row)
+	cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	confirm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 
 func _confirm_new_game() -> void:
@@ -1101,7 +1118,9 @@ func _add_panel_heading(key: String) -> void:
 	_dialog_content.add_child(heading)
 
 
-func _add_panel_button(key: String, action: Callable, focus := false) -> Button:
+func _add_panel_button(
+	key: String, action: Callable, focus := false, parent: Container = null
+) -> Button:
 	var button := Button.new()
 	button.text = _csv_text(key)
 	button.focus_mode = Control.FOCUS_ALL
@@ -1116,7 +1135,9 @@ func _add_panel_button(key: String, action: Callable, focus := false) -> Button:
 	button.add_theme_stylebox_override("hover", _make_button_style(Color(0.23, 0.28, 0.34, 0.8)))
 	button.add_theme_stylebox_override("focus", _make_button_style(Color(0.23, 0.28, 0.34, 0.72)))
 	button.pressed.connect(action)
-	if focus:
+	if parent != null:
+		parent.add_child(button)
+	elif focus:
 		_dialog_footer.add_child(button)
 	else:
 		_dialog_content.add_child(button)

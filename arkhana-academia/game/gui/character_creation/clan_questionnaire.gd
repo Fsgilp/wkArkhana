@@ -32,6 +32,7 @@ var _status: VBoxContainer
 var _scroll: ScrollContainer
 var _restart: ConfirmationDialog
 var _confirmed_clan := ""
+var _appearance_clans: Array = []
 
 
 func setup(font: Font, catalog: Dictionary, attempt_state: Dictionary) -> bool:
@@ -168,7 +169,8 @@ func _show_results() -> void:
 	if not _confirmed_clan.is_empty():
 		_status.visible = true
 		_status.add_child(_result_label("QuizSelectionNotice", tr("CLAN_QUIZ_SELECTED_DESC").replace("{clan}", str(_clan(_confirmed_clan)["name"])), 29, Color("#edca89")))
-		_status.add_child(_result_label("QuizAppearancePending", tr("CLAN_QUIZ_APPEARANCE_PENDING"), 25, Color("#f4ead4")))
+		var appearance_key := "appearance.resume" if _appearance_clans.has(_confirmed_clan) else "CLAN_QUIZ_APPEARANCE_PENDING"
+		_status.add_child(_result_label("QuizAppearancePending", tr(appearance_key), 25, Color("#f4ead4")))
 	if result["leaders"].size() > 1:
 		_add_label(tr("CLAN_QUIZ_TIE"), 25, Color("#edca89"))
 	for id in result["recommendations"]:
@@ -239,6 +241,10 @@ func _on_result_card_input(event: InputEvent, id: String) -> void:
 
 func set_confirmed_clan(id: String) -> void:
 	_confirmed_clan = id
+
+
+func set_appearance_clans(value: Array) -> void:
+	_appearance_clans = value
 
 
 func show_confirmation() -> void:

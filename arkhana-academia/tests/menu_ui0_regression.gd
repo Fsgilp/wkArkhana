@@ -152,6 +152,8 @@ func _run() -> void:
 
 
 func _test_menu_views() -> bool:
+	if not await _test_confirmation_layout():
+		return false
 	_menu.call("_open_view", "options")
 	await process_frame
 	var dialog_panel := _menu.find_child("MenuDialogPanel", true, false) as Control
@@ -286,6 +288,73 @@ func _test_menu_views() -> bool:
 		"Escape closes a modal window even when a text control had focus"
 	):
 		return false
+	return true
+
+
+func _test_confirmation_layout() -> bool:
+	var original_size := root.size
+	var original_content_size := root.content_scale_size
+	var original_locale := TranslationServer.get_locale()
+	for viewport_size in [Vector2i(1920, 1080), Vector2i(1280, 720), Vector2i(800, 600)]:
+		root.size = viewport_size
+		root.content_scale_size = viewport_size
+		await process_frame
+		for locale in ["es", "en"]:
+			TranslationServer.set_locale(locale)
+			for action in ["new_game", "exit"]:
+				_menu.call("_open_view", "options")
+				await process_frame
+				_menu.call("_show_confirmation", action)
+				await process_frame
+				await process_frame
+				var panel := _menu.find_child("MenuDialogPanel", true, false) as Control
+				var footer: VBoxContainer = _menu.get("_dialog_footer")
+				var row := footer.get_child(0) as HBoxContainer
+				if not _expect(row != null and row.get_child_count() == 2, "Confirmation has two actions in one row"):
+					return false
+				var cancel := row.get_child(0) as Button
+				var confirm := row.get_child(1) as Button
+				var cancel_rect := cancel.get_global_rect()
+				var confirm_rect := confirm.get_global_rect()
+				var view_rect := Rect2(Vector2.ZERO, _menu.get_viewport_rect().size)
+				var warning_visible := true
+				if action == "new_game":
+					var content: VBoxContainer = _menu.get("_dialog_content")
+					var warning := content.get_child(0) as Label
+					warning_visible = panel.get_global_rect().encloses(warning.get_global_rect())
+				var expected_method := "_confirm_new_game" if action == "new_game" else "_confirm_exit"
+				var connected := false
+				for connection in confirm.pressed.get_connections():
+					if connection.callable.get_method() == expected_method:
+						connected = true
+				if not _expect(
+					cancel.text == str(_menu.call("_csv_text", "MENU_CANCEL"))
+					and confirm.text == str(_menu.call("_csv_text", "MENU_CONFIRM"))
+					and view_rect.size.is_equal_approx(Vector2(viewport_size))
+					and view_rect.encloses(panel.get_global_rect())
+					and panel.get_global_rect().encloses(cancel_rect)
+					and panel.get_global_rect().encloses(confirm_rect)
+					and warning_visible
+					and panel.get_global_rect().get_center().distance_to(view_rect.get_center()) <= 1.0
+					and panel.size.y < view_rect.size.y * 0.4
+					and is_equal_approx(cancel_rect.position.y, confirm_rect.position.y)
+					and absf(cancel_rect.size.x - confirm_rect.size.x) <= 1.0
+					and confirm_rect.position.x - cancel_rect.end.x <= 12.1
+					and confirm_rect.position.x >= cancel_rect.end.x
+					and connected,
+					"Confirmation actions are adjacent, localized and inside a compact dialog (%s, %s, %s)" % [viewport_size, locale, action]
+				):
+					return false
+				cancel.emit_signal("pressed")
+				if not _expect(
+					_menu.get("_current_view") == "" and not (_menu.get("_overlay") as Control).visible,
+					"Cancel closes the confirmation without starting an action"
+				):
+					return false
+	root.size = original_size
+	root.content_scale_size = original_content_size
+	TranslationServer.set_locale(original_locale)
+	await process_frame
 	return true
 
 

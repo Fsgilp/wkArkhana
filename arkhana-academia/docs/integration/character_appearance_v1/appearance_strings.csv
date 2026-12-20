@@ -1,0 +1,31 @@
+key,es,en
+appearance.title,Crea tu personaje,Create your character
+appearance.step,Aspecto,Appearance
+appearance.model,Modelo de personaje,Character model
+appearance.initial,Aspecto inicial,Starting appearance
+appearance.preset.classic,Clásico,Classic
+appearance.preset.raven,Azabache,Raven
+appearance.preset.golden,Dorado,Golden
+appearance.hair,Cabello,Hair
+appearance.eyes,Ojos,Eyes
+appearance.skin,Tez,Complexion
+appearance.hair.brown,Castaño,Brown
+appearance.hair.dark_brown,Castaño oscuro,Dark brown
+appearance.hair.sandy_blond,Rubio arena,Sandy blond
+appearance.eyes.brown,Marrones,Brown
+appearance.eyes.hazel_green,Avellana verdoso,Green hazel
+appearance.eyes.blue_gray,Azul grisáceo,Blue grey
+appearance.skin.warm_fair,Clara cálida,Warm fair
+appearance.outfit,Vista de indumentaria,Outfit preview
+appearance.outfit.academy,Uniforme,Uniform
+appearance.outfit.expedition,Expedición,Expedition
+appearance.outfit.academy.tooltip,Uniforme común de la Academia.,Common Academy uniform.
+appearance.outfit.expedition.tooltip,Vista del atuendo del clan; no concede equipamiento.,Clan outfit preview; does not grant equipment.
+appearance.outfit.unavailable,Variante pendiente de ilustración.,Illustration pending.
+appearance.reset,Restablecer,Reset
+appearance.reset.tooltip,Recupera el aspecto inicial del modelo elegido.,Restore the selected model's starting appearance.
+appearance.confirm,Confirmar aspecto,Confirm appearance
+appearance.back,Volver,Back
+appearance.next,Continuar,Continue
+appearance.fullscreen,Pantalla completa,Fullscreen
+appearance.exit_fullscreen,Salir de pantalla completa,Exit fullscreen

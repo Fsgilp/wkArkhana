@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "appearance_profile_version": 3,
+  "status": "candidate_pending_author_review",
+  "scope": "static_modular_head_and_material_pilot",
+  "clans": 14,
+  "models": 2,
+  "hair_styles": 6,
+  "eye_shapes": 3,
+  "hair_colors": 12,
+  "eye_colors": 10,
+  "skin_colors": 10,
+  "resources": [
+    {
+      "path": "assets/bodies/female.webp",
+      "sha256": "c6d685168596530a035e2c2a5a8728277b5e40a1877acd83f1ed9563f94c3555",
+      "bytes": 200840,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "assets/bodies/female_mask.png",
+      "sha256": "0624b9efab527cc7ad0f910a3cbc7417c54316b471c26590345b4a0e60cdb736",
+      "bytes": 18874,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "assets/bodies/male.webp",
+      "sha256": "844393ca9b028164d3036635e159fbaab89410cf7464aaedee5529b25568c53c",
+      "bytes": 198386,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "assets/bodies/male_mask.png",
+      "sha256": "7cf864e74ba5bb3b43262f33b004df6b61be5bd1e7ce60accb6d9fbd28409aac",
+      "bytes": 19038,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "assets/heads/female_bald.webp",
+      "sha256": "db9a97440ff56594519db98dbe7cc303cd39b1c86fb68b6b479fbbd6db4fa7ef",
+      "bytes": 110850,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_bald_mask.png",
+      "sha256": "fc8c282ea7ea30ad7de282f081eb695490f714d57273cbcdacd696596f0f2ea2",
+      "bytes": 38059,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_braid.webp",
+      "sha256": "951bba1e619d86bba3efd587f63783129e03c795bf55cfaa6205a422222e7e5c",
+      "bytes": 161430,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_braid_mask.png",
+      "sha256": "51376b8f97c9c4b2e40f740c32cc094b0ff9726ea360a4223180861d9da101b7",
+      "bytes": 69270,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_classic.webp",
+      "sha256": "863774be85ce29a39e0faeb917aeffee1d48e96094465201574fbf516c3ba4a0",
+      "bytes": 189010,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_classic_mask.png",
+      "sha256": "22e0070ee0ee07016df690357eda74ae5bda3008b5ec2e9e96c26963a6f1c62b",
+      "bytes": 89292,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_crop.webp",
+      "sha256": "f74e8575402c68b29be920b5efd4f4cde78c3a33cabc12cff144ab4a21c5d7ce",
+      "bytes": 152600,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_crop_mask.png",
+      "sha256": "9a66c005d933a1fdf941a1087c31d07035c8e5e804575f9a02f17798582d8617",
+      "bytes": 59453,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_long.webp",
+      "sha256": "c54e5d6da7038bc76508c53000540676bcbafa6748eeded012cf136e7fdedf72",
+      "bytes": 209086,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_long_mask.png",
+      "sha256": "17f865cf0b61191081643452590c031d0f80c18f27fc46012ee978741ad67d6f",
+      "bytes": 94871,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_punk.webp",
+      "sha256": "c591db1e1831d2146dd394df79248b92b8439f13a804c219df591b76ba0a4369",
+      "bytes": 153972,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/female_punk_mask.png",
+      "sha256": "c77731c835b73a599de546e671580ae7e5c21d6ab726d31ea0f86ad8e40849ff",
+      "bytes": 56961,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_bald.webp",
+      "sha256": "111a7381e64e7fd15825a61a9bd60fc2462b8c8fbde3af95fa51b9b83b29348b",
+      "bytes": 126104,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_bald_mask.png",
+      "sha256": "d4e7062e2693bb9960a1aa351cfd6af16fbe35b3c2563887eeb23ca005f498fd",
+      "bytes": 45319,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_braid.webp",
+      "sha256": "52d430b16fb0c39044d677d2d4152e2b0970942569f6b0295b85e47eeb234e2e",
+      "bytes": 152994,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_braid_mask.png",
+      "sha256": "433bb8cf3bd28f50fbae8f1041afcf218e018145f653313d29d37af9ece59ead",
+      "bytes": 54392,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_classic.webp",
+      "sha256": "80a5cfa3d88daa9b3a1085540ad4f38de567ff311457e94f0fc08fde86f649e5",
+      "bytes": 182942,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_classic_mask.png",
+      "sha256": "07097e73dac65f0c18bb85b24d4939c53fa720c78e204462066900080265357b",
+      "bytes": 65582,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_crop.webp",
+      "sha256": "86c85292a218745407422057e6064ef75978e5af56457b816c2cb63ade3fd5d4",
+      "bytes": 148130,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_crop_mask.png",
+      "sha256": "ab9a3f827eb3825d0377ed22851c0c1cb11e61197fc4d5f33c2ec7ea30f0fded",
+      "bytes": 50053,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_long.webp",
+      "sha256": "5b607403a024334deca54aaaa3734f2e6360531d51144cdcf5b7b31c5022fd00",
+      "bytes": 195810,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_long_mask.png",
+      "sha256": "cf800f682558d2ad5aba60bb7a9d971ac9b58c4fe1b5754a1aa147f5d2f82cce",
+      "bytes": 67059,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_punk.webp",
+      "sha256": "20561dd793d89a17f90c160a4a9882b16db7d2e0c2e6be35e9e19bca43c01a6a",
+      "bytes": 163792,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "path": "assets/heads/male_punk_mask.png",
+      "sha256": "5ac4d7a01a3c17f6921b83323c1a472fef24558480066009867a349859098b59",
+      "bytes": 56411,
+      "width": 512,
+      "height": 512
+    }
+  ]
+}

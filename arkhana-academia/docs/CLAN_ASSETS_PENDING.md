@@ -38,13 +38,20 @@ de producción futura y sus dimensiones siguen siendo propuestas sin aprobación
 de 768×1024, una por chico/chica. El selector directo muestra el catálogo de
 14 clanes y los 14 atlas de expedición según el sexo del borrador; distingue
 clan consultado y confirmado en memoria. El cuestionario orientativo usa el
-mismo selector; el paso de aspecto no está implementado. El flujo no crea partida, no aplica modificadores y
+mismo selector; Aspecto está configurado y aprobado solo para Phalantas.
+El flujo no crea partida, no aplica modificadores y
 no hay contrato de apariencia en guardados. El uniforme académico es una
 referencia estática, no un avatar personalizable. Aldaleon y Portos usan las
 cuatro vistas suministradas según clan y sexo; los demás clanes conservan el
 atlas común. Identidad utiliza el clan confirmado al volver desde el selector.
 Los emblemas son ornamentales, independientes del sexo y compartidos entre lista,
 detalle y afinidades; no se usan en las respuestas del cuestionario.
+
+El candidato experimental modular V2 incorpora dos cuerpos comunes y 12
+cabezas con máscaras para probar opciones cosméticas en los 14 clanes. No son
+variantes aprobadas finales ni sustituyen los diseños anteriores. Siguen
+pendientes las vestimentas de expedición modulares y los recursos de producción
+por clan, accesorios, capas posteriores y animación.
 
 ## Variantes académicas entregadas
 
@@ -88,10 +95,30 @@ turnarounds, capas equipables, retratos o sprites animados.
 | Firan V1 | `assets/ui/character_creation/field_previews/firan_expedicion_atlas.webp` |
 | Orestes V1 | `assets/ui/character_creation/field_previews/orestes_expedicion_atlas.webp` |
 
-## Arquitectura futura propuesta, sin activar
+## Aspecto configurable implementado
 
-Separar el catálogo validado del clan, el borrador de creación y los recursos
-visuales. Son responsabilidades futuras, no archivos ni API implementados:
+`assets/ui/character_creation/data/appearance_catalog.json` relaciona IDs del
+catálogo jugable con perfiles aprobados. Hoy solo registra Phalantas. El perfil
+productivo `appearance_pilot_manifest.json` define `clan_id`, `status` igual
+a `author_approved`, `default_preset_id`, dimensiones y regiones `male` y
+`female` del atlas, y una lista de `presets`. Cada preset aprobado declara su
+ID, clave de traducción, rasgos, sexos admitidos (`boy`/`girl`) y rutas `res://`
+separadas para `academy` y `expedition`. `sex_traits` permite definir rasgos
+distintos para cada sexo; si se usa, cada entrada debe incluir los tres IDs
+de cabello, ojos y tez. El preset inicial debe admitir ambos sexos.
+
+Para incorporar otro clan se necesita su propio perfil y arte aprobado, sus
+claves traducidas ES/EN y una entrada en el catálogo, respetando la biblia y la
+adenda artística. La configuración valida clan, aprobación y regiones; los
+recursos ausentes deshabilitan el preset y muestran un aviso, sin reutilizar
+otro clan. Las ilustraciones son completas, no capas ni máscaras editables:
+los rasgos mostrados describen la imagen y no la recolorean. Las opciones de
+los otros 13 clanes y los recursos correspondientes siguen pendientes.
+
+## Arquitectura modular futura propuesta, sin activar
+
+Ampliar la separación actual de catálogo, borrador y recursos para soportar
+composición modular. Salvo lo descrito arriba, son responsabilidades futuras:
 
 1. **Catálogo:** el selector ya usa el catálogo de presentación V1 y claves de
    localización. El cuestionario integrado usa el mismo catálogo autorizado;

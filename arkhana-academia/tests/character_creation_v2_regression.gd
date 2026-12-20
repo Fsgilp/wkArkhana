@@ -674,6 +674,11 @@ func _run() -> void:
 
 	_creation.set("_ambient_motion", true)
 	_creation.call("_apply_ambient_motion")
+	_creation.call("_refresh_text")
+	var motion_button := _creation.find_child("MotionButton", true, false) as Button
+	if not _expect(motion_button.text == tr("CREATE_MOTION_PAUSE"), "Motion control names the active ambient light"):
+		_finish()
+		return
 	var initial_background_transform := background.get_transform()
 	var light := _creation.find_child("AmbientLight", true, false) as ColorRect
 	var initial_light_alpha := light.color.a
@@ -685,14 +690,22 @@ func _run() -> void:
 	):
 		_finish()
 		return
-	_creation.set("_ambient_motion", false)
-	_creation.call("_apply_ambient_motion")
+	motion_button.pressed.emit()
 	var disabled_light_alpha := light.color.a
 	await create_timer(0.3).timeout
 	if not _expect(
 		background.get_transform() == initial_background_transform
-		and light.color.a == disabled_light_alpha,
+		and light.color.a == disabled_light_alpha
+		and not _creation.get("_ambient_motion")
+		and motion_button.text == tr("CREATE_MOTION_RESUME"),
 		"Reduced-motion preference stops ambient light while keeping the background still"
+	):
+		_finish()
+		return
+	motion_button.pressed.emit()
+	if not _expect(
+		_creation.get("_ambient_motion") and motion_button.text == tr("CREATE_MOTION_PAUSE"),
+		"Motion control resumes ambient light"
 	):
 		_finish()
 		return

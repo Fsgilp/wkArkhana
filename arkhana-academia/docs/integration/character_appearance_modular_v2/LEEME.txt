@@ -1,0 +1,8 @@
+ARKHANA · EDITOR MODULAR V2
+Abre ARKHANA_EDITOR_MODULAR_V2.html en Chrome o Edge (no necesita red ni instalación).
+Prueba los seis peinados, ambos modelos, las 10 teces, 10 iris, 12 colores de pelo y 3 formas oculares. Cambia entre Cuerpo entero y Retrato.
+No requiere recursos previos para probar el HTML. Todos los clanes tienen acceso al mismo catálogo.
+Es una revisión artística y técnica candidata; no es todavía una implementación Godot.
+Tras aprobación, descomprime el ZIP en:
+D:\WORKSPACES\wkArkhana\arkhana-academia\docs\integration\character_appearance_modular_v2\
+Indica a Copilot que siga COPILOT_EDITOR_MODULAR_V2.md, conserve los diseños previos y no active en producción ni implemente Ficha en esta fase.

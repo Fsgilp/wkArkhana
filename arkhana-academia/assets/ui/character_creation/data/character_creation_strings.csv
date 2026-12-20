@@ -33,8 +33,8 @@ CREATE_HELP_NORMAL,"La experiencia equilibrada, pensada para disfrutar tanto de 
 CREATE_HELP_HARD,Para jugadores que buscan una aventura más exigente y decisiones tácticas más desafiantes.,For players seeking a more demanding adventure and more challenging tactical decisions.
 CREATE_HELP_DIRECT,Consulta los clanes disponibles y elige tú mismo a cuál pertenecer.,Browse the available clans and choose which one to join.
 CREATE_HELP_QUIZ,Responde a un cuestionario que te orientará hacia un clan. La recomendación no es obligatoria.,Answer a questionnaire for a clan recommendation. The final choice remains yours.
-CREATE_MOTION_PAUSE,Pausar movimiento,Pause motion
-CREATE_MOTION_RESUME,Activar movimiento,Resume motion
+CREATE_MOTION_PAUSE,Pausar luz ambiental,Pause ambient light
+CREATE_MOTION_RESUME,Activar luz ambiental,Resume ambient light
 CREATE_FULLSCREEN,Pantalla completa,Fullscreen
 CREATE_FULLSCREEN_EXIT,Salir de pantalla completa,Exit fullscreen
 CREATE_FULLSCREEN_ERROR,Pantalla completa no disponible,Fullscreen unavailable

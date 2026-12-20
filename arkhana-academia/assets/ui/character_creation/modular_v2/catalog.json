@@ -1,0 +1,590 @@
+{
+  "schema_version": 2,
+  "hair_styles": [
+    {
+      "id": "classic",
+      "label": "Clásico"
+    },
+    {
+      "id": "crop",
+      "label": "Corto"
+    },
+    {
+      "id": "punk",
+      "label": "Punk"
+    },
+    {
+      "id": "bald",
+      "label": "Calvo"
+    },
+    {
+      "id": "long",
+      "label": "Melena"
+    },
+    {
+      "id": "braid",
+      "label": "Trenza"
+    }
+  ],
+  "skin_colors": [
+    {
+      "id": "porcelain",
+      "label": "Porcelana",
+      "hex": "#F9DBC5"
+    },
+    {
+      "id": "fair",
+      "label": "Clara cálida",
+      "hex": "#F4BE98"
+    },
+    {
+      "id": "beige",
+      "label": "Beige",
+      "hex": "#E4B38C"
+    },
+    {
+      "id": "sand",
+      "label": "Arena",
+      "hex": "#CFA07D"
+    },
+    {
+      "id": "olive",
+      "label": "Oliva",
+      "hex": "#BC916A"
+    },
+    {
+      "id": "tan",
+      "label": "Bronceada",
+      "hex": "#A8754D"
+    },
+    {
+      "id": "brown",
+      "label": "Morena",
+      "hex": "#95603F"
+    },
+    {
+      "id": "deep_brown",
+      "label": "Morena oscura",
+      "hex": "#78492F"
+    },
+    {
+      "id": "dark",
+      "label": "Oscura",
+      "hex": "#593623"
+    },
+    {
+      "id": "ebony",
+      "label": "Muy oscura",
+      "hex": "#42291E"
+    }
+  ],
+  "eye_colors": [
+    {
+      "id": "brown",
+      "label": "Marrón",
+      "hex": "#80502F"
+    },
+    {
+      "id": "dark_brown",
+      "label": "Marrón oscuro",
+      "hex": "#4A2C20"
+    },
+    {
+      "id": "hazel",
+      "label": "Avellana",
+      "hex": "#A48B43"
+    },
+    {
+      "id": "amber",
+      "label": "Ámbar",
+      "hex": "#C68A32"
+    },
+    {
+      "id": "green",
+      "label": "Verde",
+      "hex": "#57875B"
+    },
+    {
+      "id": "jade",
+      "label": "Jade",
+      "hex": "#367C75"
+    },
+    {
+      "id": "sky",
+      "label": "Azul claro",
+      "hex": "#6FA9D0"
+    },
+    {
+      "id": "blue",
+      "label": "Azul profundo",
+      "hex": "#385E91"
+    },
+    {
+      "id": "gray",
+      "label": "Gris",
+      "hex": "#98A4AE"
+    },
+    {
+      "id": "black",
+      "label": "Negro",
+      "hex": "#343331"
+    }
+  ],
+  "hair_colors": [
+    {
+      "id": "black",
+      "label": "Negro",
+      "hex": "#282629"
+    },
+    {
+      "id": "dark",
+      "label": "Castaño oscuro",
+      "hex": "#443025"
+    },
+    {
+      "id": "chestnut",
+      "label": "Castaño",
+      "hex": "#78503B"
+    },
+    {
+      "id": "light_brown",
+      "label": "Castaño claro",
+      "hex": "#A67B51"
+    },
+    {
+      "id": "gold",
+      "label": "Rubio dorado",
+      "hex": "#CAA15E"
+    },
+    {
+      "id": "ash",
+      "label": "Rubio ceniza",
+      "hex": "#C6B89C"
+    },
+    {
+      "id": "platinum",
+      "label": "Platino",
+      "hex": "#E0D9C6"
+    },
+    {
+      "id": "copper",
+      "label": "Cobre",
+      "hex": "#AC582C"
+    },
+    {
+      "id": "red",
+      "label": "Pelirrojo",
+      "hex": "#883321"
+    },
+    {
+      "id": "gray",
+      "label": "Gris",
+      "hex": "#A1A7AA"
+    },
+    {
+      "id": "blue",
+      "label": "Azul acero",
+      "hex": "#3B6C8C"
+    },
+    {
+      "id": "green",
+      "label": "Verde bosque",
+      "hex": "#426A48"
+    }
+  ],
+  "base_defaults": {
+    "hair_style": "classic",
+    "hair_color": "chestnut",
+    "eye_color": "brown",
+    "skin_color": "fair",
+    "eye_shape": "natural"
+  },
+  "clan_defaults": {
+    "aldaleon": {
+      "skin_color": "deep_brown"
+    },
+    "portos": {
+      "skin_color": "dark"
+    },
+    "vessa": {
+      "skin_color": "porcelain",
+      "eye_shape": "almond"
+    }
+  },
+  "notes": [
+    "All 14 playable clans use same appearance catalog.",
+    "Head/hairstyle silhouettes are integrated illustrations, material palette masking and optional eye deformation are independent.",
+    "Uniform is fixed, outfit layers and animated sprites remain pending."
+  ],
+  "eye_shapes": [
+    {
+      "id": "natural",
+      "label": "Natural",
+      "scale": 1
+    },
+    {
+      "id": "almond",
+      "label": "Almendrada",
+      "scale": 0.82
+    },
+    {
+      "id": "open",
+      "label": "Abierta",
+      "scale": 1.1
+    }
+  ],
+  "parts": {
+    "male": {
+      "classic": {
+        "image": "heads/male_classic.webp",
+        "mask": "heads/male_classic_mask.png",
+        "eyes": [
+          [
+            269,
+            260
+          ],
+          [
+            371,
+            280
+          ]
+        ],
+        "counts": [
+          49225,
+          751,
+          80761
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "crop": {
+        "image": "heads/male_crop.webp",
+        "mask": "heads/male_crop_mask.png",
+        "eyes": [
+          [
+            258,
+            260
+          ],
+          [
+            363,
+            279
+          ]
+        ],
+        "counts": [
+          55486,
+          740,
+          52133
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "punk": {
+        "image": "heads/male_punk.webp",
+        "mask": "heads/male_punk_mask.png",
+        "eyes": [
+          [
+            258,
+            260
+          ],
+          [
+            360,
+            279
+          ]
+        ],
+        "counts": [
+          70401,
+          745,
+          51598
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "bald": {
+        "image": "heads/male_bald.webp",
+        "mask": "heads/male_bald_mask.png",
+        "eyes": [
+          [
+            262,
+            236
+          ],
+          [
+            371,
+            253
+          ]
+        ],
+        "counts": [
+          85745,
+          853,
+          385
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "long": {
+        "image": "heads/male_long.webp",
+        "mask": "heads/male_long_mask.png",
+        "eyes": [
+          [
+            256,
+            236
+          ],
+          [
+            363,
+            253
+          ]
+        ],
+        "counts": [
+          47092,
+          772,
+          97911
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "braid": {
+        "image": "heads/male_braid.webp",
+        "mask": "heads/male_braid_mask.png",
+        "eyes": [
+          [
+            259,
+            236
+          ],
+          [
+            362,
+            256
+          ]
+        ],
+        "counts": [
+          56678,
+          833,
+          53036
+        ],
+        "width": 512,
+        "height": 512
+      }
+    },
+    "female": {
+      "classic": {
+        "image": "heads/female_classic.webp",
+        "mask": "heads/female_classic_mask.png",
+        "eyes": [
+          [
+            269,
+            269
+          ],
+          [
+            376,
+            285
+          ]
+        ],
+        "counts": [
+          42826,
+          570,
+          91065
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "crop": {
+        "image": "heads/female_crop.webp",
+        "mask": "heads/female_crop_mask.png",
+        "eyes": [
+          [
+            261,
+            269
+          ],
+          [
+            368,
+            286
+          ]
+        ],
+        "counts": [
+          48438,
+          609,
+          61692
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "punk": {
+        "image": "heads/female_punk.webp",
+        "mask": "heads/female_punk_mask.png",
+        "eyes": [
+          [
+            254,
+            269
+          ],
+          [
+            367,
+            286
+          ]
+        ],
+        "counts": [
+          63222,
+          488,
+          44773
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "bald": {
+        "image": "heads/female_bald.webp",
+        "mask": "heads/female_bald_mask.png",
+        "eyes": [
+          [
+            255,
+            234
+          ],
+          [
+            366,
+            251
+          ]
+        ],
+        "counts": [
+          82032,
+          612,
+          67
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "long": {
+        "image": "heads/female_long.webp",
+        "mask": "heads/female_long_mask.png",
+        "eyes": [
+          [
+            259,
+            235
+          ],
+          [
+            368,
+            253
+          ]
+        ],
+        "counts": [
+          44453,
+          569,
+          109053
+        ],
+        "width": 512,
+        "height": 512
+      },
+      "braid": {
+        "image": "heads/female_braid.webp",
+        "mask": "heads/female_braid_mask.png",
+        "eyes": [
+          [
+            258,
+            235
+          ],
+          [
+            368,
+            252
+          ]
+        ],
+        "counts": [
+          49042,
+          599,
+          64541
+        ],
+        "width": 512,
+        "height": 512
+      }
+    }
+  },
+  "body": {
+    "male": {
+      "image": "bodies/male.webp",
+      "mask": "bodies/male_mask.png",
+      "neck_mask": "bodies/male_neck_mask.png",
+      "eyes": [
+        [
+          354,
+          155
+        ],
+        [
+          404,
+          162
+        ]
+      ],
+      "collar": [
+        [
+          0,
+          219
+        ],
+        [
+          320,
+          219
+        ],
+        [
+          331,
+          218
+        ],
+        [
+          350,
+          216
+        ],
+        [
+          377,
+          224
+        ],
+        [
+          400,
+          228
+        ],
+        [
+          768,
+          228
+        ]
+      ],
+      "width": 768,
+      "height": 1024
+    },
+    "female": {
+      "image": "bodies/female.webp",
+      "mask": "bodies/female_mask.png",
+      "neck_mask": "bodies/female_neck_mask.png",
+      "eyes": [
+        [
+          347,
+          168
+        ],
+        [
+          395,
+          174
+        ]
+      ],
+      "collar": [
+        [
+          0,
+          234
+        ],
+        [
+          313,
+          234
+        ],
+        [
+          327,
+          230
+        ],
+        [
+          349,
+          231
+        ],
+        [
+          375,
+          240
+        ],
+        [
+          395,
+          243
+        ],
+        [
+          768,
+          243
+        ]
+      ],
+      "width": 768,
+      "height": 1024
+    }
+  }
+}

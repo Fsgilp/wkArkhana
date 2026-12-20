@@ -32,6 +32,7 @@ var _academy_button: Button
 var _field_button: Button
 var _caption: Label
 var _confirmation: Label
+var appearance_clans: Array = []
 
 
 func setup(font: Font, academy: Dictionary, help_connector: Callable) -> bool:
@@ -398,4 +399,5 @@ func _refresh_confirmation() -> void:
 				confirmed_name = clan["name"]
 				break
 		_confirmation.text = tr("CLAN_CHOSEN_MESSAGE").replace("{clan}", confirmed_name)
-		_confirmation.text += "\n" + tr("CLAN_QUIZ_APPEARANCE_PENDING")
+		var key := "appearance.resume" if appearance_clans.has(confirmed_id) else "CLAN_QUIZ_APPEARANCE_PENDING"
+		_confirmation.text += "\n" + tr(key)

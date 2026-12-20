@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ARKHANA · Crea tu personaje</title>
+<style>
+@font-face{font-family:Cormorant;src:url("@@FONT@@") format("woff");font-display:swap}
+:root{--gold:#e5c88c;--cream:#f6e8d0;--muted:#c0b79f;--edge:#ae97605c;--navy:#101c29}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1520;color:var(--cream);font-family:Cormorant,Georgia,serif}
+body{background:linear-gradient(90deg,#08101bec 0%,#0b1421cd 41%,#111c2980 65%,#0a142035 100%),linear-gradient(0deg,#07101ab0,transparent 30%),url("@@BG@@") center/cover no-repeat}
+button,select{font:inherit;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid #ffe4a8;outline-offset:2px}button:hover:not(:disabled),select:hover{border-color:var(--gold)}button:disabled{opacity:.35;cursor:not-allowed}button[aria-pressed=true]{border-color:#e1c38a;background:linear-gradient(100deg,#98703b69,#192d41de);color:#fff3d4;box-shadow:inset 0 0 14px #e6b96420}
+#viewport{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.screen{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale,1));display:grid;grid-template-rows:110px 1fr 54px;gap:12px;padding:24px 48px 20px;transform-origin:center}
+.header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.eyebrow{font:11px Georgia,serif;color:var(--gold);letter-spacing:.21em;text-transform:uppercase;margin:0 0 4px}h1{font-size:52px;font-weight:400;color:var(--gold);line-height:1;margin:0}.tabs{display:flex;gap:12px;margin-top:8px;max-width:535px}.tabs span{flex:1;font-size:20px;color:#d9c7aa83;border-bottom:1px solid #bcaa774d;padding:3px 4px 5px}.tabs .active{color:var(--gold);border-color:var(--gold)}
+.main{min-height:0;display:grid;grid-template-columns: minmax(0, 57fr) minmax(0,43fr);gap:30px}
+.controls{min-width:0;min-height:0;display:grid;grid-template-rows:55px 116px 56px 52px 52px 60px 24px;gap:8px;align-content:center}
+.identity{display:grid;grid-template-columns:52px minmax(180px,1fr) 1fr;gap:10px;align-items:center;border-bottom:1px solid var(--edge);padding-bottom:8px}.emblem{width:47px;height:47px;object-fit:contain;filter:drop-shadow(0 3px 4px #0008)}.claninfo label{font:10px Georgia,serif;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.claninfo select{display:block;width:100%;background:#102031e0;border:1px solid var(--edge);padding:3px 8px;color:var(--gold);font-size:23px;margin-top:2px;line-height:1}select option{background:#102031;color:var(--cream)}
+h2{font-size:23px;font-weight:400;color:var(--gold);margin:0;line-height:1}.line{display:flex;align-items:baseline;justify-content:space-between;gap:7px;margin:0 0 5px}.value{font-size:18px;color:var(--muted)}.segments{display:flex;gap:6px}.segments button,.styles button{flex:1;min-width:0;border:1px solid var(--edge);background:#102031bd;padding:6px 6px;font-size:19px;white-space:nowrap;line-height:1}
+.styles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.styles button{white-space:normal;height:86px;padding:4px 2px}.styles canvas{display:block;height:56px;width:62px;margin:0 auto 2px;max-width:100%;object-fit:contain}.styles span{display:block;line-height:1;font-size:16px}
+.swatches{display:flex;gap:9px;align-items:center}.swatch{flex:none!important;width:29px;height:29px;background:var(--color)!important;border:1px solid #e5d7c057;border-radius:50%;box-shadow:0 2px 4px #0005;position:relative;padding:0}.swatch[aria-pressed=true]{border:2px solid #ffe2a0;box-shadow:0 0 0 2px #302318,0 0 0 3px #d5ac6b}.swatch[aria-pressed=true]:after{content:"";position:absolute;inset:32%;border-radius:50%;border:1px solid #fff9;box-shadow:0 0 0 1px #0009}
+.palette.disabled{opacity:.45}.note{font-size:16px;color:var(--muted);line-height:1.04;margin:0}
+.preview{display:flex;flex-direction:column;align-items:center;min-height:0;position:relative;gap:7px;padding-top:0}.preview-stage{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate}.preview-stage canvas{display:block;width:100%;height:100%;object-fit:contain;z-index:1;filter:drop-shadow(0 12px 12px #0007)}
+.preview-stage.full:before{content:"";height:18px;width:38%;background:#0007;position:absolute;bottom:2%;left:31%;filter:blur(8px);border-radius:50%}
+.preview-stage.face{border:1px solid #ddbd7759;background:radial-gradient(ellipse at 50% 30%,#433c32b5,#0b1725ee 78%);border-radius:130px 130px 8px 8px;width: min(96%,440px);box-shadow:inset 0 0 55px #0005;}.preview-stage.face canvas{filter:none;object-fit:contain}
+.nameplate{text-align:center;text-shadow:0 2px 8px #000;line-height:1}.nameplate strong{font-weight:400;font-size:31px;display:block;color:var(--gold)}.nameplate small{font:10px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cream)}
+.view-toggle{display:flex;gap:6px;width:270px;max-width:100%}.view-toggle button{flex:1;border:1px solid var(--edge);background:#102031bb;padding:4px 10px;font-size:19px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--edge);padding-top:10px}.actions{display:flex;align-items:center;gap:8px}.action{font-size:21px;background:#0d1929df;border:1px solid var(--edge);padding:8px 15px;line-height:1}.primary{background:linear-gradient(110deg,#99743766,#162b38f0);border-color:#d6b77c;color:#fff0d0;min-width:230px}.small{font:12px Georgia,serif;padding:10px 12px}.error{position:absolute;top:12px;right:12px;color:#ffd7b1;background:#2e1c16;padding:10px;border:1px solid #c28e43;max-width:600px;z-index:70}.error[hidden],.summary[hidden]{display:none}
+.summary{position:fixed;inset:0;background:#080e19c9;display:grid;place-items:center;z-index:20;padding:20px}.dialog{width:min(620px,95vw);background:#182a38;border:1px solid #e4c78d;padding:26px;text-align:center;box-shadow:0 20px 70px #0009}.dialog h2{font-size:42px;margin:0 0 12px}.dialog p{font-size:23px;margin:10px 0}.dialog .note{font-size:17px}
+@media (max-aspect-ratio: 1/1){html,body{height:auto;min-height:100%;overflow:auto}#viewport{position:relative;display:block;overflow:visible}.screen{position:relative;top:auto;left:auto;width:100%;height:auto;transform:none;padding:18px;display:block}.header{margin-bottom:20px}h1{font-size:40px}.tabs span{font-size:17px}.main{display:flex;flex-direction:column-reverse;gap:20px}.preview-stage{height:390px;flex:auto}.controls{display:flex;flex-direction:column;gap:12px}.styles{grid-template-columns:repeat(3,1fr)}.identity{grid-template-columns:42px minmax(100px,1fr) 1fr}.swatches{flex-wrap:wrap;gap:7px}.swatch{width:29px;height:29px}footer{margin-top:20px;flex-wrap:wrap}.actions{flex-wrap:wrap}.primary{min-width:0}}
+</style></head>
+<body><div id="viewport"><main class="screen" id="screen">
+<header class="header"><div><p class="eyebrow">La Academia · Año I</p><h1>Crea tu personaje</h1><nav class="tabs" aria-label="Pasos de creación"><span>Identidad</span><span>Clan</span><span class="active" aria-current="step">Aspecto</span><span>Ficha</span></nav></div></header>
+<div id="error" class="error" hidden role="alert"></div>
+<div class="main">
+<section class="controls" aria-label="Personalización">
+<div class="identity"><img id="emblem" class="emblem" alt=""><div class="claninfo"><label for="clan">Clan</label><select id="clan"></select></div><div class="segments" id="sex"><button data-sex="male" title="Modelo masculino">Chico</button><button data-sex="female" title="Modelo femenino">Chica</button></div></div>
+<div><div class="line"><h2>Peinado</h2><span class="value" id="hair-style-label"></span></div><div class="styles" id="styles"></div></div>
+<div id="hair-palette" class="palette"><div class="line"><h2>Cabello</h2><span class="value" id="hair-color-label"></span></div><div class="swatches" id="hair-colors"></div></div>
+<div class="palette"><div class="line"><h2>Ojos</h2><span class="value" id="eye-color-label"></span></div><div class="swatches" id="eye-colors"></div></div>
+<div class="palette"><div class="line"><h2>Tez</h2><span class="value" id="skin-color-label"></span></div><div class="swatches" id="skin-colors"></div></div>
+<div><div class="line"><h2>Forma de ojos</h2></div><div class="segments" id="eye-shapes"></div></div>
+<p class="note" id="hint" aria-live="polite">Los rasgos del clan son iniciales y pueden modificarse.</p>
+</section>
+<section class="preview" aria-label="Vista del personaje"><div class="preview-stage full" id="stage"><canvas id="view" width="420" height="1024" role="img" aria-label="Vista del personaje"></canvas></div><div class="nameplate"><strong id="clan-name">Phalantas</strong><small>Uniforme académico · Primer curso</small></div><div class="view-toggle"><button data-view="full">Cuerpo entero</button><button data-view="face">Retrato</button></div></section>
+</div>
+<footer><div class="actions"><button id="reset" class="action" title="Recupera los rasgos iniciales sugeridos para el clan.">Restablecer</button><button id="random" class="action" title="Genera una combinación cosmética válida.">Aleatorio</button></div><div class="actions"><button id="fullscreen" class="action small">Pantalla completa</button><button id="confirm" class="action primary">Confirmar aspecto ›</button></div></footer>
+</main></div>
+<section class="summary" id="summary" hidden role="dialog" aria-modal="true" aria-labelledby="summary-title"><div class="dialog"><h2 id="summary-title">Aspecto confirmado</h2><p id="chosen"></p><p class="note">Exporta el aspecto como perfil JSON independiente del juego.</p><div class="actions" style="justify-content:center;margin-top:16px"><button class="action" id="close">Volver</button><button class="action primary" id="export">Exportar aspecto</button></div></div></section>
+<script>
+const catalog=@@CATALOG@@;
+const clans=@@CLANS@@;
+const textures=@@TEXTURES@@;
+@@RENDER@@
+@@APP@@
+</script></body></html>

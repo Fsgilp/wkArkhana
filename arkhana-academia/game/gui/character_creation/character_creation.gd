@@ -9,6 +9,10 @@ const SELECTOR_SCRIPT := preload("res://game/gui/character_creation/clan_selecto
 const CLAN_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_selection_strings.csv"
 const QUIZ_SCRIPT := preload("res://game/gui/character_creation/clan_questionnaire.gd")
 const QUIZ_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_questionnaire_strings.csv"
+const APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_appearance.gd")
+const APPEARANCE_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_strings.csv"
+const MODULAR_APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_appearance_modular_v2.gd")
+const MODULAR_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_modular_strings.csv"
 
 var _font: Font
 var _background: TextureRect
@@ -32,6 +36,9 @@ var _clan_method := ""
 var _selector: Control
 var _selector_ready := false
 var _questionnaire: Control
+var _appearance: Control
+var _appearance_ready := false
+var _appearance_origin := "selector"
 var _questionnaire_state: Dictionary = {}
 var _selector_origin := "clan"
 var _exit_confirmation: ConfirmationDialog
@@ -60,9 +67,16 @@ func _ready() -> void:
 	GameLocale.register_csv_translations(STRINGS_PATH, "Character creation")
 	GameLocale.register_csv_translations(CLAN_STRINGS_PATH, "Clan selection")
 	var quiz_translations_ready: bool = GameLocale.register_csv_translations(QUIZ_STRINGS_PATH, "Clan questionnaire")
+	var appearance_translations_ready: bool = GameLocale.register_csv_translations(APPEARANCE_STRINGS_PATH, "Character appearance")
+	if _modular_enabled():
+		appearance_translations_ready = GameLocale.register_csv_translations(MODULAR_STRINGS_PATH, "Experimental modular appearance") and appearance_translations_ready
 	GameLocale.locale_changed.connect(_on_locale_changed)
 	_load_preferences()
 	_build_scene()
+	_appearance_ready = _appearance_ready and appearance_translations_ready
+	var appearance_clans: Array = _appearance.call("available_clans") if _appearance_ready else []
+	_selector.set("appearance_clans", appearance_clans)
+	_questionnaire.call("set_appearance_clans", appearance_clans)
 	if not quiz_translations_ready:
 		_quiz_button.disabled = true
 	_scene_built = true
@@ -167,6 +181,11 @@ func _build_scene() -> void:
 	_questionnaire.connect("state_changed", _on_questionnaire_changed)
 	_questionnaire.connect("open_catalog", _on_questionnaire_catalog)
 	_questionnaire.connect("choose_clan", _on_questionnaire_choose)
+	_appearance = MODULAR_APPEARANCE_SCRIPT.new() if _modular_enabled() else APPEARANCE_SCRIPT.new()
+	_appearance.visible = false
+	add_child(_appearance)
+	_appearance_ready = _appearance.call("setup", _font, _connect_help, _selector.get("catalog"))
+	_appearance.connect("state_changed", _on_appearance_changed)
 	_build_footer()
 	_build_help()
 	_exit_confirmation = ConfirmationDialog.new()
@@ -174,6 +193,10 @@ func _build_scene() -> void:
 	_exit_confirmation.add_theme_font_override("font", _font)
 	_exit_confirmation.confirmed.connect(MenuLauncher.return_to_menu)
 	add_child(_exit_confirmation)
+
+
+func _modular_enabled() -> bool:
+	return OS.is_debug_build() and OS.get_cmdline_user_args().has("--modular-appearance-v2")
 
 
 func _make_label(name: String, font_size: int, color: Color) -> Label:
@@ -617,6 +640,8 @@ func _on_help_focus_entered(control: Control) -> void:
 
 
 func _focus_without_help(control: Control) -> void:
+	if not is_instance_valid(control) or not control.is_inside_tree():
+		return
 	_suppress_focus_help = true
 	control.grab_focus()
 	_suppress_focus_help = false
@@ -748,6 +773,7 @@ func _on_name_changed(_text: String) -> void:
 
 func _select_boy() -> void:
 	_selected_sex = "boy"
+	_appearance.call("invalidate_identity", _confirmed_clan, _selected_sex)
 	_refresh_identity_portrait()
 	_refresh_preview_name()
 	_update_next_state()
@@ -756,6 +782,7 @@ func _select_boy() -> void:
 
 func _select_girl() -> void:
 	_selected_sex = "girl"
+	_appearance.call("invalidate_identity", _confirmed_clan, _selected_sex)
 	_refresh_identity_portrait()
 	_refresh_preview_name()
 	_update_next_state()
@@ -805,6 +832,8 @@ func _update_next_state() -> void:
 		_next_button.disabled = not _selector_ready
 	elif _stage == "quiz":
 		_next_button.disabled = not _questionnaire.call("can_advance")
+	elif _stage == "appearance":
+		_next_button.disabled = not _appearance.call("is_valid_choice")
 
 
 func _show_identity() -> void:
@@ -814,6 +843,7 @@ func _show_identity() -> void:
 	_clan_page.visible = false
 	_selector.visible = false
 	_questionnaire.visible = false
+	_appearance.visible = false
 	_refresh_identity_portrait()
 	_refresh_text()
 	_update_progress()
@@ -830,6 +860,7 @@ func _show_clan() -> void:
 	_clan_page.visible = true
 	_selector.visible = false
 	_questionnaire.visible = false
+	_appearance.visible = false
 	_refresh_text()
 	_update_progress()
 	_update_clan_method()
@@ -839,7 +870,7 @@ func _show_clan() -> void:
 func _update_progress() -> void:
 	if _progress_labels.is_empty():
 		return
-	var active_index := 0 if _stage == "identity" else 1
+	var active_index := 0 if _stage == "identity" else (2 if _stage == "appearance" else 1)
 	for index in _progress_labels.size():
 		var label := _progress_labels[index]
 		label.modulate = Color("#edca89") if index == active_index else Color(0.84, 0.84, 0.82, 0.9)
@@ -864,6 +895,7 @@ func _show_questionnaire() -> void:
 	_clan_page.visible = false
 	_selector.visible = false
 	_questionnaire.visible = true
+	_appearance.visible = false
 	_questionnaire.call("set_confirmed_clan", _confirmed_clan)
 	_questionnaire.call("refresh")
 	_refresh_text()
@@ -895,6 +927,10 @@ func _on_questionnaire_choose(clan_id: String) -> void:
 		return
 	_selector.call("inspect", clan_id)
 	_confirmed_clan = _selector.call("confirm")
+	if _appearance_ready and _appearance.call("supports_clan", _confirmed_clan):
+		_show_appearance("quiz")
+		return
+	_appearance.call("invalidate_identity", _confirmed_clan, _selected_sex)
 	_questionnaire.call("set_confirmed_clan", _confirmed_clan)
 	_questionnaire.call("show_confirmation")
 
@@ -905,6 +941,7 @@ func _show_selector() -> void:
 	_identity_page.visible = false
 	_clan_page.visible = false
 	_questionnaire.visible = false
+	_appearance.visible = false
 	_selector.visible = true
 	_selector.call("set_sex", _selected_sex)
 	_selector.call("refresh")
@@ -916,6 +953,31 @@ func _show_selector() -> void:
 		call_deferred("_focus_without_help", current_button)
 
 
+func _show_appearance(origin: String) -> void:
+	if not _appearance.call("open", _confirmed_clan, _selected_sex):
+		push_error("Cannot open appearance for the current identity.")
+		return
+	_hide_help()
+	_appearance_origin = origin
+	_stage = "appearance"
+	_identity_page.visible = false
+	_clan_page.visible = false
+	_selector.visible = false
+	_questionnaire.visible = false
+	_appearance.visible = true
+	_refresh_text()
+	_update_progress()
+	_update_next_state()
+	var preset := _appearance.find_child("Preset_" + str(_appearance.get("preset_id")), true, false) as Control
+	if preset != null:
+		call_deferred("_focus_without_help", preset)
+
+
+func _on_appearance_changed() -> void:
+	if _stage == "appearance" and is_instance_valid(_next_button):
+		_update_next_state()
+
+
 func _update_clan_method() -> void:
 	if is_instance_valid(_direct_button):
 		_direct_button.button_pressed = _clan_method == "direct"
@@ -925,6 +987,12 @@ func _update_clan_method() -> void:
 
 func _on_back_pressed() -> void:
 	_hide_help()
+	if _stage == "appearance":
+		if _appearance_origin == "quiz":
+			_show_questionnaire()
+		else:
+			_show_selector()
+		return
 	if _stage == "selector":
 		if _selector_origin == "quiz":
 			_show_questionnaire()
@@ -954,8 +1022,14 @@ func _on_next_pressed() -> void:
 		call_deferred("_focus_without_help", _direct_button)
 	elif _stage == "selector":
 		_confirmed_clan = _selector.call("confirm")
+		if _appearance_ready and _appearance.call("supports_clan", _confirmed_clan):
+			_show_appearance("selector")
+		else:
+			_appearance.call("invalidate_identity", _confirmed_clan, _selected_sex)
 	elif _stage == "quiz":
 		_questionnaire.call("advance")
+	elif _stage == "appearance" and _appearance.call("is_valid_choice"):
+		_appearance.call("show_sheet_pending")
 
 
 func _on_motion_pressed() -> void:
@@ -1019,6 +1093,9 @@ func _refresh_text() -> void:
 		_back_button.text = tr("CLAN_QUIZ_BACK")
 		var is_last: bool = int(_questionnaire.get("index")) == 13
 		_next_button.text = tr("CLAN_QUIZ_RESULTS") if is_last else tr("CLAN_QUIZ_NEXT")
+	elif _stage == "appearance":
+		_back_button.text = tr("appearance.back")
+		_next_button.text = tr("appearance.next")
 	var name_label := find_child("NameLabel", true, false) as Label
 	var sex_label := find_child("SexLabel", true, false) as Label
 	var difficulty_label := find_child("DifficultyLabel", true, false) as Label
@@ -1069,5 +1146,7 @@ func _on_locale_changed(_locale: String) -> void:
 		_questionnaire.call("refresh")
 		if _stage == "quiz":
 			_questionnaire.call("focus_current")
+	if is_instance_valid(_appearance) and _appearance_ready:
+		_appearance.call("refresh")
 	if is_instance_valid(_help_owner) and _help_panel.visible:
 		_show_help_for_owner()

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "phalantas_pilot",
+  "status": "preview_only_pending_author_review",
+  "atlas": {
+    "size": [
+      1536,
+      1024
+    ],
+    "regions": {
+      "male": [
+        0,
+        0,
+        768,
+        1024
+      ],
+      "female": [
+        768,
+        0,
+        768,
+        1024
+      ]
+    },
+    "format": "webp_rgba"
+  },
+  "clan_id": "phalantas",
+  "presets": [
+    {
+      "id": "base",
+      "label_key": "appearance.preset.classic",
+      "hair_color_id": "brown",
+      "eye_color_id": "brown",
+      "skin_tone_id": "warm_fair",
+      "status": "approved_existing",
+      "outfits": {
+        "academy": {
+          "sha256": "4bfa7b8c365e9be3af88486efe8b2ff54c2883e150d101617187146f05d62f52",
+          "existing_resource_name": "alumnos_base_atlas.webp"
+        },
+        "expedition": {
+          "sha256": "9ef7e4bdb6d243a70c1293e17ab0e8f0444f5a2595fa208d0bdd099d533ec41e",
+          "existing_resource_name": "phalantas_expedicion_atlas.webp"
+        }
+      }
+    },
+    {
+      "id": "alt02",
+      "label_key": "appearance.preset.raven",
+      "hair_color_id": "dark_brown",
+      "eye_color_id": "hazel_green",
+      "skin_tone_id": "warm_fair",
+      "status": "candidate_pending_author_review",
+      "outfits": {
+        "academy": {
+          "sha256": "8297e49071db6c796aecb8b5014f810181e9f452e3fc742aaf9e7aa6b62b9d9b",
+          "relative_package_path": "assets/character_appearance/phalantas/alt02_academy.webp"
+        },
+        "expedition": {
+          "sha256": "692960ce09f01dbec118b75d792d64d65f72bad37799ee3e5bbeab85265dbe6c",
+          "relative_package_path": "assets/character_appearance/phalantas/alt02_expedition.webp"
+        }
+      }
+    },
+    {
+      "id": "alt03",
+      "label_key": "appearance.preset.golden",
+      "hair_color_id": "sandy_blond",
+      "eye_color_id": "blue_gray",
+      "skin_tone_id": "warm_fair",
+      "status": "candidate_pending_author_review",
+      "outfits": {
+        "academy": {
+          "sha256": "9c8700fe81721e262f2bd60d4ddbc300ba96a318cee89cfab535a253323bb18a",
+          "relative_package_path": "assets/character_appearance/phalantas/alt03_academy.webp"
+        },
+        "expedition": {
+          "sha256": "5aa9d1f86c721c4e023f486126facf5fa39879fd0e30d64924c53a9e25b142e4",
+          "relative_package_path": "assets/character_appearance/phalantas/alt03_expedition.webp"
+        }
+      }
+    }
+  ],
+  "fallback": "existing_clan_preview",
+  "notes": [
+    "No separate recolorable layers.",
+    "Preview outfit never grants equipment.",
+    "Use existing project identity and clan IDs; map IDs if necessary, never rewrite saves blindly."
+  ]
+}

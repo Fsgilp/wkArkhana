@@ -3,7 +3,7 @@
 Registro breve de cambios y próximos pasos. Se actualiza al cerrar cada bloque
 de trabajo; no se genera automáticamente mientras los archivos cambian.
 
-**Actualizado:** 2026-12-19
+**Actualizado:** 2026-12-20
 
 ## Estado actual
 
@@ -17,6 +17,42 @@ GDD V3 es la referencia actual; el detalle está en
 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## Registro
+
+### 2026-12-20
+
+- Revisión del editor modular tras observaciones del autor: mayor contraste de
+  etiquetas, protección de la esclerótica y ajuste parcial de la máscara del
+  iris. Render real y muestras de píxeles: PASS en dos modelos; revisión
+  interactiva y todas las combinaciones: pendientes. La línea de mandíbula y
+  el encaje con el cuello siguen pendientes de ajuste y validación artística.
+  El control de luz ambiental se identifica como tal; no anima al personaje.
+- Corregida la piel sin máscara en el cuello de ambos uniformes del editor
+  modular, con dos máscaras de datos complementarias; los recursos originales
+  permanecen intactos. Revisadas composiciones de los 12 peinados con tez muy
+  oscura y de los diez tonos con ambos modelos mediante diagnóstico de imágenes;
+  no equivale a una revisión del render interactivo de Godot.
+- Integrado el editor modular V2 como candidato exclusivamente experimental:
+  activación explícita de desarrollo, 14 clanes, dos modelos, seis peinados,
+  paletas, tres formas de ojos y vistas de cuerpo/retrato sincronizadas. El
+  Aspecto aprobado sigue siendo el predeterminado; no hay migración ni guardado.
+  Los recursos del candidato no tienen aprobación artística final.
+- Verificados hashes y dimensiones de 28 recursos, máscaras importadas sin
+  pérdida, anclajes y geometría lógica en cuatro resoluciones ES/EN. Las siete
+  regresiones Godot relacionadas pasan en headless; persisten avisos previos
+  de recursos/RID al cierre. Las capturas renderizadas posteriores no sustituyen
+  la revisión visual interactiva ni la comprobación en pantalla completa.
+- El autor ha aprobado mediante revisión visual interactiva la pantalla Aspecto
+  y las dos variantes de Phalantas. Sus tres presets por sexo quedan habilitados
+  también para producción, con uniforme y expedición, textos ES/EN y ayudas.
+  La disponibilidad, el preset inicial, rasgos, regiones y recursos se configuran
+  por clan; solo Phalantas está configurado. No se sustituye arte entre clanes.
+  Ficha, guardado y personalización modular siguen pendientes; la elección de
+  aspecto existe solo en memoria.
+- Importación y regresiones headless de Aspecto, creación, cuestionario, UI0,
+  UI-DEATH y P0: PASS, código 0; persisten avisos previos de recursos/RID al
+  cierre. Probadas las 12 combinaciones, hashes, retorno, cambios de identidad,
+  recursos ausentes, configuración y geometría lógica ES/EN. La aceptación
+  visual procede del autor; no se ha validado una exportación de producción.
 
 ### 2026-12-19
 

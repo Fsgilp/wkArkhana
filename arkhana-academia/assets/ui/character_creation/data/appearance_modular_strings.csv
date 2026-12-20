@@ -1,0 +1,61 @@
+keys,es,en
+modular.style,Peinado,Hairstyle
+modular.style.classic,Clásico,Classic
+modular.style.crop,Corto,Short
+modular.style.punk,Punk,Punk
+modular.style.bald,Calvo,Bald
+modular.style.long,Melena,Long
+modular.style.braid,Trenza,Braid
+modular.hair,Cabello,Hair
+modular.hair.black,Negro,Black
+modular.hair.dark,Castaño oscuro,Dark brown
+modular.hair.chestnut,Castaño,Chestnut
+modular.hair.light_brown,Castaño claro,Light brown
+modular.hair.gold,Rubio dorado,Golden blond
+modular.hair.ash,Rubio ceniza,Ash blond
+modular.hair.platinum,Platino,Platinum
+modular.hair.copper,Cobre,Copper
+modular.hair.red,Pelirrojo,Red
+modular.hair.gray,Gris,Grey
+modular.hair.blue,Azul acero,Steel blue
+modular.hair.green,Verde bosque,Forest green
+modular.eye,Ojos,Eyes
+modular.eye.brown,Marrón,Brown
+modular.eye.dark_brown,Marrón oscuro,Dark brown
+modular.eye.hazel,Avellana,Hazel
+modular.eye.amber,Ámbar,Amber
+modular.eye.green,Verde,Green
+modular.eye.jade,Jade,Jade
+modular.eye.sky,Azul claro,Light blue
+modular.eye.blue,Azul profundo,Deep blue
+modular.eye.gray,Gris,Grey
+modular.eye.black,Negro,Black
+modular.skin,Tez,Complexion
+modular.skin.porcelain,Porcelana,Porcelain
+modular.skin.fair,Clara cálida,Warm fair
+modular.skin.beige,Beige,Beige
+modular.skin.sand,Arena,Sand
+modular.skin.olive,Oliva,Olive
+modular.skin.tan,Bronceada,Tan
+modular.skin.brown,Morena,Brown
+modular.skin.deep_brown,Morena oscura,Deep brown
+modular.skin.dark,Oscura,Dark
+modular.skin.ebony,Muy oscura,Very dark
+modular.shape,Forma de ojos,Eye shape
+modular.shape.natural,Natural,Natural
+modular.shape.almond,Almendrada,Almond
+modular.shape.open,Abierta,Open
+modular.view.full,Cuerpo entero,Full body
+modular.view.face,Retrato,Portrait
+modular.caption,Uniforme académico · Primer curso,Academy uniform · First year
+modular.hint,Vista experimental: los rasgos iniciales pueden modificarse.,Experimental preview: starting features can be changed.
+modular.hint.bald,El color de cabello se conserva al cambiar de peinado.,Hair color is preserved when changing hairstyle.
+modular.error.assets,No se pueden cargar los recursos de aspecto.,Appearance artwork could not be loaded.
+modular.reset,Restablecer,Reset
+modular.random,Aleatorio,Random
+modular.help.style,Elige una cabeza y peinado ilustrados.,Choose an illustrated head and hairstyle.
+modular.help.palette,Elige un color cosmético.,Choose a cosmetic color.
+modular.help.shape,Modifica suavemente la forma de los ojos.,Gently adjust the eye shape.
+modular.help.view,Cambia la vista del mismo aspecto.,Change the view of the same appearance.
+modular.help.reset,Recupera los valores iniciales de este clan.,Restore this clan's starting appearance.
+modular.help.random,Genera una combinación cosmética.,Generate a cosmetic combination.
