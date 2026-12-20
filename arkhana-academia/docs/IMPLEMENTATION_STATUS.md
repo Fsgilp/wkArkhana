@@ -106,10 +106,11 @@ sea canon.
   perfil cosmético temporal y sin migración; 14 clanes y opciones comunes.
   Ficha, capas de indumentaria, accesorios, sprites y aprobación artística final
   siguen pendientes. La vista vertical móvil todavía no tiene scroll adaptado.
-  Las dos máscaras adicionales de cuello corrigen zonas de piel del cuerpo no
-  incluidas en las máscaras originales; no se modifican las ilustraciones. El
-  contorno de la mandíbula y su unión con el cuello siguen pendientes de ajuste
-  y validación artística. La luz ambiental no anima al personaje.
+  Las dos máscaras adicionales corrigen zonas de piel y puntos claros de la
+  moldura del cuello; no se modifican las ilustraciones. El teñido preserva las
+  sombras y refina los bordes de cabello solo en peinados configurados, sin
+  aplicarlo al rapado. La unión cabeza-cuello sigue pendiente de validación
+  artística. La luz ambiental no anima al personaje.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -144,7 +145,7 @@ sea canon.
 | Creación V2 y selector | PASS headless | `tests/character_creation_v2_regression.gd`: 14 IDs, hashes y 28 regiones, cuatro variantes académicas y sus transiciones, ES/EN, foco, borrador, navegación y geometría lógica a 1280×720 y 1920×1080; sin aceptación visual interactiva ni prueba de pantalla completa real |
 | Emblemas V1 | PASS headless | Las regresiones de creación y cuestionario verifican los 14 archivos, hashes, transparencia, identidad de textura y encaje en lista, detalle y recomendaciones, también con empates y ES/EN. No se ha revisado la composición interactiva en ventana ni pantalla completa. |
 | Aspecto V1 Phalantas | PASS headless | `tests/character_appearance_regression.gd`: 12 combinaciones y hashes, tres presets sin flag de depuración, configuración reutilizable, restricciones, recursos ausentes, navegación y geometría ES/EN. Pantalla y variantes aprobadas visualmente por el autor; exportación NOT RUN. |
-| Editor modular V2 | PASS parcial | Regresión funcional headless y muestras GPU reales de iris, esclerótica, pupila y tez: PASS. Se revisaron capturas de la interfaz y diagnósticos de los 12 peinados; siguen pendientes el ajuste de cabeza/cuello, la revisión interactiva de todas las combinaciones, pantalla completa, móvil vertical y aprobación artística. |
+| Editor modular V2 | PASS parcial | Regresión funcional headless y muestras GPU de ojos, tez, puntas de cabello, rapado, moldura y camisa: PASS. Revisadas capturas de ambos modelos con máscaras importadas y montajes de peinados; siguen pendientes revisión interactiva de las combinaciones, pantalla completa, móvil vertical y aprobación artística. |
 | Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |

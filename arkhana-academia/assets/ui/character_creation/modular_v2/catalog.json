@@ -238,6 +238,7 @@
       "classic": {
         "image": "heads/male_classic.webp",
         "mask": "heads/male_classic_mask.png",
+        "refine_hair_edges": true,
         "eyes": [
           [
             269,
@@ -322,6 +323,7 @@
       "long": {
         "image": "heads/male_long.webp",
         "mask": "heads/male_long_mask.png",
+        "refine_hair_edges": true,
         "eyes": [
           [
             256,
@@ -343,6 +345,7 @@
       "braid": {
         "image": "heads/male_braid.webp",
         "mask": "heads/male_braid_mask.png",
+        "refine_hair_edges": true,
         "eyes": [
           [
             259,
@@ -366,6 +369,7 @@
       "classic": {
         "image": "heads/female_classic.webp",
         "mask": "heads/female_classic_mask.png",
+        "refine_hair_edges": true,
         "eyes": [
           [
             269,
@@ -450,6 +454,7 @@
       "long": {
         "image": "heads/female_long.webp",
         "mask": "heads/female_long_mask.png",
+        "refine_hair_edges": true,
         "eyes": [
           [
             259,
@@ -471,6 +476,7 @@
       "braid": {
         "image": "heads/female_braid.webp",
         "mask": "heads/female_braid_mask.png",
+        "refine_hair_edges": true,
         "eyes": [
           [
             258,

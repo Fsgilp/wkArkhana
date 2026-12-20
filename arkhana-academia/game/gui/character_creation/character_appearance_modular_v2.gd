@@ -85,7 +85,11 @@ func _validate_catalog(clan_catalog: Dictionary) -> bool:
 			if not _data["parts"][sex].get(style["id"]) is Dictionary:
 				push_error("Missing modular appearance hairstyle: " + str(style["id"]))
 				return false
-			parts.append(_data["parts"][sex][style["id"]])
+			var head: Dictionary = _data["parts"][sex][style["id"]]
+			if head.has("refine_hair_edges") and not head["refine_hair_edges"] is bool:
+				push_error("Invalid modular hair mask refinement: " + str(style["id"]))
+				return false
+			parts.append(head)
 		for part in parts:
 			if not part.get("width") is float or not part.get("height") is float or part["width"] <= 0 or part["height"] <= 0 or not part.get("eyes") is Array or part["eyes"].size() != 2:
 				push_error("Missing modular eye anchors.")

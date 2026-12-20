@@ -20,11 +20,16 @@ GDD V3 es la referencia actual; el detalle está en
 
 ### 2026-12-20
 
+- Afinado el borde claro sobre la moldura dorada y el teñido de puntas del
+  cabello en el editor modular, protegiendo los peinados rapados. Las
+  ilustraciones originales no se modifican. Regresiones funcionales y muestras
+  GPU: PASS; capturas de ambos modelos revisadas con máscaras importadas. La
+  revisión interactiva y la aceptación artística siguen pendientes.
 - Revisión del editor modular tras observaciones del autor: mayor contraste de
   etiquetas, protección de la esclerótica y ajuste parcial de la máscara del
   iris. Render real y muestras de píxeles: PASS en dos modelos; revisión
   interactiva y todas las combinaciones: pendientes. La línea de mandíbula y
-  el encaje con el cuello siguen pendientes de ajuste y validación artística.
+  el encaje con el cuello siguen pendientes de validación artística.
   El control de luz ambiental se identifica como tal; no anima al personaje.
 - Corregida la piel sin máscara en el cuello de ambos uniformes del editor
   modular, con dos máscaras de datos complementarias; los recursos originales

@@ -82,6 +82,8 @@ func set_profile(value: Dictionary) -> bool:
 	_head_material.set_shader_parameter("eye_left", Vector2(head["eyes"][0][0], head["eyes"][0][1]))
 	_head_material.set_shader_parameter("eye_right", Vector2(head["eyes"][1][0], head["eyes"][1][1]))
 	_head_material.set_shader_parameter("image_size", Vector2(head["width"], head["height"]))
+	_body_material.set_shader_parameter("image_size", Vector2(body["width"], body["height"]))
+	_head_material.set_shader_parameter("refine_hair_edges", head.get("refine_hair_edges", false))
 	for mat in [_head_material, _body_material]:
 		mat.set_shader_parameter("skin_color", _palette("skin_colors", profile["skin_color"]))
 		mat.set_shader_parameter("original_skin", profile["skin_color"] == "fair")

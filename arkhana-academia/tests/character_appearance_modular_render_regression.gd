@@ -18,6 +18,7 @@ func _run() -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	root.add_child(viewport)
 	var part := TextureRect.new()
+	part.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	part.size = Vector2(512, 512)
 	part.texture = load(ASSETS + "heads/female_braid.webp")
 	var material := ShaderMaterial.new()
@@ -63,10 +64,75 @@ func _run() -> void:
 	image = viewport.get_texture().get_image()
 	var lower_iris := image.get_pixel(261, 250)
 	_check(lower_iris.g > 0.6 and lower_iris.g > lower_iris.r * 1.5, "Bald model's lower iris follows the selected eye color")
+
+	part.texture = load(ASSETS + "heads/male_classic.webp")
+	material.set_shader_parameter("source_texture", part.texture)
+	material.set_shader_parameter("material_mask", load(ASSETS + "heads/male_classic_mask.png"))
+	material.set_shader_parameter("eye_left", Vector2(258, 260))
+	material.set_shader_parameter("eye_right", Vector2(360, 279))
+	material.set_shader_parameter("skin_color", Vector3(89.0, 54.0, 35.0) / 255.0)
+	material.set_shader_parameter("hair_color", Vector3(172.0, 88.0, 44.0) / 255.0)
+	material.set_shader_parameter("original_skin", false)
+	material.set_shader_parameter("refine_hair_edges", true)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	image = viewport.get_texture().get_image()
+	var copper_tip := image.get_pixel(210, 285)
+	_check(copper_tip.r > 0.5 and copper_tip.r > copper_tip.g * 1.5, "Dark-skin hair tip follows copper instead of turning black")
+	material.set_shader_parameter("hair_color", Vector3(224.0, 217.0, 198.0) / 255.0)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	image = viewport.get_texture().get_image()
+	var light_tip := image.get_pixel(210, 285)
+	_check(light_tip.g > copper_tip.g + 0.2 and light_tip.b > copper_tip.b + 0.2, "Corrected hair tip responds to a different hair color")
+
+	part.texture = load(ASSETS + "heads/male_punk.webp")
+	material.set_shader_parameter("source_texture", part.texture)
+	material.set_shader_parameter("material_mask", load(ASSETS + "heads/male_punk_mask.png"))
+	material.set_shader_parameter("refine_hair_edges", false)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	image = viewport.get_texture().get_image()
+	var scalp := image.get_pixel(135, 190)
+	material.set_shader_parameter("hair_color", Vector3(172.0, 88.0, 44.0) / 255.0)
+	await process_frame
+	await RenderingServer.frame_post_draw
+	image = viewport.get_texture().get_image()
+	var recolored_scalp := image.get_pixel(135, 190)
+	_check(scalp.r < 0.35 and _color_distance(scalp, recolored_scalp) < 0.02, "Shaved scalp stays skin-colored when hair color changes")
+
+	viewport.size = Vector2i(768, 1024)
+	part.size = Vector2(768, 1024)
+	material.set_shader_parameter("image_size", Vector2(768, 1024))
+	material.set_shader_parameter("body", true)
+	for case in [
+		{"model": "male", "edge": Vector2i(341, 217), "gold": Vector2i(320, 219), "shirt": Vector2i(365, 240)},
+		{"model": "female", "edge": Vector2i(330, 231), "gold": Vector2i(318, 234), "shirt": Vector2i(355, 240)},
+	]:
+		part.texture = load(ASSETS + "bodies/" + case["model"] + ".webp")
+		material.set_shader_parameter("source_texture", part.texture)
+		material.set_shader_parameter("material_mask", load(ASSETS + "bodies/" + case["model"] + "_mask.png"))
+		material.set_shader_parameter("neck_mask", load(ASSETS + "bodies/" + case["model"] + "_neck_mask.png"))
+		material.set_shader_parameter("original_skin", true)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		image = viewport.get_texture().get_image()
+		var edge: Color = image.get_pixelv(case["edge"])
+		var gold: Color = image.get_pixelv(case["gold"])
+		var shirt: Color = image.get_pixelv(case["shirt"])
+		var source := part.texture.get_image()
+		var original_edge: Color = source.get_pixelv(case["edge"])
+		var adjacent_trim: Color = source.get_pixelv(case["edge"] + Vector2i(0, 3))
+		_check(edge.r - edge.b > 0.25 and edge.r < original_edge.r - 0.1 and _color_distance(edge, adjacent_trim) < 0.08, "Light collar fringe is replaced with adjacent gold: " + case["model"])
+		_check(_color_distance(gold, source.get_pixelv(case["gold"])) < 0.08 and _color_distance(shirt, source.get_pixelv(case["shirt"])) < 0.08 and abs(edge.a - original_edge.a) < 0.04, "Existing trim, shirt and edge alpha are preserved: " + case["model"])
 	viewport.queue_free()
 	await process_frame
 	print("MODULAR_RENDER_REGRESSION=" + ("PASS" if _failures == 0 else "FAIL (%d)" % _failures))
 	quit(0 if _failures == 0 else 1)
+
+
+func _color_distance(a: Color, b: Color) -> float:
+	return maxf(absf(a.r - b.r), maxf(absf(a.g - b.g), absf(a.b - b.b)))
 
 
 func _check(condition: bool, message: String) -> void:

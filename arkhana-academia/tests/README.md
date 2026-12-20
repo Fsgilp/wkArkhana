@@ -115,8 +115,9 @@ Sin ese argumento se conserva la pantalla aprobada. La regresión automatizada:
 & ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_appearance_modular_v2_regression.gd -- --modular-appearance-v2
 ```
 
-Comprueba recursos originales, máscaras y correcciones limitadas al cuello,
-selecciones de color y materiales, clanes, controles y defaults, conservación
+Comprueba recursos originales, máscaras y correcciones limitadas a piel y borde
+del cuello, configuración del refinamiento del cabello, selecciones de color
+y materiales, clanes, controles y defaults, conservación
 del perfil en memoria, rutas desde selector y cuestionario, anclajes de ambas
 vistas, contraste de las etiquetas y geometría lógica ES/EN.
 
@@ -126,7 +127,7 @@ La prueba de píxeles requiere un controlador gráfico real; no usa `--headless`
 & ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --rendering-method gl_compatibility --path . --script res://tests/character_appearance_modular_render_regression.gd
 ```
 
-Comprueba muestras concretas de iris, esclerótica, pupila y piel en ambos
-modelos. No certifica todas las combinaciones ni sustituye la revisión artística
-interactiva, pantalla completa o una exportación. La unión de cabeza y cuello
-todavía requiere revisión y ajuste artístico.
+Comprueba muestras concretas de iris, esclerótica, pupila, piel, borde dorado,
+camisa y cabello, incluida la protección del rapado. No certifica todas las
+combinaciones ni sustituye la revisión artística interactiva, pantalla completa
+o una exportación. La unión de cabeza y cuello todavía requiere revisión artística.

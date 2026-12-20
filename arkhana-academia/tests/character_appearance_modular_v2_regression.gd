@@ -90,7 +90,7 @@ func _run() -> void:
 	var uniform_names: Array = []
 	for uniform in uniforms:
 		uniform_names.append(uniform["name"])
-	for key in ["source_texture", "material_mask", "neck_mask", "skin_color", "eye_color", "hair_color", "eye_scale"]:
+	for key in ["source_texture", "material_mask", "neck_mask", "skin_color", "eye_color", "hair_color", "eye_scale", "refine_hair_edges"]:
 		_check(uniform_names.has(key), "Material shader exposes " + key)
 	for case in [
 		{"sex": "boy", "model": "male", "skin": Vector2i(354, 219), "shirt": Vector2i(365, 240)},
@@ -116,16 +116,23 @@ func _run() -> void:
 		_check(correction_image.get_pixelv(shirt_point).r == 0.0, "Shirt remains outside neck correction: " + case["model"])
 		var confined := true
 		var covered := 0
+		var collar_covered := 0
 		for y in correction_image.get_height():
 			for x in correction_image.get_width():
 				var pixel := correction_image.get_pixel(x, y)
-				if pixel.g != 0.0 or pixel.b != 0.0 or pixel.a != 1.0:
+				if pixel.b != 0.0 or pixel.a != 1.0:
 					confined = false
 				if pixel.r > 0.0:
 					covered += 1
 					if x < 340 or x >= 390 or y < 210 or y >= 255:
 						confined = false
-		_check(confined and covered > 0, "Neck correction affects only the intended skin region: " + case["model"])
+				if pixel.g > 0.0:
+					collar_covered += 1
+					var collar_bounds := Rect2i(339, 216, 15, 6) if case["model"] == "male" else Rect2i(325, 230, 29, 6)
+					if not collar_bounds.has_point(Vector2i(x, y)):
+						confined = false
+		_check(confined and covered > 0 and collar_covered > 0, "Neck and collar corrections stay inside their intended regions: " + case["model"])
+		_check(correction_image.get_pixelv(shirt_point).g == 0.0, "Shirt remains outside collar correction: " + case["model"])
 		var head_color: Vector3 = (head.material as ShaderMaterial).get_shader_parameter("skin_color")
 		var body_color: Vector3 = body_material.get_shader_parameter("skin_color")
 		_check(head_color == body_color and not body_material.get_shader_parameter("original_skin"), "Head and neck receive the same selected complexion")
@@ -141,6 +148,9 @@ func _run() -> void:
 			var body_data: Dictionary = data["body"][model]
 			var head_material := head.material as ShaderMaterial
 			_check(head.texture.resource_path == ASSETS + head_data["image"] and (head_material.get_shader_parameter("material_mask") as Texture2D).resource_path == ASSETS + head_data["mask"], "Hairstyle uses its matching image and mask")
+			_check(head_material.get_shader_parameter("refine_hair_edges") == head_data.get("refine_hair_edges", false), "Hair-edge refinement follows the model configuration")
+			if style["id"] in ["punk", "crop", "bald"]:
+				_check(not head_material.get_shader_parameter("refine_hair_edges"), "Shaved hairstyle is protected from hair-edge refinement: " + style["id"])
 			for view in ["full", "face"]:
 				appearance.call("_set_view", view)
 				var head_eye := head.position + Vector2(head_data["eyes"][0][0] / head_data["width"], head_data["eyes"][0][1] / head_data["height"]) * head.size
