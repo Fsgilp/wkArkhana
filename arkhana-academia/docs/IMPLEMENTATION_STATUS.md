@@ -84,7 +84,10 @@ sea canon.
 - README actualizado con ejecución, controles, recorrido y límites.
 - `game/gui/character_creation/` integra la identidad y el método de clan de
   la pantalla V2 con recursos entregados, atlas boy/girl, Cormorant, ayudas
-  contextuales, localización ES/EN y preferencia de movimiento reducido.
+  contextuales y localización ES/EN. Identidad, método y selector de clan
+  comparten fondo oscurecido y paleta azul y oro con Aspecto modular; el fondo
+  permanece estático y no hay control ni efecto de luz ambiental en creación.
+  La preferencia general de movimiento se conserva sin cambios.
   Nueva partida abre esta escena aislada; no crea partidas ni asigna clan
   automáticamente. La personalización modular y los efectos de dificultad permanecen pendientes.
 - Cuestionario de afinidad V1 integrado por autorización del autor, como
@@ -110,7 +113,9 @@ sea canon.
   moldura del cuello; no se modifican las ilustraciones. El teñido preserva las
   sombras y refina los bordes de cabello solo en peinados configurados, sin
   aplicarlo al rapado. La unión cabeza-cuello sigue pendiente de validación
-  artística. La luz ambiental no anima al personaje.
+  artística. El retrato tiene marco redondeado y el fondo oscurecido comparte
+  estilo con Identidad y Clan; capturas GPU revisadas a 1280×720 y 1920×1080,
+  pendiente la revisión interactiva del autor.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,

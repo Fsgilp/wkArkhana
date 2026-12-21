@@ -107,7 +107,7 @@ func _build() -> void:
 	groups.add_theme_constant_override("separation", 10)
 	catalog_scroll.add_child(groups)
 	for group: Dictionary in catalog["groups"]:
-		var heading := _label("Group_" + str(group["id"]), 23, Color("#d8b77c"))
+		var heading := _label("Group_" + str(group["id"]), 27, Color("#e5c88c"))
 		groups.add_child(heading)
 		_group_labels[group["id"]] = heading
 		var grid := GridContainer.new()
@@ -118,7 +118,7 @@ func _build() -> void:
 		for clan: Dictionary in catalog["clans"]:
 			if clan["type"] != group["id"]:
 				continue
-			var button := _button("Clan_" + str(clan["id"]), 25)
+			var button := _button("Clan_" + str(clan["id"]), 29)
 			button.text = clan["name"]
 			button.toggle_mode = true
 			button.icon = EMBLEMS.texture(str(clan["id"]))
@@ -137,8 +137,8 @@ func _build() -> void:
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	panel.size_flags_stretch_ratio = 0.35
 	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.055, 0.10, 0.14, 0.92)
-	panel_style.border_color = Color(0.79, 0.65, 0.46, 0.45)
+	panel_style.bg_color = Color(0.03, 0.06, 0.10, 0.92)
+	panel_style.border_color = Color(0.81, 0.66, 0.42, 0.5)
 	panel_style.set_border_width_all(1)
 	panel_style.set_corner_radius_all(4)
 	panel_style.content_margin_left = 18
@@ -172,8 +172,8 @@ func _build() -> void:
 	var attire := HBoxContainer.new()
 	attire.add_theme_constant_override("separation", 6)
 	preview.add_child(attire)
-	_academy_button = _button("AcademyOutfit", 23)
-	_field_button = _button("FieldOutfit", 23)
+	_academy_button = _button("AcademyOutfit", 27)
+	_field_button = _button("FieldOutfit", 27)
 	for button in [_academy_button, _field_button]:
 		button.toggle_mode = true
 		button.custom_minimum_size.y = 48
@@ -182,9 +182,13 @@ func _build() -> void:
 	_field_button.pressed.connect(_set_outfit.bind("field"))
 	_help_connector.call(_academy_button, "CLAN_HELP_ACADEMY")
 	_help_connector.call(_field_button, "CLAN_HELP_FIELD")
-	_caption = _label("OutfitCaption", 21, Color("#f6e5c3"))
+	_caption = _label("OutfitCaption", 24, Color("#f6e5c3"))
 	_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var caption_backing := StyleBoxFlat.new()
+	caption_backing.bg_color = Color(0.03, 0.06, 0.10, 0.88)
+	caption_backing.set_corner_radius_all(3)
+	_caption.add_theme_stylebox_override("normal", caption_backing)
 	preview.add_child(_caption)
 	_confirmation = _label("ClanConfirmation", 21, Color("#edca89"))
 	_confirmation.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -221,7 +225,7 @@ func _button(node_name: String, font_size: int) -> Button:
 	button.add_theme_font_size_override("font_size", font_size)
 	button.add_theme_color_override("font_color", Color("#eadfc8"))
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.03, 0.07, 0.11, 0.82)
+	normal.bg_color = Color(0.03, 0.07, 0.11, 0.92)
 	normal.border_color = Color(0.81, 0.66, 0.42, 0.42)
 	normal.set_border_width_all(1)
 	normal.set_corner_radius_all(3)
@@ -229,7 +233,7 @@ func _button(node_name: String, font_size: int) -> Button:
 	normal.content_margin_right = 8
 	button.add_theme_stylebox_override("normal", normal)
 	var selected := normal.duplicate() as StyleBoxFlat
-	selected.bg_color = Color(0.16, 0.25, 0.31, 0.96)
+	selected.bg_color = Color(0.12, 0.22, 0.30, 0.98)
 	selected.border_color = Color("#edca89")
 	button.add_theme_stylebox_override("pressed", selected)
 	button.add_theme_stylebox_override("hover", selected)
@@ -281,7 +285,7 @@ func refresh() -> void:
 	var type_text := tr("CLAN_GROUP_" + str(clan["type"]).to_upper())
 	if clan["element"] != null:
 		type_text += " · " + tr(key + "ELEMENT")
-	_add_detail(type_text, 23, Color("#cfb786"))
+	_add_detail(type_text, 26, Color("#e5c88c"))
 	var heading := HBoxContainer.new()
 	heading.name = "ClanDetailHeading"
 	heading.add_theme_constant_override("separation", 10)
@@ -295,18 +299,18 @@ func refresh() -> void:
 	clan_name.text = str(clan["name"])
 	clan_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading_text.add_child(clan_name)
-	var alias := _label("ClanDetailAlias", 27, Color("#c5d5dd"))
+	var alias := _label("ClanDetailAlias", 29, Color("#f1dfb9"))
 	alias.text = tr(key + "ALIAS")
 	alias.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading_text.add_child(alias)
-	_add_detail(tr(key + "DESCRIPTION"), 23, Color("#e3dfd5"))
+	_add_detail(tr(key + "DESCRIPTION"), 27, Color("#f1dfb9"))
 	_add_help_heading("CLAN_BONUSES", "CLAN_HELP_BONUSES")
 	for index in clan["bonuses"].size():
-		_add_detail("◆  " + tr(key + "BONUSES_" + str(index + 1)), 22, Color("#e9e2d5"))
+		_add_detail("◆  " + tr(key + "BONUSES_" + str(index + 1)), 26, Color("#f1dfb9"))
 	_add_help_heading("CLAN_PENALTIES", "CLAN_HELP_PENALTIES")
 	for index in clan["penalties"].size():
-		_add_detail("◆  " + tr(key + "PENALTIES_" + str(index + 1)), 22, Color("#e9e2d5"))
-	_add_detail(tr("CLAN_COLORS"), 25, Color("#edcf96"))
+		_add_detail("◆  " + tr(key + "PENALTIES_" + str(index + 1)), 26, Color("#f1dfb9"))
+	_add_detail(tr("CLAN_COLORS"), 28, Color("#e5c88c"))
 	var palette := HBoxContainer.new()
 	palette.name = "ClanPalette"
 	palette.add_theme_constant_override("separation", 8)
@@ -318,7 +322,7 @@ func refresh() -> void:
 		color.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		color.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		palette.add_child(color)
-	var colors := _label("ColorNames", 22, Color("#e0d8c8"))
+	var colors := _label("ColorNames", 26, Color("#f1dfb9"))
 	colors.text = tr(key + "CANONICAL_COLORS")
 	colors.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	colors.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -345,7 +349,8 @@ func _add_detail(text: String, font_size: int, color: Color) -> void:
 
 
 func _add_help_heading(text_key: String, help_key: String) -> void:
-	var button := _button("Heading_" + text_key, 25)
+	var button := _button("Heading_" + text_key, 28)
+	button.add_theme_color_override("font_color", Color("#e5c88c"))
 	button.text = tr(text_key)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.custom_minimum_size.y = 35

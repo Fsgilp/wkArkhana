@@ -16,6 +16,7 @@ var _font: Font
 var _help: Callable
 var _board: Control
 var _preview: Control
+var _portrait_frame: Panel
 var _emblem: TextureRect
 var _clan_label: Label
 var _style_buttons: Dictionary = {}
@@ -268,13 +269,38 @@ func _build() -> void:
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 4)
 	_board.add_child(right)
+	var preview_stage := Control.new()
+	preview_stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	preview_stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_child(preview_stage)
+	_portrait_frame = Panel.new()
+	_portrait_frame.name = "PortraitFrame"
+	_portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_portrait_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_portrait_frame.offset_left = 10
+	_portrait_frame.offset_right = -10
+	var frame_style := StyleBoxFlat.new()
+	frame_style.bg_color = Color(0.08, 0.11, 0.15, 0.94)
+	frame_style.border_color = Color(0.87, 0.74, 0.47, 0.55)
+	frame_style.set_border_width_all(1)
+	frame_style.corner_radius_top_left = 130
+	frame_style.corner_radius_top_right = 130
+	frame_style.corner_radius_bottom_left = 8
+	frame_style.corner_radius_bottom_right = 8
+	_portrait_frame.add_theme_stylebox_override("panel", frame_style)
+	_portrait_frame.visible = false
+	preview_stage.add_child(_portrait_frame)
 	_preview = PREVIEW.new()
 	_preview.name = "ModularPreview"
-	_preview.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_preview.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_preview.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_preview.call("setup", _data)
-	right.add_child(_preview)
-	var caption := _label("ModularCaption", 20)
+	preview_stage.add_child(_preview)
+	var preview_clan := _label("ModularPreviewClan", 25)
+	preview_clan.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	preview_clan.add_theme_color_override("font_color", Color("#e5c88c"))
+	right.add_child(preview_clan)
+	_labels["preview_clan"] = preview_clan
+	var caption := _label("ModularCaption", 14)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	right.add_child(caption)
 	_labels["caption"] = caption
@@ -286,6 +312,9 @@ func _build() -> void:
 		var button := _button("View_" + mode, 19)
 		button.custom_minimum_size = Vector2(145, 35)
 		button.toggle_mode = true
+		var active_style := button.get_theme_stylebox("pressed").duplicate() as StyleBoxFlat
+		active_style.bg_color = Color("#54452e")
+		button.add_theme_stylebox_override("pressed", active_style)
 		button.pressed.connect(_set_view.bind(mode))
 		_help.call(button, "modular.help.view")
 		views.add_child(button)
@@ -296,6 +325,7 @@ func _add_line(parent: Control, key: String) -> void:
 	var line := HBoxContainer.new()
 	parent.add_child(line)
 	var title := _label("Title_" + key, 20)
+	title.add_theme_color_override("font_color", Color("#e5c88c"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(title)
 	_labels[key] = title
@@ -355,6 +385,7 @@ func refresh() -> void:
 		return
 	preset_id = profile["hair_style"]
 	_clan_label.text = str(_clans[profile["clan_id"]]) + " · " + tr("appearance.initial")
+	_labels["preview_clan"].text = str(_clans[profile["clan_id"]])
 	for key in ["style", "hair", "eye", "skin", "shape"]:
 		_labels[key].text = tr("modular." + key)
 	for id in _style_buttons:
@@ -383,7 +414,7 @@ func refresh() -> void:
 		button.button_pressed = mode == _preview.get("view_mode")
 	for action in ["reset", "random"]:
 		_labels[action].text = tr("modular." + action)
-	_labels["caption"].text = tr("modular.caption")
+	_labels["caption"].text = tr("modular.caption").to_upper()
 	_labels["hint"].text = tr("modular.hint.bald" if profile["hair_style"] == "bald" else "modular.hint")
 	_pending.text = tr("appearance.sheet.pending")
 	_resources_ready = _preview.call("set_profile", profile)
@@ -409,6 +440,7 @@ func _set_view(mode: String) -> void:
 		push_error("Invalid modular appearance view: " + mode)
 		return
 	_preview.call("set_view", mode)
+	_portrait_frame.visible = mode == "face"
 	refresh()
 
 

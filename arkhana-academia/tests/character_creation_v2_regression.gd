@@ -44,6 +44,7 @@ func _run() -> void:
 	var girl := _creation.find_child("GirlButton", true, false) as Button
 	var next_button := _creation.find_child("NextButton", true, false) as Button
 	var context_help := _creation.find_child("ContextHelp", true, false) as PanelContainer
+	var creation_veil := _creation.find_child("CreationScreenVeil", true, false) as TextureRect
 	if not _expect(
 		background != null
 		and background.texture != null
@@ -52,7 +53,8 @@ func _run() -> void:
 		and name_input != null
 		and boy != null
 		and girl != null
-		and next_button != null,
+		and next_button != null
+		and creation_veil != null and creation_veil.visible,
 		"Salon, one atlas split between boy/girl and native identity controls exist"
 	):
 		_finish()
@@ -118,7 +120,7 @@ func _run() -> void:
 				):
 					_finish()
 					return
-			for control_name in ["BackButton", "MotionButton", "FullscreenButton", "NextButton"]:
+			for control_name in ["BackButton", "FullscreenButton", "NextButton"]:
 				var control := _creation.find_child(control_name, true, false) as Control
 				if not _expect(
 					bounds.encloses(control.get_global_rect())
@@ -261,6 +263,8 @@ func _run() -> void:
 		and direct != null
 		and quiz != null
 		and draft_hint != null
+		and creation_veil.visible
+		and not quiz.disabled and not draft_hint.visible
 		and str(direct.text).find("Prototipo") == -1
 		and str(draft_hint.text).find("cuestionario") >= 0
 		and direct.has_focus()
@@ -268,6 +272,17 @@ func _run() -> void:
 		and not context_help.visible,
 		"Clan method step starts with focus but no automatic help"
 	):
+		_finish()
+		return
+
+	quiz.disabled = true
+	_creation.call("_show_clan")
+	if not _expect(draft_hint.visible, "Unavailable questionnaire is reported when disabled"):
+		_finish()
+		return
+	quiz.disabled = false
+	_creation.call("_show_clan")
+	if not _expect(not draft_hint.visible, "Available questionnaire is not reported as unavailable"):
 		_finish()
 		return
 
@@ -290,7 +305,7 @@ func _run() -> void:
 				bounds.encloses(panel.get_global_rect())
 				and panel.get_global_rect().encloses(direct.get_global_rect())
 				and panel.get_global_rect().encloses(quiz.get_global_rect())
-				and panel.get_global_rect().encloses(draft_hint.get_global_rect())
+				and (not draft_hint.visible or panel.get_global_rect().encloses(draft_hint.get_global_rect()))
 				and not direct.get_global_rect().intersects(quiz.get_global_rect())
 				and not panel.get_global_rect().intersects(footer.get_global_rect())
 				and direct.size.y + 0.1 >= direct.get_combined_minimum_size().y
@@ -313,7 +328,7 @@ func _run() -> void:
 					and not context_help.get_global_rect().intersects(title.get_global_rect())
 					and not context_help.get_global_rect().intersects(direct.get_global_rect())
 					and not context_help.get_global_rect().intersects(quiz.get_global_rect())
-					and not context_help.get_global_rect().intersects(draft_hint.get_global_rect()),
+					and (not draft_hint.visible or not context_help.get_global_rect().intersects(draft_hint.get_global_rect())),
 					"Hovered clan help has its own space in %s at %s" % [locale, str(viewport_size)]
 				):
 					_finish()
@@ -353,7 +368,7 @@ func _run() -> void:
 	var figure := _creation.find_child("ClanFigure", true, false) as TextureRect
 	var field := _creation.find_child("FieldOutfit", true, false) as Button
 	var academy := _creation.find_child("AcademyOutfit", true, false) as Button
-	if not _expect(selector.visible and _creation.get("_stage") == "selector" and _creation.get("_confirmed_clan") == "", "Direct method opens the catalogue without confirming a clan"):
+	if not _expect(selector.visible and creation_veil.visible and _creation.get("_stage") == "selector" and _creation.get("_confirmed_clan") == "", "Direct method opens the darkened catalogue without confirming a clan"):
 		_finish()
 		return
 	field.emit_signal("pressed")
@@ -654,14 +669,14 @@ func _run() -> void:
 	var spanish: bool = (
 		_creation.find_child("CreationTitle", true, false).text == "Crea tu personaje"
 		and direct.text.find("Elegir directamente") == 0
-		and _creation.find_child("PreviewCaption", true, false).text == "Primer curso · Clan elegido"
+		and _creation.find_child("PreviewCaption", true, false).text == "PRIMER CURSO · CLAN ELEGIDO"
 	)
 	TranslationServer.set_locale("en")
 	_creation.call("_refresh_text")
 	var english: bool = (
 		_creation.find_child("CreationTitle", true, false).text == "Create your character"
 		and direct.text.find("Choose directly") == 0
-		and _creation.find_child("PreviewCaption", true, false).text == "First year · Clan chosen"
+		and _creation.find_child("PreviewCaption", true, false).text == "FIRST YEAR · CLAN CHOSEN"
 	)
 	TranslationServer.set_locale(initial_locale)
 	_creation.call("_refresh_text")
@@ -672,40 +687,13 @@ func _run() -> void:
 		_finish()
 		return
 
-	_creation.set("_ambient_motion", true)
-	_creation.call("_apply_ambient_motion")
-	_creation.call("_refresh_text")
-	var motion_button := _creation.find_child("MotionButton", true, false) as Button
-	if not _expect(motion_button.text == tr("CREATE_MOTION_PAUSE"), "Motion control names the active ambient light"):
-		_finish()
-		return
 	var initial_background_transform := background.get_transform()
-	var light := _creation.find_child("AmbientLight", true, false) as ColorRect
-	var initial_light_alpha := light.color.a
 	await create_timer(0.8).timeout
 	if not _expect(
 		background.get_transform() == initial_background_transform
-		and light.color.a > initial_light_alpha,
-		"Ambient light animates without moving or resizing the creation background"
-	):
-		_finish()
-		return
-	motion_button.pressed.emit()
-	var disabled_light_alpha := light.color.a
-	await create_timer(0.3).timeout
-	if not _expect(
-		background.get_transform() == initial_background_transform
-		and light.color.a == disabled_light_alpha
-		and not _creation.get("_ambient_motion")
-		and motion_button.text == tr("CREATE_MOTION_RESUME"),
-		"Reduced-motion preference stops ambient light while keeping the background still"
-	):
-		_finish()
-		return
-	motion_button.pressed.emit()
-	if not _expect(
-		_creation.get("_ambient_motion") and motion_button.text == tr("CREATE_MOTION_PAUSE"),
-		"Motion control resumes ambient light"
+		and _creation.find_child("MotionButton", true, false) == null
+		and _creation.find_child("AmbientLight", true, false) == null,
+		"Creation background remains still without the ambient-light control or effect"
 	):
 		_finish()
 		return

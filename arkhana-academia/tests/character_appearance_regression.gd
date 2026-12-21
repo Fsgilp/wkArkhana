@@ -36,6 +36,7 @@ func _run() -> void:
 	creation.call("_on_next_pressed")
 	await process_frame
 	_check(creation.get("_stage") == "appearance" and appearance.visible, "Confirming Phalantas opens appearance")
+	_check(not (creation.find_child("CreationScreenVeil", true, false) as TextureRect).visible, "Approved appearance keeps its original background")
 	_check(creation.get("_confirmed_clan") == "phalantas" and name_input.text == "Ada" and creation.get("_difficulty") == "hard", "Identity and clan remain in the draft")
 	var figure := appearance.find_child("AppearanceFigure", true, false) as TextureRect
 	var paths := {

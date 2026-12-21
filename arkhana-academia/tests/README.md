@@ -65,7 +65,7 @@ con F6; no está conectada a un evento oficial de muerte.
 ```
 
 Comprueba el arranque, las selecciones, la navegación desde UI0 y el retorno,
-el borrador, la ausencia de cambios en guardados, ES/EN, movimiento reducido y
+el borrador, la ausencia de cambios en guardados, ES/EN, fondo estático y
 ayudas mediante señales de ratón y foco. Verifica la geometría lógica a
 1280×720 y 1920×1080, el encaje ES/EN y el tamaño de texto al escalar a
 720p, el centrado del formulario, los 14 IDs y hashes de atlas, las 28 regiones
@@ -119,7 +119,9 @@ Comprueba recursos originales, máscaras y correcciones limitadas a piel y borde
 del cuello, configuración del refinamiento del cabello, selecciones de color
 y materiales, clanes, controles y defaults, conservación
 del perfil en memoria, rutas desde selector y cuestionario, anclajes de ambas
-vistas, contraste de las etiquetas y geometría lógica ES/EN.
+vistas, visibilidad del marco y del fondo oscurecido, contraste de las etiquetas
+y geometría lógica ES/EN. La regresión de Aspecto V1 comprueba que su fondo
+aprobado no cambia.
 
 La prueba de píxeles requiere un controlador gráfico real; no usa `--headless`:
 

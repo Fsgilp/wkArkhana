@@ -3,7 +3,7 @@
 Registro breve de cambios y próximos pasos. Se actualiza al cerrar cada bloque
 de trabajo; no se genera automáticamente mientras los archivos cambian.
 
-**Actualizado:** 2026-12-20
+**Actualizado:** 2026-12-21
 
 ## Estado actual
 
@@ -17,6 +17,19 @@ GDD V3 es la referencia actual; el detalle está en
 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## Registro
+
+### 2026-12-21
+
+- Unificado el estilo de Identidad, método y selector de clan con Aspecto
+  modular, con fondo oscuro, dorados, textos ampliados y botones coherentes.
+  Eliminados el botón y efecto de luz ambiental solo en creación; la preferencia
+  general se conserva. Oculto el aviso de cuestionario no disponible cuando
+  este sí está operativo. Regresiones y capturas GPU: PASS; revisión del autor
+  pendiente.
+- Editor modular experimental: retrato con marco redondeado y detalle dorado,
+  placa de clan y uniforme, controles de vista destacados y fondo oscurecido
+  inspirado en el HTML. Regresiones de creación y aspecto: PASS; capturas GPU
+  a 1280×720 y 1920×1080. Pendiente revisión interactiva del autor.
 
 ### 2026-12-20
 

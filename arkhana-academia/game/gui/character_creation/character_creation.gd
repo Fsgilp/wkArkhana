@@ -16,7 +16,7 @@ const MODULAR_STRINGS_PATH := "res://assets/ui/character_creation/data/appearanc
 
 var _font: Font
 var _background: TextureRect
-var _ambient_light: ColorRect
+var _creation_veil: TextureRect
 var _atlas: Texture2D
 var _boy_texture: AtlasTexture
 var _girl_texture: AtlasTexture
@@ -49,13 +49,10 @@ var _help_label: RichTextLabel
 var _help_owner: Control
 var _help_timer: Timer
 var _suppress_focus_help := false
-var _motion_button: Button
 var _fullscreen_button: Button
 var _back_button: Button
 var _next_button: Button
 var _progress_labels: Array[Label] = []
-var _ambient_motion := true
-var _ambient_tween: Tween
 var _scene_built := false
 
 
@@ -71,7 +68,7 @@ func _ready() -> void:
 	if _modular_enabled():
 		appearance_translations_ready = GameLocale.register_csv_translations(MODULAR_STRINGS_PATH, "Experimental modular appearance") and appearance_translations_ready
 	GameLocale.locale_changed.connect(_on_locale_changed)
-	_load_preferences()
+	_load_font()
 	_build_scene()
 	_appearance_ready = _appearance_ready and appearance_translations_ready
 	var appearance_clans: Array = _appearance.call("available_clans") if _appearance_ready else []
@@ -103,23 +100,13 @@ func _start_after_layout() -> void:
 	if not is_inside_tree():
 		return
 	_layout_scene()
-	_apply_ambient_motion()
 	_focus_without_help(_name_input)
 
 
-func _load_preferences() -> void:
+func _load_font() -> void:
 	_font = load(FONT_PATH) as Font
 	if _font == null:
 		push_error("Could not load character creation font: " + FONT_PATH)
-	var config := ConfigFile.new()
-	var error := config.load(SETTINGS_PATH)
-	if error != OK and error != ERR_FILE_NOT_FOUND:
-		push_error("Could not load character creation preferences: " + error_string(error))
-	var value: Variant = config.get_value("menu", "ambient_motion", true)
-	if typeof(value) != TYPE_BOOL:
-		push_warning("Invalid ambient-motion setting; using the default.")
-	else:
-		_ambient_motion = value
 
 
 func _on_popochiu_gui_shown() -> void:
@@ -137,14 +124,8 @@ func _build_scene() -> void:
 	_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_background.scale = Vector2.ONE * 1.012
 	add_child(_background)
-
-	_ambient_light = ColorRect.new()
-	_ambient_light.name = "AmbientLight"
-	_ambient_light.color = Color(0.85, 0.61, 0.32, 0.025)
-	_ambient_light.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_ambient_light.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_ambient_light)
 
 	var veil := ColorRect.new()
 	veil.name = "WarmScreenVeil"
@@ -152,6 +133,24 @@ func _build_scene() -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(veil)
+
+	_creation_veil = TextureRect.new()
+	_creation_veil.name = "CreationScreenVeil"
+	_creation_veil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_creation_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_creation_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	gradient.colors = PackedColorArray([Color(0.03, 0.06, 0.10, 0.78), Color(0.04, 0.08, 0.13, 0.68), Color(0.04, 0.08, 0.13, 0.26)])
+	var gradient_texture := GradientTexture2D.new()
+	gradient_texture.width = 512
+	gradient_texture.height = 1
+	gradient_texture.gradient = gradient
+	gradient_texture.fill_from = Vector2(0, 0)
+	gradient_texture.fill_to = Vector2(1, 0)
+	_creation_veil.texture = gradient_texture
+	_creation_veil.visible = false
+	add_child(_creation_veil)
 
 	_atlas = load(ATLAS_PATH) as Texture2D
 	if _atlas == null:
@@ -253,8 +252,8 @@ func _build_identity_page() -> void:
 	panel.anchor_bottom = 0.82
 	_identity_page.add_child(panel)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.035, 0.065, 0.105, 0.76)
-	style.border_color = Color("#cda96f")
+	style.bg_color = Color(0.03, 0.06, 0.10, 0.88)
+	style.border_color = Color(0.81, 0.66, 0.42, 0.5)
 	style.set_border_width_all(1)
 	style.corner_radius_top_left = 6
 	style.corner_radius_top_right = 6
@@ -278,7 +277,7 @@ func _build_identity_page() -> void:
 	top_space.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stack.add_child(top_space)
 
-	var name_label := _make_label("NameLabel", 30, Color("#f0d7aa"))
+	var name_label := _make_label("NameLabel", 30, Color("#e5c88c"))
 	name_label.text = tr("CREATE_NAME")
 	stack.add_child(name_label)
 	_name_input = LineEdit.new()
@@ -305,7 +304,7 @@ func _build_identity_page() -> void:
 	stack.add_child(_name_input)
 	_connect_help(_name_input, "CREATE_HELP_NAME")
 
-	var sex_label := _make_label("SexLabel", 30, Color("#f0d7aa"))
+	var sex_label := _make_label("SexLabel", 30, Color("#e5c88c"))
 	sex_label.text = tr("CREATE_SEX")
 	stack.add_child(sex_label)
 	var sex_row := HBoxContainer.new()
@@ -320,7 +319,7 @@ func _build_identity_page() -> void:
 	sex_row.add_child(_boy_button)
 	sex_row.add_child(_girl_button)
 
-	var difficulty_label := _make_label("DifficultyLabel", 30, Color("#f0d7aa"))
+	var difficulty_label := _make_label("DifficultyLabel", 30, Color("#e5c88c"))
 	difficulty_label.text = tr("CREATE_DIFFICULTY")
 	stack.add_child(difficulty_label)
 	var difficulty_row := HBoxContainer.new()
@@ -348,12 +347,10 @@ func _build_identity_page() -> void:
 	portrait_panel.anchor_left = 0.56
 	portrait_panel.anchor_top = 0.18
 	portrait_panel.anchor_right = 0.97
-	portrait_panel.anchor_bottom = 0.86
+	portrait_panel.anchor_bottom = 0.80
 	_identity_page.add_child(portrait_panel)
 	var portrait_style := StyleBoxFlat.new()
-	portrait_style.bg_color = Color(0.02, 0.05, 0.08, 0.16)
-	portrait_style.border_color = Color("#d1ad70")
-	portrait_style.set_border_width_all(1)
+	portrait_style.bg_color = Color.TRANSPARENT
 	portrait_style.corner_radius_top_left = 6
 	portrait_style.corner_radius_top_right = 6
 	portrait_style.corner_radius_bottom_left = 6
@@ -372,24 +369,31 @@ func _build_identity_page() -> void:
 	var portrait_caption := VBoxContainer.new()
 	portrait_caption.name = "PortraitCaption"
 	portrait_caption.anchor_left = 0.56
-	portrait_caption.anchor_top = 0.86
+	portrait_caption.anchor_top = 0.80
 	portrait_caption.anchor_right = 0.97
-	portrait_caption.offset_top = -88
+	portrait_caption.offset_top = 0
 	portrait_caption.offset_left = 20
 	portrait_caption.offset_right = -20
 	portrait_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_identity_page.add_child(portrait_caption)
-	var caption_name := _make_label("PreviewName", 30, Color("#fff1d2"))
+	var caption_name := _make_label("PreviewName", 30, Color("#e5c88c"))
+	caption_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption_name.clip_text = true
+	var caption_backing := StyleBoxFlat.new()
+	caption_backing.bg_color = Color(0.03, 0.06, 0.10, 0.88)
+	caption_backing.set_corner_radius_all(3)
+	caption_name.add_theme_stylebox_override("normal", caption_backing)
 	caption_name.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	caption_name.add_theme_constant_override("shadow_offset_x", 1)
 	caption_name.add_theme_constant_override("shadow_offset_y", 2)
 	portrait_caption.add_child(caption_name)
 	var caption := _make_label("PreviewCaption", 24, Color("#f4e8d2"))
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_stylebox_override("normal", caption_backing)
 	caption.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	caption.add_theme_constant_override("shadow_offset_x", 1)
 	caption.add_theme_constant_override("shadow_offset_y", 2)
-	caption.text = tr("CREATE_UNASSIGNED")
+	caption.text = tr("CREATE_UNASSIGNED").to_upper()
 	portrait_caption.add_child(caption)
 
 
@@ -413,7 +417,7 @@ func _apply_segment_styles(button: Button) -> void:
 	button.add_theme_color_override("font_focus_color", Color("#fff1c8"))
 	button.add_theme_color_override("font_pressed_color", Color("#fff1c8"))
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.03, 0.07, 0.11, 0.68)
+	normal.bg_color = Color(0.03, 0.07, 0.11, 0.92)
 	normal.border_color = Color(0.81, 0.66, 0.42, 0.42)
 	normal.set_border_width_all(1)
 	normal.set_corner_radius_all(4)
@@ -447,8 +451,8 @@ func _build_clan_page() -> void:
 	panel.anchor_bottom = 0.82
 	_clan_page.add_child(panel)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.035, 0.065, 0.105, 0.82)
-	style.border_color = Color("#cda96f")
+	style.bg_color = Color(0.03, 0.06, 0.10, 0.88)
+	style.border_color = Color(0.81, 0.66, 0.42, 0.5)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(6)
 	style.content_margin_left = 40
@@ -463,7 +467,7 @@ func _build_clan_page() -> void:
 	stack.add_theme_constant_override("separation", 18)
 	panel.add_child(stack)
 
-	var title := _make_label("ClanMethodTitle", 38, Color("#ead4a6"))
+	var title := _make_label("ClanMethodTitle", 38, Color("#e5c88c"))
 	title.text = tr("CREATE_CLAN_METHOD")
 	stack.add_child(title)
 
@@ -534,9 +538,6 @@ func _build_footer() -> void:
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(spacer)
 
-	_motion_button = _make_footer_button("MotionButton", "CREATE_MOTION_PAUSE")
-	_motion_button.pressed.connect(_on_motion_pressed)
-	footer.add_child(_motion_button)
 	_fullscreen_button = _make_footer_button("FullscreenButton", "CREATE_FULLSCREEN")
 	_fullscreen_button.pressed.connect(_on_fullscreen_pressed)
 	footer.add_child(_fullscreen_button)
@@ -555,8 +556,8 @@ func _make_footer_button(node_name: String, text_key: String) -> Button:
 	button.add_theme_font_size_override("font_size", 25)
 	button.add_theme_color_override("font_color", Color("#eee5d1"))
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.03, 0.06, 0.10, 0.72)
-	style.border_color = Color(0.86, 0.76, 0.55, 0.32)
+	style.bg_color = Color(0.03, 0.07, 0.11, 0.92)
+	style.border_color = Color(0.81, 0.66, 0.42, 0.5)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(4)
 	style.content_margin_left = 14
@@ -861,6 +862,7 @@ func _show_clan() -> void:
 	_selector.visible = false
 	_questionnaire.visible = false
 	_appearance.visible = false
+	(find_child("DraftClanHint", true, false) as Label).visible = _quiz_button.disabled
 	_refresh_text()
 	_update_progress()
 	_update_clan_method()
@@ -868,6 +870,7 @@ func _show_clan() -> void:
 
 
 func _update_progress() -> void:
+	_creation_veil.visible = _stage in ["identity", "clan", "selector"] or (_modular_enabled() and _stage == "appearance")
 	if _progress_labels.is_empty():
 		return
 	var active_index := 0 if _stage == "identity" else (2 if _stage == "appearance" else 1)
@@ -1032,13 +1035,6 @@ func _on_next_pressed() -> void:
 		_appearance.call("show_sheet_pending")
 
 
-func _on_motion_pressed() -> void:
-	_ambient_motion = not _ambient_motion
-	_save_preferences()
-	_refresh_text()
-	_apply_ambient_motion()
-
-
 func _on_fullscreen_pressed() -> void:
 	var fullscreen := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	DisplayServer.window_set_mode(
@@ -1054,7 +1050,6 @@ func _save_preferences() -> void:
 	if error != OK and error != ERR_FILE_NOT_FOUND:
 		push_error("Could not load character creation preferences: " + error_string(error))
 		return
-	config.set_value("menu", "ambient_motion", _ambient_motion)
 	config.set_value(
 		"menu",
 		"fullscreen",
@@ -1063,17 +1058,6 @@ func _save_preferences() -> void:
 	error = config.save(SETTINGS_PATH)
 	if error != OK:
 		push_error("Could not save character creation preferences: " + error_string(error))
-
-
-func _apply_ambient_motion() -> void:
-	if is_instance_valid(_ambient_tween):
-		_ambient_tween.kill()
-	_background.scale = Vector2.ONE * 1.012
-	_ambient_light.color.a = 0.025
-	if _ambient_motion:
-		_ambient_tween = create_tween().set_loops()
-		_ambient_tween.tween_property(_ambient_light, "color:a", 0.045, 8.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		_ambient_tween.tween_property(_ambient_light, "color:a", 0.025, 8.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _refresh_text() -> void:
@@ -1118,7 +1102,6 @@ func _refresh_text() -> void:
 		_direct_button.text = tr("CREATE_DIRECT") + "\n" + tr("CREATE_DIRECT_DETAIL")
 	if is_instance_valid(_quiz_button):
 		_quiz_button.text = tr("CREATE_QUIZ") + "\n" + tr("CREATE_QUIZ_DETAIL")
-	_motion_button.text = tr("CREATE_MOTION_RESUME") if not _ambient_motion else tr("CREATE_MOTION_PAUSE")
 	var fullscreen := DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
 	_fullscreen_button.text = tr("CREATE_FULLSCREEN_EXIT") if fullscreen else tr("CREATE_FULLSCREEN")
 	for index in _progress_labels.size():
@@ -1126,7 +1109,7 @@ func _refresh_text() -> void:
 		_progress_labels[index].text = tr(keys[index])
 	var caption := find_child("PreviewCaption", true, false) as Label
 	if caption != null:
-		caption.text = tr("CREATE_UNASSIGNED") if _confirmed_clan.is_empty() else tr("CREATE_CLAN_CHOSEN")
+		caption.text = (tr("CREATE_UNASSIGNED") if _confirmed_clan.is_empty() else tr("CREATE_CLAN_CHOSEN")).to_upper()
 	if is_instance_valid(find_child("ClanMethodTitle", true, false)):
 		(find_child("ClanMethodTitle", true, false) as Label).text = tr("CREATE_CLAN_METHOD")
 	if is_instance_valid(find_child("DraftClanHint", true, false)):

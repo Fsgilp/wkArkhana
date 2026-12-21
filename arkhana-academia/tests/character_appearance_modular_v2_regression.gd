@@ -27,6 +27,8 @@ func _run() -> void:
 	var creation := scene.get_node("CharacterCreation")
 	var appearance := creation.find_child("AppearancePage", true, false)
 	var selector := creation.find_child("DirectClanSelector", true, false)
+	var veil := creation.find_child("CreationScreenVeil", true, false) as TextureRect
+	_check(veil != null and veil.visible, "Identity shares the appearance background treatment")
 	_check(appearance.has_method("_randomize"), "Development flag enables the modular page")
 	if not appearance.has_method("_randomize"):
 		quit(1)
@@ -52,6 +54,7 @@ func _run() -> void:
 	creation.call("_on_next_pressed")
 	await process_frame
 	_check(creation.get("_stage") == "appearance" and appearance.visible, "All playable clans reach experimental appearance")
+	_check(veil.visible and veil.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Modular appearance darkens the background without blocking input")
 	_check(appearance.get("profile")["skin_color"] == "porcelain" and appearance.get("profile")["eye_shape"] == "almond", "Vessa defaults")
 	var catalog: Dictionary = selector.get("catalog")
 	for clan in catalog["clans"]:
@@ -188,6 +191,10 @@ func _run() -> void:
 	var before_view: Dictionary = appearance.get("profile").duplicate()
 	appearance.call("_set_view", "face")
 	_check(appearance.get("profile") == before_view and appearance.find_child("ModularPreview", true, false).get("view_mode") == "face", "Portrait shares the same profile")
+	var frame := appearance.find_child("PortraitFrame", true, false) as Panel
+	_check(frame.visible and (appearance.find_child("View_face", true, false) as Button).button_pressed, "Portrait displays its frame and active view button")
+	appearance.call("_set_view", "full")
+	_check(not frame.visible and (appearance.find_child("View_full", true, false) as Button).button_pressed, "Full-body view hides the portrait frame")
 	appearance.call("_randomize")
 	_check(appearance.call("is_valid_choice") and appearance.get("profile")["clan_id"] == "phalantas" and appearance.get("profile")["sex"] == "female", "Random affects appearance only")
 	appearance.call("_reset")
@@ -221,6 +228,8 @@ func _run() -> void:
 			root.get_node("GameLocale").set_locale(locale)
 			await process_frame
 			await process_frame
+			_check((appearance.find_child("ModularCaption", true, false) as Label).text == TranslationServer.translate("modular.caption").to_upper(), "Caption uses localized uppercase: " + locale)
+			_check((appearance.find_child("ModularPreviewClan", true, false) as Label).text == catalog["clans"].filter(func(clan: Dictionary) -> bool: return clan["id"] == appearance.get("profile")["clan_id"])[0]["name"], "Preview displays selected clan: " + locale)
 			for group in [["style", "hair_styles"], ["hair", "hair_colors"], ["eye", "eye_colors"], ["skin", "skin_colors"], ["shape", "eye_shapes"]]:
 				for option in data[group[1]]:
 					var key: String = "modular." + group[0] + "." + option["id"]
@@ -241,10 +250,12 @@ func _run() -> void:
 	_check(not (appearance.find_child("ModularArtboard", true, false) as Control).get_global_rect().intersects((creation.find_child("CreationFooter", true, false) as Control).get_global_rect()), "Pending message does not obscure navigation")
 	creation.call("_on_back_pressed")
 	_check(creation.get("_stage") == "selector", "Back returns to clan selection")
+	_check(veil.visible, "Clan selector retains the shared background treatment")
 	var quiz := creation.find_child("ClanQuestionnaire", true, false)
 	quiz.set("result", {"recommendations": ["orfeo"], "leaders": ["orfeo"]})
 	quiz.set("mode", "results")
 	creation.call("_show_questionnaire")
+	_check(not veil.visible, "Questionnaire retains its existing background")
 	creation.call("_on_questionnaire_choose", "orfeo")
 	_check(creation.get("_stage") == "appearance" and appearance.get("profile")["clan_id"] == "orfeo", "Questionnaire enters modular appearance")
 	creation.call("_on_back_pressed")
