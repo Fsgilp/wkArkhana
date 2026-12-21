@@ -586,10 +586,11 @@ func _run() -> void:
 		return
 	next_button.emit_signal("pressed")
 	selector.call("inspect", "orestes")
-	if not _expect(_creation.get("_confirmed_clan") == "irio" and selector.get("inspected_id") == "orestes", "Inspecting another clan does not replace the confirmed draft"):
+	if not _expect(_creation.get("_stage") == "appearance" and _creation.get("_confirmed_clan") == "irio" and selector.get("inspected_id") == "orestes", "Confirming Irio opens appearance without replacing the draft on inspection"):
 		_finish()
 		return
 	var back := _creation.find_child("BackButton", true, false) as Button
+	back.emit_signal("pressed")
 	back.emit_signal("pressed")
 	await process_frame
 	if not _expect(clan_page.visible and _creation.get("_confirmed_clan") == "irio", "Back returns to the method screen preserving the confirmed clan"):
@@ -631,9 +632,10 @@ func _run() -> void:
 	academy.emit_signal("pressed")
 	next_button.emit_signal("pressed")
 	selector.call("inspect", "portos")
-	if not _expect(_creation.get("_confirmed_clan") == "aldaleon", "Inspecting Portos does not replace the confirmed Aldaleon draft"):
+	if not _expect(_creation.get("_stage") == "appearance" and _creation.get("_confirmed_clan") == "aldaleon", "Confirming Aldaleon opens appearance without replacing the draft on inspection"):
 		_finish()
 		return
+	back.emit_signal("pressed")
 	back.emit_signal("pressed")
 	back.emit_signal("pressed")
 	await process_frame

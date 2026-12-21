@@ -18,6 +18,15 @@ GDD V3 es la referencia actual; el detalle está en
 
 ## Registro
 
+### 2026-12-21 (actualización)
+
+- Corregida la nitidez de los textos de Aspecto mediante una copia escalable
+  de la fuente, sin modificar las otras pantallas. Regresiones y capturas GPU
+  a 1280×720 y 1920×1080: PASS; pendiente revisión del autor.
+- Por decisión del autor, Aspecto modular V2 es la única pantalla de creación
+  para los 14 clanes, sin flag de desarrollo. Se conservan las ilustraciones
+  anteriores; Ficha y el guardado del aspecto siguen pendientes.
+
 ### 2026-12-21
 
 - Unificado el estilo de Identidad, método y selector de clan con Aspecto

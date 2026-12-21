@@ -38,7 +38,7 @@ de producción futura y sus dimensiones siguen siendo propuestas sin aprobación
 de 768×1024, una por chico/chica. El selector directo muestra el catálogo de
 14 clanes y los 14 atlas de expedición según el sexo del borrador; distingue
 clan consultado y confirmado en memoria. El cuestionario orientativo usa el
-mismo selector; Aspecto está configurado y aprobado solo para Phalantas.
+mismo selector; Aspecto modular está disponible para los 14 clanes.
 El flujo no crea partida, no aplica modificadores y
 no hay contrato de apariencia en guardados. El uniforme académico es una
 referencia estática, no un avatar personalizable. Aldaleon y Portos usan las
@@ -47,9 +47,9 @@ atlas común. Identidad utiliza el clan confirmado al volver desde el selector.
 Los emblemas son ornamentales, independientes del sexo y compartidos entre lista,
 detalle y afinidades; no se usan en las respuestas del cuestionario.
 
-El candidato experimental modular V2 incorpora dos cuerpos comunes y 12
-cabezas con máscaras para probar opciones cosméticas en los 14 clanes. No son
-variantes aprobadas finales ni sustituyen los diseños anteriores. Siguen
+El editor modular V2 incorpora dos cuerpos comunes y 12
+cabezas con máscaras para opciones cosméticas en los 14 clanes. Es la única
+pantalla de Aspecto; los recursos anteriores se conservan. Siguen
 pendientes las vestimentas de expedición modulares y los recursos de producción
 por clan, accesorios, capas posteriores y animación.
 

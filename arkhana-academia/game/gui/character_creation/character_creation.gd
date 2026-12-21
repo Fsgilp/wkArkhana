@@ -9,9 +9,8 @@ const SELECTOR_SCRIPT := preload("res://game/gui/character_creation/clan_selecto
 const CLAN_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_selection_strings.csv"
 const QUIZ_SCRIPT := preload("res://game/gui/character_creation/clan_questionnaire.gd")
 const QUIZ_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_questionnaire_strings.csv"
-const APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_appearance.gd")
 const APPEARANCE_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_strings.csv"
-const MODULAR_APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_appearance_modular_v2.gd")
+const APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_appearance_modular_v2.gd")
 const MODULAR_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_modular_strings.csv"
 
 var _font: Font
@@ -65,8 +64,7 @@ func _ready() -> void:
 	GameLocale.register_csv_translations(CLAN_STRINGS_PATH, "Clan selection")
 	var quiz_translations_ready: bool = GameLocale.register_csv_translations(QUIZ_STRINGS_PATH, "Clan questionnaire")
 	var appearance_translations_ready: bool = GameLocale.register_csv_translations(APPEARANCE_STRINGS_PATH, "Character appearance")
-	if _modular_enabled():
-		appearance_translations_ready = GameLocale.register_csv_translations(MODULAR_STRINGS_PATH, "Experimental modular appearance") and appearance_translations_ready
+	appearance_translations_ready = GameLocale.register_csv_translations(MODULAR_STRINGS_PATH, "Modular appearance") and appearance_translations_ready
 	GameLocale.locale_changed.connect(_on_locale_changed)
 	_load_font()
 	_build_scene()
@@ -180,7 +178,7 @@ func _build_scene() -> void:
 	_questionnaire.connect("state_changed", _on_questionnaire_changed)
 	_questionnaire.connect("open_catalog", _on_questionnaire_catalog)
 	_questionnaire.connect("choose_clan", _on_questionnaire_choose)
-	_appearance = MODULAR_APPEARANCE_SCRIPT.new() if _modular_enabled() else APPEARANCE_SCRIPT.new()
+	_appearance = APPEARANCE_SCRIPT.new()
 	_appearance.visible = false
 	add_child(_appearance)
 	_appearance_ready = _appearance.call("setup", _font, _connect_help, _selector.get("catalog"))
@@ -192,10 +190,6 @@ func _build_scene() -> void:
 	_exit_confirmation.add_theme_font_override("font", _font)
 	_exit_confirmation.confirmed.connect(MenuLauncher.return_to_menu)
 	add_child(_exit_confirmation)
-
-
-func _modular_enabled() -> bool:
-	return OS.is_debug_build() and OS.get_cmdline_user_args().has("--modular-appearance-v2")
 
 
 func _make_label(name: String, font_size: int, color: Color) -> Label:
@@ -870,7 +864,7 @@ func _show_clan() -> void:
 
 
 func _update_progress() -> void:
-	_creation_veil.visible = _stage in ["identity", "clan", "selector"] or (_modular_enabled() and _stage == "appearance")
+	_creation_veil.visible = _stage in ["identity", "clan", "selector", "appearance"]
 	if _progress_labels.is_empty():
 		return
 	var active_index := 0 if _stage == "identity" else (2 if _stage == "appearance" else 1)

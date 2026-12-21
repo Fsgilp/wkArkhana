@@ -29,7 +29,7 @@ func _run() -> void:
 	var selector := creation.find_child("DirectClanSelector", true, false)
 	var veil := creation.find_child("CreationScreenVeil", true, false) as TextureRect
 	_check(veil != null and veil.visible, "Identity shares the appearance background treatment")
-	_check(appearance.has_method("_randomize"), "Development flag enables the modular page")
+	_check(appearance.has_method("_randomize"), "Normal creation uses the modular appearance page")
 	if not appearance.has_method("_randomize"):
 		quit(1)
 		return
@@ -53,14 +53,16 @@ func _run() -> void:
 	selector.call("inspect", "vessa")
 	creation.call("_on_next_pressed")
 	await process_frame
-	_check(creation.get("_stage") == "appearance" and appearance.visible, "All playable clans reach experimental appearance")
+	_check(creation.get("_stage") == "appearance" and appearance.visible, "Playable clans reach modular appearance")
 	_check(veil.visible and veil.mouse_filter == Control.MOUSE_FILTER_IGNORE, "Modular appearance darkens the background without blocking input")
 	_check(appearance.get("profile")["skin_color"] == "porcelain" and appearance.get("profile")["eye_shape"] == "almond", "Vessa defaults")
 	var catalog: Dictionary = selector.get("catalog")
 	for clan in catalog["clans"]:
 		_check(appearance.call("supports_clan", clan["id"]), "Playable clan supported: " + clan["id"])
-		appearance.call("open", clan["id"], "boy")
-		_check(appearance.call("is_valid_choice"), "Default profile is valid: " + clan["id"])
+		creation.call("_on_back_pressed")
+		selector.call("inspect", clan["id"])
+		creation.call("_on_next_pressed")
+		_check(creation.get("_stage") == "appearance" and appearance.get("profile")["clan_id"] == clan["id"] and appearance.call("is_valid_choice"), "Clan selection opens a valid modular profile: " + clan["id"])
 	_check(not appearance.call("supports_clan", "hire") and not appearance.call("supports_clan", "auguste"), "Reserved clans remain excluded")
 	for item in [["aldaleon", "deep_brown"], ["portos", "dark"]]:
 		appearance.call("open", item[0], "boy")
@@ -79,6 +81,12 @@ func _run() -> void:
 	var preview := appearance.find_child("ModularPreview", true, false)
 	var head: TextureRect = preview.get("_head")
 	var body: TextureRect = preview.get("_body")
+	var appearance_font := appearance.get("_font") as FontFile
+	var shared_font := creation.get("_font") as FontFile
+	_check(appearance_font != null and appearance_font != shared_font and appearance_font.multichannel_signed_distance_field and not shared_font.multichannel_signed_distance_field, "Scaled appearance uses its own resolution-independent font without changing other screens")
+	for control_name in ["ModularClan", "Title_style", "Preset_classic", "View_face"]:
+		var control := appearance.find_child(control_name, true, false) as Control
+		_check(control.get_theme_font("font") == appearance_font, "Scaled text uses the resolution-independent font: " + control_name)
 	for label_name in ["ModularCaption", "Title_style", "Value_style", "Value_hair", "Value_eye", "Value_skin"]:
 		var label := appearance.find_child(label_name, true, false) as Label
 		var backing := label.get_theme_stylebox("normal") as StyleBoxFlat

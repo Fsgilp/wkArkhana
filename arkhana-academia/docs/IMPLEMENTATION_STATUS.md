@@ -89,23 +89,18 @@ sea canon.
   permanece estático y no hay control ni efecto de luz ambiental en creación.
   La preferencia general de movimiento se conserva sin cambios.
   Nueva partida abre esta escena aislada; no crea partidas ni asigna clan
-  automáticamente. La personalización modular y los efectos de dificultad permanecen pendientes.
+  automáticamente. Los efectos de dificultad permanecen pendientes.
 - Cuestionario de afinidad V1 integrado por autorización del autor, como
   orientación editorial, no como regla. Valida el banco frente al catálogo de
   14 clanes, baraja con RNG local una vez por intento y conserva respuestas
   y orden en el borrador temporal. Recalcula resultados con todos los empates.
-  Cada recomendación confirma directamente el clan en el borrador; Phalantas
-  abre Aspecto y el catálogo sigue disponible para cualquier clan.
+  Cada recomendación confirma directamente el clan en el borrador y abre
+  Aspecto; el catálogo sigue disponible para cualquier clan.
   No altera otros sistemas.
-- Aspecto V1: el autor ha aprobado visualmente la pantalla y las dos variantes
-  adicionales de Phalantas. Los tres presets están habilitados sin depender de
-  depuración. El catálogo de apariencia y los perfiles por clan determinan
-  disponibilidad, recursos y restricciones; solo Phalantas tiene perfil
-  aprobado. Clan y sexo proceden de Identidad; preset e indumentaria viven solo
-  en memoria. Ficha, guardado y representación modular definitiva siguen pendientes.
-- Editor modular V2 integrado como candidato de desarrollo, activado solo con
-  `-- --modular-appearance-v2` en una compilación de depuración. No reemplaza
-  la pantalla aprobada por defecto. Usa cabezas, cuerpos y máscaras del paquete;
+- Aspecto V1 y las variantes aprobadas de Phalantas se conservan como recursos
+  históricos, pero su pantalla ya no forma parte del flujo.
+- Editor modular V2 es la única pantalla de Aspecto por decisión del autor,
+  sin argumento ni compilación de depuración. Usa cabezas, cuerpos y máscaras del paquete;
   perfil cosmético temporal y sin migración; 14 clanes y opciones comunes.
   Ficha, capas de indumentaria, accesorios, sprites y aprobación artística final
   siguen pendientes. La vista vertical móvil todavía no tiene scroll adaptado.
@@ -115,7 +110,9 @@ sea canon.
   aplicarlo al rapado. La unión cabeza-cuello sigue pendiente de validación
   artística. El retrato tiene marco redondeado y el fondo oscurecido comparte
   estilo con Identidad y Clan; capturas GPU revisadas a 1280×720 y 1920×1080,
-  pendiente la revisión interactiva del autor.
+  pendiente la revisión interactiva del autor. La fuente de Aspecto usa una
+  copia escalable para evitar pixelación al ampliar el panel, sin cambiar las
+  fuentes del resto de pantallas.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -149,8 +146,7 @@ sea canon.
 | Nueva partida desde el menú | PASS headless | La regresión de creación comprueba que la confirmación abre la escena V2 sin modificar guardados; todavía no inicia P0 |
 | Creación V2 y selector | PASS headless | `tests/character_creation_v2_regression.gd`: 14 IDs, hashes y 28 regiones, cuatro variantes académicas y sus transiciones, ES/EN, foco, borrador, navegación y geometría lógica a 1280×720 y 1920×1080; sin aceptación visual interactiva ni prueba de pantalla completa real |
 | Emblemas V1 | PASS headless | Las regresiones de creación y cuestionario verifican los 14 archivos, hashes, transparencia, identidad de textura y encaje en lista, detalle y recomendaciones, también con empates y ES/EN. No se ha revisado la composición interactiva en ventana ni pantalla completa. |
-| Aspecto V1 Phalantas | PASS headless | `tests/character_appearance_regression.gd`: 12 combinaciones y hashes, tres presets sin flag de depuración, configuración reutilizable, restricciones, recursos ausentes, navegación y geometría ES/EN. Pantalla y variantes aprobadas visualmente por el autor; exportación NOT RUN. |
-| Editor modular V2 | PASS parcial | Regresión funcional headless y muestras GPU de ojos, tez, puntas de cabello, rapado, moldura y camisa: PASS. Revisadas capturas de ambos modelos con máscaras importadas y montajes de peinados; siguen pendientes revisión interactiva de las combinaciones, pantalla completa, móvil vertical y aprobación artística. |
+| Editor modular V2 | PASS parcial | Pantalla predeterminada sin flag; regresión funcional headless y muestras GPU de ojos, tez, puntas de cabello, rapado, moldura y camisa: PASS. Siguen pendientes revisión interactiva de las combinaciones, pantalla completa, móvil vertical y exportación. |
 | Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |

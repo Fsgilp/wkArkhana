@@ -48,7 +48,7 @@ modular.shape.open,Abierta,Open
 modular.view.full,Cuerpo entero,Full body
 modular.view.face,Retrato,Portrait
 modular.caption,Uniforme académico · Primer curso,Academy uniform · First year
-modular.hint,Vista experimental: los rasgos iniciales pueden modificarse.,Experimental preview: starting features can be changed.
+modular.hint,Los rasgos iniciales pueden modificarse.,Starting features can be changed.
 modular.hint.bald,El color de cabello se conserva al cambiar de peinado.,Hair color is preserved when changing hairstyle.
 modular.error.assets,No se pueden cargar los recursos de aspecto.,Appearance artwork could not be loaded.
 modular.reset,Restablecer,Reset

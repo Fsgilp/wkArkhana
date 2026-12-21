@@ -31,7 +31,13 @@ var _rng := RandomNumberGenerator.new()
 
 
 func setup(font: Font, help_connector: Callable, clan_catalog: Dictionary) -> bool:
-	_font = font
+	if not font is FontFile:
+		push_error("Modular appearance requires a scalable font file.")
+		return false
+	var scaled_font := font.duplicate(true) as FontFile
+	scaled_font.multichannel_signed_distance_field = true
+	scaled_font.msdf_size = 64
+	_font = scaled_font
 	_help = help_connector
 	var file := FileAccess.open(DATA_PATH, FileAccess.READ)
 	if file == null:

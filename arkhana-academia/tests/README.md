@@ -72,8 +72,7 @@ ayudas mediante señales de ratón y foco. Verifica la geometría lógica a
 de expedición, las cuatro variantes académicas y transiciones, navegación,
 los 14 emblemas, localización, ayudas y la estabilidad del fondo; no
 sustituye la revisión visual interactiva ni prueba pantalla completa real.
-La elección del clan se conserva solo en el borrador; Aspecto está disponible
-únicamente para el piloto Phalantas.
+La elección del clan y el aspecto se conservan solo en el borrador.
 
 ## Regresión del cuestionario de afinidad
 
@@ -89,30 +88,12 @@ apariencia renderizada ni la interacción en ventana o pantalla completa.
 Las pruebas Node de referencia se ejecutan desde `docs/integration/clan_questionnaire_v1/`
 con `node test_questionnaire.js` y `node test_preview_logic.js`.
 
-## Regresión de Aspecto V1
+## Editor modular V2
+
+Es la única pantalla de Aspecto del flujo normal. La regresión automatizada:
 
 ```powershell
-& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_appearance_regression.gd
-```
-
-Comprueba atlas, hashes, las doce combinaciones aprobadas, disponibilidad sin
-flag de depuración, perfiles por clan, restricciones por sexo, retorno, cambios
-de identidad y recursos ausentes. La geometría lógica ES/EN no sustituye la
-revisión visual. No prueba una exportación de producción.
-
-## Editor modular V2 experimental
-
-Para probar el flujo interactivo desde el menú, con una compilación de
-depuración de Godot:
-
-```powershell
-& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --path . -- --modular-appearance-v2
-```
-
-Sin ese argumento se conserva la pantalla aprobada. La regresión automatizada:
-
-```powershell
-& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_appearance_modular_v2_regression.gd -- --modular-appearance-v2
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_appearance_modular_v2_regression.gd
 ```
 
 Comprueba recursos originales, máscaras y correcciones limitadas a piel y borde
@@ -120,8 +101,8 @@ del cuello, configuración del refinamiento del cabello, selecciones de color
 y materiales, clanes, controles y defaults, conservación
 del perfil en memoria, rutas desde selector y cuestionario, anclajes de ambas
 vistas, visibilidad del marco y del fondo oscurecido, contraste de las etiquetas
-y geometría lógica ES/EN. La regresión de Aspecto V1 comprueba que su fondo
-aprobado no cambia.
+y geometría lógica ES/EN. Comprueba que Aspecto use una fuente escalable
+independiente sin modificar la tipografía de las demás pantallas.
 
 La prueba de píxeles requiere un controlador gráfico real; no usa `--headless`:
 

@@ -163,8 +163,10 @@ func _run() -> void:
 	var card := quiz.find_child("Result_" + recommended, true, false) as Button
 	card.pressed.emit()
 	var selector := creation.find_child("DirectClanSelector", true, false)
-	_check(creation.get("_stage") == "quiz" and creation.get("_confirmed_clan") == recommended and selector.get("confirmed_id") == recommended, "Choosing a recommendation confirms it without opening the catalogue")
+	_check(creation.get("_stage") == "appearance" and creation.get("_confirmed_clan") == recommended and selector.get("confirmed_id") == recommended, "Choosing a recommendation opens appearance without opening the catalogue")
 	_check(quiz.get("answers").size() == 14 and name_input.text == "Ada" and creation.get("_selected_sex") == "girl" and creation.get("_difficulty") == "hard", "Choosing a recommendation preserves answers and identity")
+	creation.call("_on_back_pressed")
+	_check(creation.get("_stage") == "quiz" and quiz.get("mode") == "results", "Returning from appearance preserves questionnaire results")
 	for viewport_size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		root.size = viewport_size
 		root.content_scale_size = viewport_size
@@ -174,7 +176,7 @@ func _run() -> void:
 			await process_frame
 			var notice := quiz.find_child("QuizSelectionNotice", true, false) as Label
 			var pending := quiz.find_child("QuizAppearancePending", true, false) as Label
-			_check(notice != null and pending != null and pending.text == TranslationServer.translate("CLAN_QUIZ_APPEARANCE_PENDING"), "Confirmed selection and unavailable appearance are visible and localized")
+			_check(notice != null and pending != null and pending.text == TranslationServer.translate("appearance.resume"), "Confirmed selection and available appearance are visible and localized")
 			var scroll := quiz.find_child("QuestionnaireScroll", true, false) as ScrollContainer
 			_check(quiz.get_global_rect().encloses(notice.get_global_rect()) and quiz.get_global_rect().encloses(pending.get_global_rect()) and not pending.get_global_rect().intersects(scroll.get_global_rect()), "Selection status remains visible above the scrolling results")
 			for id in result["recommendations"]:
@@ -192,7 +194,8 @@ func _run() -> void:
 	mouse_click.button_index = MOUSE_BUTTON_LEFT
 	mouse_click.pressed = true
 	(quiz.find_child("ResultCard_" + last_recommended, true, false) as PanelContainer).gui_input.emit(mouse_click)
-	_check(creation.get("_confirmed_clan") == last_recommended and creation.get("_stage") == "quiz", "A different recommendation replaces the confirmed clan")
+	_check(creation.get("_confirmed_clan") == last_recommended and creation.get("_stage") == "appearance", "A different recommendation opens appearance and replaces the confirmed clan")
+	creation.call("_on_back_pressed")
 	var other := ""
 	for id in ENGINE.ELIGIBLE:
 		if not result["recommendations"].has(id):
@@ -203,7 +206,8 @@ func _run() -> void:
 	selector.call("inspect", other)
 	_check(creation.get("_confirmed_clan") == last_recommended, "Inspecting another clan does not change the confirmed choice")
 	creation.call("_on_next_pressed")
-	_check(creation.get("_confirmed_clan") == other and name_input.text == "Ada" and creation.get("_selected_sex") == "girl" and creation.get("_difficulty") == "hard", "Any clan can be confirmed without changing the identity draft")
+	_check(creation.get("_stage") == "appearance" and creation.get("_confirmed_clan") == other and name_input.text == "Ada" and creation.get("_selected_sex") == "girl" and creation.get("_difficulty") == "hard", "Any clan opens appearance without changing the identity draft")
+	creation.call("_on_back_pressed")
 	creation.call("_on_back_pressed")
 	_check(quiz.get("mode") == "results" and quiz.get("answers").size() == 14, "Returning from the selector preserves results")
 	_check(quiz.find_child("QuizSelectionNotice", true, false) != null, "A clan confirmed in the full catalogue remains visible in results")
