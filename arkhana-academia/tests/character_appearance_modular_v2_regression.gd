@@ -128,10 +128,11 @@ func _run() -> void:
 		var confined := true
 		var covered := 0
 		var collar_covered := 0
+		var cutout_covered := 0
 		for y in correction_image.get_height():
 			for x in correction_image.get_width():
 				var pixel := correction_image.get_pixel(x, y)
-				if pixel.b != 0.0 or pixel.a != 1.0:
+				if pixel.a != 1.0:
 					confined = false
 				if pixel.r > 0.0:
 					covered += 1
@@ -142,8 +143,13 @@ func _run() -> void:
 					var collar_bounds := Rect2i(339, 216, 15, 6) if case["model"] == "male" else Rect2i(325, 230, 29, 6)
 					if not collar_bounds.has_point(Vector2i(x, y)):
 						confined = false
-		_check(confined and covered > 0 and collar_covered > 0, "Neck and collar corrections stay inside their intended regions: " + case["model"])
-		_check(correction_image.get_pixelv(shirt_point).g == 0.0, "Shirt remains outside collar correction: " + case["model"])
+				if pixel.b > 0.0:
+					cutout_covered += 1
+					var cutout_bounds := Rect2i(338, 215, 21, 10) if case["model"] == "male" else Rect2i(323, 229, 23, 8)
+					if not cutout_bounds.has_point(Vector2i(x, y)):
+						confined = false
+		_check(confined and covered > 0 and collar_covered > 0 and cutout_covered > 0, "Neck and collar corrections stay inside their intended regions: " + case["model"])
+		_check(correction_image.get_pixelv(shirt_point).g == 0.0 and correction_image.get_pixelv(shirt_point).b == 0.0, "Shirt remains outside collar correction: " + case["model"])
 		var head_color: Vector3 = (head.material as ShaderMaterial).get_shader_parameter("skin_color")
 		var body_color: Vector3 = body_material.get_shader_parameter("skin_color")
 		_check(head_color == body_color and not body_material.get_shader_parameter("original_skin"), "Head and neck receive the same selected complexion")

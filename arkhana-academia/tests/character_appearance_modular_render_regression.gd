@@ -101,13 +101,36 @@ func _run() -> void:
 	var recolored_scalp := image.get_pixel(135, 190)
 	_check(scalp.r < 0.35 and _color_distance(scalp, recolored_scalp) < 0.02, "Shaved scalp stays skin-colored when hair color changes")
 
+	for case in [
+		{"head": "male_punk", "left": Vector2(258, 260), "right": Vector2(360, 279), "jaw": Vector2i(198, 328), "hair": Vector2i(250, 100), "refine": false},
+		{"head": "female_braid", "left": Vector2(258, 235), "right": Vector2(368, 252), "jaw": Vector2i(291, 312), "hair": Vector2i(175, 355), "refine": true},
+	]:
+		part.texture = load(ASSETS + "heads/" + case["head"] + ".webp")
+		material.set_shader_parameter("source_texture", part.texture)
+		material.set_shader_parameter("material_mask", load(ASSETS + "heads/" + case["head"] + "_mask.png"))
+		material.set_shader_parameter("eye_left", case["left"])
+		material.set_shader_parameter("eye_right", case["right"])
+		material.set_shader_parameter("refine_hair_edges", case["refine"])
+		for original_skin in [true, false]:
+			material.set_shader_parameter("original_skin", original_skin)
+			material.set_shader_parameter("hair_color", Vector3(0.1, 0.9, 0.1))
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var green_image := viewport.get_texture().get_image()
+			material.set_shader_parameter("hair_color", Vector3(0.9, 0.1, 0.8))
+			await process_frame
+			await RenderingServer.frame_post_draw
+			var pink_image := viewport.get_texture().get_image()
+			_check(_color_distance(green_image.get_pixelv(case["jaw"]), pink_image.get_pixelv(case["jaw"])) < 0.03, "Jaw shadow remains independent of hair color: " + case["head"])
+			_check(_color_distance(green_image.get_pixelv(case["hair"]), pink_image.get_pixelv(case["hair"])) > 0.2, "Actual hair still follows its selected color: " + case["head"])
+
 	viewport.size = Vector2i(768, 1024)
 	part.size = Vector2(768, 1024)
 	material.set_shader_parameter("image_size", Vector2(768, 1024))
 	material.set_shader_parameter("body", true)
 	for case in [
-		{"model": "male", "edge": Vector2i(341, 217), "gold": Vector2i(320, 219), "shirt": Vector2i(365, 240)},
-		{"model": "female", "edge": Vector2i(330, 231), "gold": Vector2i(318, 234), "shirt": Vector2i(355, 240)},
+		{"model": "male", "cutout": Vector2i(344, 218), "gold": Vector2i(320, 219), "shirt": Vector2i(365, 240)},
+		{"model": "female", "cutout": Vector2i(338, 231), "gold": Vector2i(318, 234), "shirt": Vector2i(355, 240)},
 	]:
 		part.texture = load(ASSETS + "bodies/" + case["model"] + ".webp")
 		material.set_shader_parameter("source_texture", part.texture)
@@ -117,14 +140,16 @@ func _run() -> void:
 		await process_frame
 		await RenderingServer.frame_post_draw
 		image = viewport.get_texture().get_image()
-		var edge: Color = image.get_pixelv(case["edge"])
+		var cutout: Color = image.get_pixelv(case["cutout"])
 		var gold: Color = image.get_pixelv(case["gold"])
 		var shirt: Color = image.get_pixelv(case["shirt"])
 		var source := part.texture.get_image()
-		var original_edge: Color = source.get_pixelv(case["edge"])
-		var adjacent_trim: Color = source.get_pixelv(case["edge"] + Vector2i(0, 3))
-		_check(edge.r - edge.b > 0.25 and edge.r < original_edge.r - 0.1 and _color_distance(edge, adjacent_trim) < 0.08, "Light collar fringe is replaced with adjacent gold: " + case["model"])
-		_check(_color_distance(gold, source.get_pixelv(case["gold"])) < 0.08 and _color_distance(shirt, source.get_pixelv(case["shirt"])) < 0.08 and abs(edge.a - original_edge.a) < 0.04, "Existing trim, shirt and edge alpha are preserved: " + case["model"])
+		_check(source.get_pixelv(case["cutout"]).a > 0.9 and cutout.a < 0.05, "Light collar fringe is cut out locally: " + case["model"])
+		_check(_color_distance(gold, source.get_pixelv(case["gold"])) < 0.08 and _color_distance(shirt, source.get_pixelv(case["shirt"])) < 0.08 and abs(gold.a - source.get_pixelv(case["gold"]).a) < 0.04, "Existing trim, shirt and trim alpha are preserved: " + case["model"])
+		if case["model"] == "female":
+			var edge := Vector2i(326, 231)
+			var corrected := image.get_pixelv(edge)
+			_check(_color_distance(corrected, source.get_pixelv(edge + Vector2i(0, 3))) < 0.08 and corrected.r < source.get_pixelv(edge).r - 0.1, "Uncut light fringe still receives the gold trim correction")
 	viewport.queue_free()
 	await process_frame
 	print("MODULAR_RENDER_REGRESSION=" + ("PASS" if _failures == 0 else "FAIL (%d)" % _failures))

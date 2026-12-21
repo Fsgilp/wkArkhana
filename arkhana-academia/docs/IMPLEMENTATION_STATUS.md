@@ -105,7 +105,9 @@ sea canon.
   Ficha, capas de indumentaria, accesorios, sprites y aprobación artística final
   siguen pendientes. La vista vertical móvil todavía no tiene scroll adaptado.
   Las dos máscaras adicionales corrigen zonas de piel y puntos claros de la
-  moldura del cuello; no se modifican las ilustraciones. El teñido preserva las
+  moldura del cuello, con un recorte localizado de sus bordes; no se modifican
+  las ilustraciones. Se evita teñir como cabello las sombras de la mandíbula
+  rodeadas de piel. El teñido preserva las
   sombras y refina los bordes de cabello solo en peinados configurados, sin
   aplicarlo al rapado. La unión cabeza-cuello sigue pendiente de validación
   artística. El retrato tiene marco redondeado y el fondo oscurecido comparte

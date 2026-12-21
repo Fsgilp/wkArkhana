@@ -29,10 +29,12 @@ vec4 tint_at(vec2 uv) {
 	vec4 original = texture(source_texture, uv);
 	vec3 mask = texture(material_mask, uv).rgb;
 	float collar_correction = 0.0;
+	float collar_cutout = 0.0;
 	if (body) {
 		vec3 neck = texture(neck_mask, uv).rgb;
 		mask.r = max(mask.r, neck.r);
 		collar_correction = neck.g;
+		collar_cutout = neck.b;
 	} else {
 		// The supplied masks overlap some eye whites and omit warm lower-iris pixels.
 		vec2 pixel = uv * image_size - vec2(0.5);
@@ -56,6 +58,15 @@ vec4 tint_at(vec2 uv) {
 			float hair_shadow = smoothstep(0.05, 0.4, near_hair) * (1.0 - smoothstep(0.10, 0.18, original.r - original.g));
 			mask.r *= 1.0 - hair_shadow;
 			mask.b = max(mask.b, hair_shadow);
+		}
+		// Isolated blue mask pixels enclosed by facial skin are jaw shadows, not hair.
+		if (pixel.y > max(eye_left.y, eye_right.y) + 35.0 && mask.b > 0.0) {
+			vec2 dy = vec2(0.0, 6.0 / image_size.y);
+			float upper_skin = max(texture(material_mask, uv - dy).r, texture(material_mask, uv - dy * 2.0).r);
+			float lower_skin = max(texture(material_mask, uv + dy).r, texture(material_mask, uv + dy * 2.0).r);
+			float skin_between = min(upper_skin, lower_skin);
+			mask.r = max(mask.r, mask.b * skin_between);
+			mask.b *= 1.0 - skin_between;
 		}
 		if (distance_to_eye < 1.0) {
 			float neutral = 1.0 - smoothstep(0.06, 0.14, original.r - original.g);
@@ -90,7 +101,7 @@ vec4 tint_at(vec2 uv) {
 		vec3 trim = texture(source_texture, uv + vec2(0.0, 3.0 / image_size.y)).rgb;
 		result = mix(result, trim, collar_correction);
 	}
-	return vec4(result, original.a);
+	return vec4(result, original.a * (1.0 - collar_cutout));
 }
 
 void fragment() {

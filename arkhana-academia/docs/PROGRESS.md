@@ -42,6 +42,11 @@ GDD V3 es la referencia actual; el detalle está en
 
 ### 2026-12-20
 
+- Afinadas las sombras de mandíbula y los bordes del cuello del editor modular:
+  no se tiñen como cabello las sombras rodeadas de piel y se recortan zonas
+  puntuales de las máscaras complementarias. Las ilustraciones originales no
+  cambian. Pruebas de píxeles GPU y revisión de capturas de ambos modelos y
+  seis peinados en dos tonos; pendiente validación artística interactiva.
 - Afinado el borde claro sobre la moldura dorada y el teñido de puntas del
   cabello en el editor modular, protegiendo los peinados rapados. Las
   ilustraciones originales no se modifican. Regresiones funcionales y muestras

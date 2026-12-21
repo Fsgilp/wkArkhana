@@ -111,6 +111,7 @@ La prueba de píxeles requiere un controlador gráfico real; no usa `--headless`
 ```
 
 Comprueba muestras concretas de iris, esclerótica, pupila, piel, borde dorado,
-camisa y cabello, incluida la protección del rapado. No certifica todas las
+camisa y cabello, incluida la protección del rapado, la mandíbula y el recorte
+localizado del cuello para ambos modelos. No certifica todas las
 combinaciones ni sustituye la revisión artística interactiva, pantalla completa
 o una exportación. La unión de cabeza y cuello todavía requiere revisión artística.
