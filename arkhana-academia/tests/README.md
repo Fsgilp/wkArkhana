@@ -74,6 +74,32 @@ los 14 emblemas, localización, ayudas y la estabilidad del fondo; no
 sustituye la revisión visual interactiva ni prueba pantalla completa real.
 La elección del clan y el aspecto se conservan solo en el borrador.
 
+## Ficha inicial B01
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_sheet_regression.gd
+```
+
+Comprueba ambas rutas de clan, resumen y retrato, conservación del borrador y
+del intento, cambio real de clan, modelos, calvo, punk, colores, nombre largo,
+localización ES/EN, foco y geometría a 1280×720 y 1920×1080; verifica que no se
+inicia P0 ni se modifican partidas. No sustituye una revisión visual con
+render real ni prueba pantalla completa.
+
+## Características iniciales B02
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/test_attributes.gd
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_attributes_regression.gd
+```
+
+El primero adapta el runner suministrado y verifica tiradas inyectadas,
+reintentos, límites, reparto y modificadores. El segundo comprueba las cuatro
+modalidades en las rutas directa y cuestionario, asignación incompleta,
+conservación, recalcular al cambiar clan, ES/EN y geometría. El error de dado
+inválido es deliberado. No se modifica ninguna partida. Las pruebas headless
+no sustituyen la revisión visual ni la interacción real.
+
 ## Regresión del cuestionario de afinidad
 
 ```powershell

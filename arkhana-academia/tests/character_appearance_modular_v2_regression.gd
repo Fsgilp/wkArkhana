@@ -260,8 +260,9 @@ func _run() -> void:
 					_check(button.size.x + 0.1 >= button.get_combined_minimum_size().x, "Translated button fits: %s %s" % [button.name, locale])
 	creation.call("_on_next_pressed")
 	await process_frame
-	_check(creation.get("_stage") == "appearance" and (appearance.find_child("AppearanceSheetPending", true, false) as Label).visible, "Ficha remains unavailable")
-	_check(not (appearance.find_child("ModularArtboard", true, false) as Control).get_global_rect().intersects((creation.find_child("CreationFooter", true, false) as Control).get_global_rect()), "Pending message does not obscure navigation")
+	_check(creation.get("_stage") == "sheet" and creation.find_child("CharacterSheet", true, false).visible, "Valid appearance opens the initial sheet")
+	creation.call("_on_back_pressed")
+	_check(creation.get("_stage") == "appearance", "Back from the sheet returns to appearance")
 	creation.call("_on_back_pressed")
 	_check(creation.get("_stage") == "selector", "Back returns to clan selection")
 	_check(veil.visible, "Clan selector retains the shared background treatment")

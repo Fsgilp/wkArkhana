@@ -5,7 +5,7 @@
     "https://app.notion.com/p/e4c31faed66d4d489d36fb761afc4a4b",
     "https://app.notion.com/p/2adffd3facc98071a0cafa571598e4f3"
   ],
-  "rules_status": "display_only_official_values; not yet applied to creation or simulation",
+  "rules_status": "six_attribute_modifiers_applied_in_creation; other values display only",
   "groups": [
     {
       "id": "classic",

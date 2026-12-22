@@ -3,13 +3,15 @@
 Registro breve de cambios y próximos pasos. Se actualiza al cerrar cada bloque
 de trabajo; no se genera automáticamente mientras los archivos cambian.
 
-**Actualizado:** 2026-12-21
+**Actualizado:** 2026-12-22
 
 ## Estado actual
 
 UI0 integra el menú principal nativo V2 como entrada del proyecto; Nueva partida
 abre la creación V2 aislada. P0 conserva su acceso técnico desde el launcher,
 pero todavía no se inicia desde el flujo incompleto de creación.
+La Ficha muestra el borrador cosmético y permite generar las seis características
+iniciales de B02 en memoria; permite volver a Aspecto y no guarda el personaje.
 UI-DEATH está integrado como escena de prueba
 aislada, sin evento de muerte oficial ni cambios al arranque. Las regresiones
 UI0, P0 y UI-DEATH pasan en headless; la aceptación visual sigue pendiente.
@@ -17,6 +19,36 @@ GDD V3 es la referencia actual; el detalle está en
 [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## Registro
+
+### 2026-12-22 — B02
+
+- Integrado el motor suministrado para las cuatro combinaciones de series y
+  repetición de unos, historial de dados, reparto por índice y los ajustes de
+  características de los 14 clanes. La Base provisional tiene mínimo 1 y el
+  Final inicial es el doble. No se aplica edad, dificultad ni otros sistemas.
+- Las tiradas y asignaciones se mantienen en el borrador; cambiar de clan
+  recalcula sin volver a tirar. No se ofrece regeneración voluntaria, guardado
+  ni inicio de partida.
+- Motor: 215 comprobaciones PASS; integración de las cuatro modalidades,
+  Ficha B01, creación, cuestionario y Aspecto: PASS en Godot 4.7 headless.
+  Capturas GPU ES/EN a 1280×720 y 1920×1080 y pantalla completa real para un
+  perfil: comprobadas. La aceptación interactiva del autor sigue pendiente.
+  El error de dado inválido en la regresión es deliberado; persisten avisos y
+  errores de recursos/RID al cierre ya registrados.
+
+### 2026-12-22 — B01
+
+- Implementada la Ficha inicial, accesible desde selección directa o
+  cuestionario de clan. Reutiliza el retrato modular y conserva identidad,
+  dificultad, clan y aspecto en memoria al volver. Cambiar de clan mantiene
+  la política previa de valores iniciales; no inicia P0 ni crea partidas.
+- Aclarada D026 en el índice: clases ordinarias voluntarias y convocatorias de
+  grupo por el tutor obligatorias salvo impedimento justificado.
+- Regresiones de Ficha, creación, cuestionario y Aspecto: PASS en headless;
+  muestras GPU de Aspecto y capturas aisladas de Ficha en ES/EN a 1280×720 y
+  1920×1080: PASS. Pantalla completa real a 1920×1080 y retorno a ventana:
+  PASS para un perfil; aceptación visual interactiva pendiente. Persisten los
+  avisos previos de RID al salir.
 
 ### 2026-12-21 (actualización)
 

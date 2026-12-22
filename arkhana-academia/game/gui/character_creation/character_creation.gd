@@ -11,6 +11,8 @@ const QUIZ_SCRIPT := preload("res://game/gui/character_creation/clan_questionnai
 const QUIZ_STRINGS_PATH := "res://assets/ui/character_creation/data/clan_questionnaire_strings.csv"
 const APPEARANCE_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_strings.csv"
 const APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_appearance_modular_v2.gd")
+const SHEET_SCRIPT := preload("res://game/gui/character_creation/character_sheet.gd")
+const ATTRIBUTES_SCRIPT := preload("res://game/gui/character_creation/character_attributes.gd")
 const MODULAR_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_modular_strings.csv"
 
 var _font: Font
@@ -36,6 +38,8 @@ var _selector: Control
 var _selector_ready := false
 var _questionnaire: Control
 var _appearance: Control
+var _sheet: Control
+var _attributes: Control
 var _appearance_ready := false
 var _appearance_origin := "selector"
 var _questionnaire_state: Dictionary = {}
@@ -183,8 +187,23 @@ func _build_scene() -> void:
 	add_child(_appearance)
 	_appearance_ready = _appearance.call("setup", _font, _connect_help, _selector.get("catalog"))
 	_appearance.connect("state_changed", _on_appearance_changed)
+	_sheet = SHEET_SCRIPT.new()
+	_sheet.visible = false
+	add_child(_sheet)
+	if _appearance_ready:
+		_sheet.call("setup", _appearance, _make_footer_button, _connect_help)
+		_sheet.connect("open_attributes", _show_attributes)
+	_attributes = ATTRIBUTES_SCRIPT.new()
+	_attributes.visible = false
+	add_child(_attributes)
+	if _appearance_ready and not _attributes.call("setup", _font, _selector.get("catalog"), _make_footer_button, _connect_help):
+		push_error("Character attributes could not be initialized.")
+		(_sheet.find_child("SheetAttributes", true, false) as Button).disabled = true
+	_attributes.connect("confirmed", _show_sheet)
+	_attributes.connect("help_requested", _schedule_help)
 	_build_footer()
 	_build_help()
+	_connect_help(_back_button, "CREATE_SHEET_HELP_BACK")
 	_exit_confirmation = ConfirmationDialog.new()
 	_exit_confirmation.name = "ExitCreationConfirmation"
 	_exit_confirmation.add_theme_font_override("font", _font)
@@ -643,6 +662,8 @@ func _focus_without_help(control: Control) -> void:
 
 
 func _schedule_help(control: Control) -> void:
+	if control == _back_button and _stage not in ["sheet", "attributes"]:
+		return
 	if not is_instance_valid(control) or not control.is_visible_in_tree():
 		return
 	_help_owner = control
@@ -654,7 +675,9 @@ func _show_help_for_owner() -> void:
 	if not is_instance_valid(_help_owner) or not _help_owner.is_visible_in_tree():
 		return
 	var key: String = _help_owner.get_meta("help_key")
-	_help_label.text = tr(key)
+	if _help_owner == _back_button and _stage == "attributes":
+		key = "ATTR_HELP_BACK"
+	_help_label.text = str(_help_owner.get_meta("help_text")) if _help_owner.has_meta("help_text") else tr(key)
 	if _stage == "clan":
 		var help_space := find_child("ClanHelpSpace", true, false) as Control
 		_help_panel.global_position = help_space.get_global_rect().position
@@ -839,6 +862,7 @@ func _show_identity() -> void:
 	_selector.visible = false
 	_questionnaire.visible = false
 	_appearance.visible = false
+	_sheet.visible = false
 	_refresh_identity_portrait()
 	_refresh_text()
 	_update_progress()
@@ -856,6 +880,7 @@ func _show_clan() -> void:
 	_selector.visible = false
 	_questionnaire.visible = false
 	_appearance.visible = false
+	_sheet.visible = false
 	(find_child("DraftClanHint", true, false) as Label).visible = _quiz_button.disabled
 	_refresh_text()
 	_update_progress()
@@ -864,10 +889,10 @@ func _show_clan() -> void:
 
 
 func _update_progress() -> void:
-	_creation_veil.visible = _stage in ["identity", "clan", "selector", "appearance"]
+	_creation_veil.visible = _stage in ["identity", "clan", "selector", "appearance", "sheet", "attributes"]
 	if _progress_labels.is_empty():
 		return
-	var active_index := 0 if _stage == "identity" else (2 if _stage == "appearance" else 1)
+	var active_index := 0 if _stage == "identity" else (3 if _stage in ["sheet", "attributes"] else (2 if _stage == "appearance" else 1))
 	for index in _progress_labels.size():
 		var label := _progress_labels[index]
 		label.modulate = Color("#edca89") if index == active_index else Color(0.84, 0.84, 0.82, 0.9)
@@ -893,6 +918,7 @@ func _show_questionnaire() -> void:
 	_selector.visible = false
 	_questionnaire.visible = true
 	_appearance.visible = false
+	_sheet.visible = false
 	_questionnaire.call("set_confirmed_clan", _confirmed_clan)
 	_questionnaire.call("refresh")
 	_refresh_text()
@@ -939,6 +965,7 @@ func _show_selector() -> void:
 	_clan_page.visible = false
 	_questionnaire.visible = false
 	_appearance.visible = false
+	_sheet.visible = false
 	_selector.visible = true
 	_selector.call("set_sex", _selected_sex)
 	_selector.call("refresh")
@@ -954,6 +981,9 @@ func _show_appearance(origin: String) -> void:
 	if not _appearance.call("open", _confirmed_clan, _selected_sex):
 		push_error("Cannot open appearance for the current identity.")
 		return
+	if not _attributes.call("open", _confirmed_clan):
+		push_error("Cannot update attributes for the confirmed clan.")
+		return
 	_hide_help()
 	_appearance_origin = origin
 	_stage = "appearance"
@@ -962,6 +992,7 @@ func _show_appearance(origin: String) -> void:
 	_selector.visible = false
 	_questionnaire.visible = false
 	_appearance.visible = true
+	_sheet.visible = false
 	_refresh_text()
 	_update_progress()
 	_update_next_state()
@@ -984,6 +1015,12 @@ func _update_clan_method() -> void:
 
 func _on_back_pressed() -> void:
 	_hide_help()
+	if _stage == "attributes":
+		_show_sheet()
+		return
+	if _stage == "sheet":
+		_show_appearance(_appearance_origin)
+		return
 	if _stage == "appearance":
 		if _appearance_origin == "quiz":
 			_show_questionnaire()
@@ -1026,7 +1063,36 @@ func _on_next_pressed() -> void:
 	elif _stage == "quiz":
 		_questionnaire.call("advance")
 	elif _stage == "appearance" and _appearance.call("is_valid_choice"):
-		_appearance.call("show_sheet_pending")
+		_show_sheet()
+
+
+func _show_sheet() -> void:
+	if not _sheet.call("refresh_sheet", _name_input.text.strip_edges(), _difficulty):
+		push_error("Cannot enter character sheet.")
+		return
+	_hide_help()
+	_stage = "sheet"
+	_appearance.visible = false
+	_attributes.visible = false
+	_sheet.visible = true
+	_refresh_text()
+	_update_progress()
+	call_deferred("_focus_without_help", _back_button)
+
+
+func _show_attributes() -> void:
+	if not _attributes.call("open", _confirmed_clan):
+		push_error("Cannot open character attributes.")
+		return
+	_hide_help()
+	_stage = "attributes"
+	_sheet.visible = false
+	_attributes.visible = true
+	_refresh_text()
+	_update_progress()
+	var target: Control = _attributes.call("initial_focus")
+	if target != null:
+		call_deferred("_focus_without_help", target)
 
 
 func _on_fullscreen_pressed() -> void:
@@ -1066,7 +1132,7 @@ func _refresh_text() -> void:
 	_name_input.placeholder_text = tr("CREATE_NAME_PLACEHOLDER")
 	_back_button.text = tr("CREATE_BACK")
 	_next_button.text = tr("CLAN_CONFIRM") if _stage == "selector" else tr("CREATE_NEXT")
-	_next_button.visible = _stage != "quiz" or _questionnaire.get("mode") == "question"
+	_next_button.visible = _stage not in ["sheet", "attributes"] and (_stage != "quiz" or _questionnaire.get("mode") == "question")
 	if _stage == "quiz":
 		_back_button.text = tr("CLAN_QUIZ_BACK")
 		var is_last: bool = int(_questionnaire.get("index")) == 13
@@ -1074,6 +1140,10 @@ func _refresh_text() -> void:
 	elif _stage == "appearance":
 		_back_button.text = tr("appearance.back")
 		_next_button.text = tr("appearance.next")
+	elif _stage == "sheet":
+		_back_button.text = tr("CREATE_SHEET_BACK")
+	elif _stage == "attributes":
+		_back_button.text = tr("ATTR_BACK")
 	var name_label := find_child("NameLabel", true, false) as Label
 	var sex_label := find_child("SexLabel", true, false) as Label
 	var difficulty_label := find_child("DifficultyLabel", true, false) as Label
@@ -1125,5 +1195,9 @@ func _on_locale_changed(_locale: String) -> void:
 			_questionnaire.call("focus_current")
 	if is_instance_valid(_appearance) and _appearance_ready:
 		_appearance.call("refresh")
+	if _stage == "sheet" and not _sheet.call("refresh_sheet", _name_input.text.strip_edges(), _difficulty):
+		push_error("Cannot refresh character sheet translations.")
+	if _stage == "attributes":
+		_attributes.call("refresh")
 	if is_instance_valid(_help_owner) and _help_panel.visible:
 		_show_help_for_owner()

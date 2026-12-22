@@ -25,7 +25,6 @@ var _swatches: Dictionary = {}
 var _value_labels: Dictionary = {}
 var _view_buttons: Dictionary = {}
 var _labels: Dictionary = {}
-var _pending: Label
 var _resources_ready := false
 var _rng := RandomNumberGenerator.new()
 
@@ -159,7 +158,6 @@ func open(clan: String, sex: String) -> bool:
 		profile = _defaults(clan, model)
 	else:
 		profile["sex"] = model
-	_pending.visible = false
 	_emblem.texture = EMBLEMS.texture(clan)
 	refresh()
 	return true
@@ -267,10 +265,6 @@ func _build() -> void:
 		_help.call(button, "modular.help." + action)
 		actions.add_child(button)
 		_labels[action] = button
-	_pending = _label("AppearanceSheetPending", 18)
-	_pending.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_pending.visible = false
-	left.add_child(_pending)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_theme_constant_override("separation", 4)
@@ -422,7 +416,6 @@ func refresh() -> void:
 		_labels[action].text = tr("modular." + action)
 	_labels["caption"].text = tr("modular.caption").to_upper()
 	_labels["hint"].text = tr("modular.hint.bald" if profile["hair_style"] == "bald" else "modular.hint")
-	_pending.text = tr("appearance.sheet.pending")
 	_resources_ready = _preview.call("set_profile", profile)
 	if not _resources_ready:
 		_labels["hint"].text = tr("modular.error.assets")
@@ -464,7 +457,3 @@ func _randomize() -> void:
 
 func is_valid_choice() -> bool:
 	return _resources_ready and _valid_profile(profile)
-
-
-func show_sheet_pending() -> void:
-	_pending.visible = true

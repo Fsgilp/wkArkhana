@@ -1,6 +1,6 @@
 # Estado de implementación
 
-Última actualización: 2026-12-20.
+Última actualización: 2026-12-22.
 
 ## Resumen
 
@@ -102,7 +102,8 @@ sea canon.
 - Editor modular V2 es la única pantalla de Aspecto por decisión del autor,
   sin argumento ni compilación de depuración. Usa cabezas, cuerpos y máscaras del paquete;
   perfil cosmético temporal y sin migración; 14 clanes y opciones comunes.
-  Ficha, capas de indumentaria, accesorios, sprites y aprobación artística final
+  La Ficha incluye el resumen B01 y las seis características iniciales B02;
+  otras reglas de Ficha, capas de indumentaria, accesorios, sprites y aprobación artística final
   siguen pendientes. La vista vertical móvil todavía no tiene scroll adaptado.
   Las dos máscaras adicionales corrigen zonas de piel y puntos claros de la
   moldura del cuello, con un recorte localizado de sus bordes; no se modifican
@@ -115,6 +116,17 @@ sea canon.
   pendiente la revisión interactiva del autor. La fuente de Aspecto usa una
   copia escalable para evitar pixelación al ampliar el panel, sin cambiar las
   fuentes del resto de pantallas.
+- Ficha B01 muestra nombre, sexo, dificultad, clan y emblema, selecciones de
+  aspecto y el retrato modular existente, sin mostrar color de pelo para
+  calvo. Volver conserva el borrador y la ruta; confirmar otro clan reinicia
+  el aspecto según la política previa. No crea una partida ni calcula reglas.
+  Textos ES/EN editables. Pantalla completa real a 1920×1080 y retorno a
+  ventana comprobados para un perfil; aceptación visual interactiva pendiente.
+- B02 añade a Ficha la generación explícita de las seis características con
+  una o tres series y repetición opcional de unos. Conserva series, historial,
+  método, asignación y confirmación en memoria; aplica los ajustes de clan y
+  recalcula al cambiarlo. No genera partidas ni aplica otras reglas. La
+  asignación por índice distingue resultados iguales y no mezcla series.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -149,6 +161,8 @@ sea canon.
 | Creación V2 y selector | PASS headless | `tests/character_creation_v2_regression.gd`: 14 IDs, hashes y 28 regiones, cuatro variantes académicas y sus transiciones, ES/EN, foco, borrador, navegación y geometría lógica a 1280×720 y 1920×1080; sin aceptación visual interactiva ni prueba de pantalla completa real |
 | Emblemas V1 | PASS headless | Las regresiones de creación y cuestionario verifican los 14 archivos, hashes, transparencia, identidad de textura y encaje en lista, detalle y recomendaciones, también con empates y ES/EN. No se ha revisado la composición interactiva en ventana ni pantalla completa. |
 | Editor modular V2 | PASS parcial | Pantalla predeterminada sin flag; regresión funcional headless y muestras GPU de ojos, tez, puntas de cabello, rapado, moldura y camisa: PASS. Siguen pendientes revisión interactiva de las combinaciones, pantalla completa, móvil vertical y exportación. |
+| Ficha inicial B01 | PASS parcial | `tests/character_sheet_regression.gd`: ambas rutas, cambios y retorno, ambos modelos, calvo, punk, tonos, nombre largo, ES/EN, foco y ausencia de cambios en partidas. Capturas GPU aisladas a 1280×720 y 1920×1080; pantalla completa real a 1920×1080 para un perfil. Aceptación visual interactiva pendiente. |
+| Características B02 | PASS parcial | `tests/test_attributes.gd`: 215 comprobaciones del motor suministrado, incluidos los ajustes de los 14 clanes. `tests/character_attributes_regression.gd`: cuatro modalidades, rutas directa/cuestionario, asignación, error de dado deliberado, cambios de clan, idioma, geometría y ausencia de partidas. Capturas GPU ES/EN a 1280×720 y 1920×1080 y pantalla completa real para un perfil; aceptación interactiva pendiente. |
 | Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |

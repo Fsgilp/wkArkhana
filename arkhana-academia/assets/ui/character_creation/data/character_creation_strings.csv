@@ -5,6 +5,49 @@ CREATE_IDENTITY,Identidad,Identity
 CREATE_CLAN,Clan,Clan
 CREATE_APPEARANCE,Aspecto,Appearance
 CREATE_SHEET,Ficha,Character sheet
+CREATE_SHEET_BACK,Volver a Aspecto,Back to Appearance
+CREATE_SHEET_HELP_BACK,Regresa a Aspecto para revisar tus elecciones.,Return to Appearance to review your choices.
+ATTR_OPEN,Características,Attributes
+ATTR_HELP_OPEN,Consulta y genera las características iniciales.,Review and generate your initial attributes.
+ATTR_TITLE,Características iniciales,Initial attributes
+ATTR_INTRO,Elige el método antes de generar. Las tiradas se conservan en este borrador.,Choose a method before rolling. The rolls remain in this draft.
+ATTR_ONE,Una serie,One set
+ATTR_THREE,Tres series,Three sets
+ATTR_REPEAT,Repetir unos,Reroll ones
+ATTR_GENERATE,Generar,Roll
+ATTR_GROUP,Serie,Set
+ATTR_FREE,Sin asignar,Unassigned
+ATTR_USED,(ocupada),(used)
+ATTR_CONFIRM,Confirmar características,Confirm attributes
+ATTR_BACK,Volver a Ficha,Back to Character sheet
+ATTR_HELP_BACK,Vuelve a Ficha sin perder las tiradas del borrador.,Return to Character sheet without losing the draft rolls.
+ATTR_ERROR,Error al tirar. No se guardaron resultados.,Roll failed. No results were kept.
+ATTR_PENDING,Tiradas conservadas · Sin confirmar,Rolls retained · Not confirmed
+ATTR_CONFIRMED,Características confirmadas,Attributes confirmed
+ATTR_HEADING_STAT,Característica,Attribute
+ATTR_HEADING_ROLL,Tirada,Roll
+ATTR_HEADING_DICE,Dados,Dice
+ATTR_HEADING_CLAN,Clan,Clan
+ATTR_HEADING_BASE,Base,Base
+ATTR_HEADING_FINAL,Final inicial,Initial final
+ATTR_FUE,Fuerza,Strength
+ATTR_AGI,Agilidad,Agility
+ATTR_CON,Constitución,Constitution
+ATTR_INT,Inteligencia,Intelligence
+ATTR_ITC,Intuición,Intuition
+ATTR_PRE,Presencia,Presence
+ATTR_HELP_METHOD,Una serie se asigna en orden. Con tres series elige una completa y reparte sus seis resultados.,One set is assigned in order. With three sets choose one complete set and assign its six results.
+ATTR_HELP_REPEAT,Cada dado que saque un 1 se repite individualmente hasta obtener otro valor.,Each die showing 1 is rerolled individually until it shows another value.
+ATTR_HELP_GENERATE,Genera las tiradas una sola vez para este borrador.,Roll once for this draft.
+ATTR_HELP_GROUP,Elige una serie completa. No se mezclan resultados de distintas series.,Choose one complete set. Results from different sets cannot be mixed.
+ATTR_HELP_ASSIGN,Elige una posición de la serie. Las posiciones ocupadas intercambian sus valores.,Choose a position in the set. Used positions swap their values.
+ATTR_HELP_DICE,Desglose de los dados y sus reintentos.,Breakdown of dice and rerolls.
+ATTR_TRACE,Dados y reintentos,Dice and rerolls
+ATTR_HELP_CONFIRM,Confirma cuando las seis características tengan una tirada asignada.,Confirm once all six attributes have an assigned roll.
+ATTR_HELP_ROLL,Suma de tres dados de seis caras asignada a la característica.,Sum of three six-sided dice assigned to the attribute.
+ATTR_HELP_CLAN,Ajuste inicial de la característica según el clan confirmado.,Initial attribute adjustment for the confirmed clan.
+ATTR_HELP_BASE,La Base provisional es la tirada más el ajuste de clan con un mínimo de 1.,The provisional Base is the roll plus the clan adjustment with a minimum of 1.
+ATTR_HELP_FINAL,El Final inicial es el doble de la Base provisional.,Initial Final is twice the provisional Base.
 CREATE_NAME,Nombre,Name
 CREATE_NAME_PLACEHOLDER,Escribe tu nombre,Enter your name
 CREATE_SEX,Sexo,Sex
