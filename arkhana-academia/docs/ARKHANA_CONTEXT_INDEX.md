@@ -1,5 +1,8 @@
 # Índice de contexto para Copilot
 
+Para el resumen operativo actualizado del proyecto, consulta
+[CONTEXTO_IA.md](../CONTEXTO_IA.md) en la raíz.
+
 Entrada principal. Leer primero decisiones, GDD y roadmap; después solo módulos de la tarea.
 
 - [ARKHANA_GDD_V3](design/ARKHANA_GDD_V3.md)

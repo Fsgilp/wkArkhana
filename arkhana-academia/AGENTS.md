@@ -1,5 +1,7 @@
 # Instrucciones del proyecto
 
+- Lee `CONTEXTO_IA.md` al comenzar y mantenlo actualizado en cada cambio,
+  incluidos estado, decisiones, pruebas reales y pendientes.
 - Lee `docs/ARKHANA_CANON.md` y `docs/GAME_DESIGN.md` antes de cambiar narrativa.
 - Para el alcance P0 consulta también
   `docs/ARKHANA_GAME_DESIGN_DOCUMENT_V2.md`; implementa por hitos y deja RPG,
