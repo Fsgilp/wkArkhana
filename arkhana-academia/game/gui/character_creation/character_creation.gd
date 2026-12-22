@@ -15,6 +15,8 @@ const SHEET_SCRIPT := preload("res://game/gui/character_creation/character_sheet
 const ATTRIBUTES_SCRIPT := preload("res://game/gui/character_creation/character_attributes.gd")
 const MODULAR_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_modular_strings.csv"
 const CORRUPTION_RULES := preload("res://game/systems/initial_corruption.gd")
+const TRAITS_RULES := preload("res://game/systems/traits/traits.gd")
+const TRAITS_STRINGS_PATH := "res://assets/ui/character_creation/data/traits_strings.csv"
 
 var _font: Font
 var _background: TextureRect
@@ -42,6 +44,7 @@ var _appearance: Control
 var _sheet: Control
 var _attributes: Control
 var _corruption_record := CORRUPTION_RULES.new()
+var _traits_record := TRAITS_RULES.new()
 var _appearance_ready := false
 var _appearance_origin := "selector"
 var _questionnaire_state: Dictionary = {}
@@ -59,10 +62,6 @@ var _back_button: Button
 var _next_button: Button
 var _progress_labels: Array[Label] = []
 var _scene_built := false
-var _popup_cursor: CanvasLayer
-var _popup_cursor_was_visible := false
-var _popup_mouse_mode := Input.MOUSE_MODE_VISIBLE
-var _popup_cursor_active := false
 
 
 func _ready() -> void:
@@ -71,6 +70,7 @@ func _ready() -> void:
 	G.shown.connect(_on_popochiu_gui_shown)
 	call_deferred("_on_popochiu_gui_shown")
 	GameLocale.register_csv_translations(STRINGS_PATH, "Character creation")
+	GameLocale.register_csv_translations(TRAITS_STRINGS_PATH, "Traits")
 	GameLocale.register_csv_translations(CLAN_STRINGS_PATH, "Clan selection")
 	var quiz_translations_ready: bool = GameLocale.register_csv_translations(QUIZ_STRINGS_PATH, "Clan questionnaire")
 	var appearance_translations_ready: bool = GameLocale.register_csv_translations(APPEARANCE_STRINGS_PATH, "Character appearance")
@@ -93,10 +93,6 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED and is_inside_tree() and _scene_built:
 		_layout_scene()
-
-
-func _exit_tree() -> void:
-	_restore_popup_cursor()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -201,7 +197,7 @@ func _build_scene() -> void:
 	_sheet.visible = false
 	add_child(_sheet)
 	if _appearance_ready:
-		_sheet.call("setup", _appearance, _make_footer_button, _connect_help, _corruption_record)
+		_sheet.call("setup", _appearance, _make_footer_button, _connect_help, _corruption_record, _traits_record, _roll_trait_die)
 		_sheet.connect("open_attributes", _show_attributes)
 		_sheet.connect("corruption_changed", _on_corruption_changed)
 		_sheet.connect("corruption_focus_back", func() -> void: _focus_without_help(_back_button))
@@ -216,8 +212,7 @@ func _build_scene() -> void:
 	_attributes.connect("confirmed", _show_sheet)
 	_attributes.connect("help_requested", _schedule_help)
 	_attributes.connect("focus_requested", _focus_without_help)
-	_attributes.connect("popup_opened", _on_attribute_popup_opened)
-	_attributes.connect("popup_closed", _restore_popup_cursor)
+	_attributes.connect("popup_opened", _hide_help)
 	_build_footer()
 	_build_help()
 	_connect_help(_back_button, "CREATE_SHEET_HELP_BACK")
@@ -226,28 +221,6 @@ func _build_scene() -> void:
 	_exit_confirmation.add_theme_font_override("font", _font)
 	_exit_confirmation.confirmed.connect(MenuLauncher.return_to_menu)
 	add_child(_exit_confirmation)
-
-
-func _on_attribute_popup_opened() -> void:
-	_hide_help()
-	if _popup_cursor_active:
-		return
-	_popup_cursor = PopochiuUtils.cursor
-	_popup_cursor_was_visible = _popup_cursor.visible
-	_popup_mouse_mode = Input.get_mouse_mode()
-	_popup_cursor_active = true
-	_popup_cursor.visible = false
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
-
-func _restore_popup_cursor() -> void:
-	if not _popup_cursor_active:
-		return
-	Input.set_mouse_mode(_popup_mouse_mode)
-	if is_instance_valid(_popup_cursor):
-		_popup_cursor.visible = _popup_cursor_was_visible
-	_popup_cursor_active = false
-	_popup_cursor = null
 
 
 func _make_label(name: String, font_size: int, color: Color) -> Label:
@@ -714,7 +687,7 @@ func _show_help_for_owner() -> void:
 	if not is_instance_valid(_help_owner) or not _help_owner.is_visible_in_tree():
 		return
 	var key: String = _help_owner.get_meta("help_key")
-	if _help_owner == _back_button and (_stage == "attributes" or (_stage == "sheet" and _sheet.call("corruption_open"))):
+	if _help_owner == _back_button and (_stage == "attributes" or (_stage == "sheet" and (_sheet.call("corruption_open") or _sheet.call("traits_open")))):
 		key = "ATTR_HELP_BACK"
 	_help_label.text = str(_help_owner.get_meta("help_text")) if _help_owner.has_meta("help_text") else tr(key)
 	if _stage == "clan":
@@ -1050,10 +1023,15 @@ func _on_corruption_changed() -> void:
 	_refresh_text()
 
 
+func _roll_trait_die() -> int:
+	return _attributes.call("_roll_die")
+
+
 func _on_corruption_speed_changed(value: float) -> void:
 	var tray := _attributes.get("_tray") as Node3D
 	if is_instance_valid(tray):
 		tray.set("speed", value)
+		_sheet.call("set_ceremony_speed", value)
 
 
 func _update_clan_method() -> void:
@@ -1070,6 +1048,8 @@ func _on_back_pressed() -> void:
 		_show_sheet()
 		return
 	if _stage == "sheet":
+		if _sheet.call("close_traits"):
+			return
 		if _sheet.call("close_corruption"):
 			return
 		_show_appearance(_appearance_origin)
@@ -1127,9 +1107,11 @@ func _show_sheet() -> void:
 	_stage = "sheet"
 	_appearance.visible = false
 	_attributes.visible = false
+	_sheet.call("set_traits_context", _attributes.get("confirmed_values"))
 	var tray := _attributes.get("_tray") as Node3D
 	if is_instance_valid(tray):
 		_sheet.call("set_ceremony_speed", tray.get("speed"))
+		_sheet.call("set_traits_accents", tray.get("accents_enabled"))
 	_sheet.call("set_corruption_available", int(_attributes.get("confirmed_group")) >= 0 and not (_attributes.get("confirmed_values") as Dictionary).is_empty())
 	_sheet.visible = true
 	_refresh_text()
@@ -1198,7 +1180,7 @@ func _refresh_text() -> void:
 		_back_button.text = tr("appearance.back")
 		_next_button.text = tr("appearance.next")
 	elif _stage == "sheet":
-		_back_button.text = tr("ATTR_BACK" if _sheet.call("corruption_open") else "CREATE_SHEET_BACK")
+		_back_button.text = tr("ATTR_BACK" if _sheet.call("corruption_open") or _sheet.call("traits_open") else "CREATE_SHEET_BACK")
 	elif _stage == "attributes":
 		_back_button.text = tr("ATTR_BACK")
 	var name_label := find_child("NameLabel", true, false) as Label

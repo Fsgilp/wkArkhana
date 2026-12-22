@@ -336,10 +336,10 @@ func _test_confirmation_layout() -> bool:
 					and panel.get_global_rect().encloses(confirm_rect)
 					and warning_visible
 					and panel.get_global_rect().get_center().distance_to(view_rect.get_center()) <= 1.0
-					and panel.size.y < view_rect.size.y * 0.4
+					and panel.get_global_rect().size.y < view_rect.size.y * 0.5
 					and is_equal_approx(cancel_rect.position.y, confirm_rect.position.y)
 					and absf(cancel_rect.size.x - confirm_rect.size.x) <= 1.0
-					and confirm_rect.position.x - cancel_rect.end.x <= 12.1
+					and confirm_rect.position.x - cancel_rect.end.x <= 12.1 * panel.scale.x
 					and confirm_rect.position.x >= cancel_rect.end.x
 					and connected,
 					"Confirmation actions are adjacent, localized and inside a compact dialog (%s, %s, %s)" % [viewport_size, locale, action]

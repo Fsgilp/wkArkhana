@@ -9,6 +9,8 @@ signal corruption_speed_changed(value: float)
 const PREVIEW := preload("res://game/gui/character_creation/modular_preview.gd")
 const EMBLEMS := preload("res://game/gui/character_creation/clan_emblems.gd")
 const CORRUPTION_PANEL := preload("res://game/gui/character_creation/initial_corruption_panel.gd")
+const TRAITS_PANEL := preload("res://game/gui/character_creation/traits_panel.gd")
+const TRAITS_RULES := preload("res://game/systems/traits/traits.gd")
 const ARTBOARD := Vector2(1300, 620)
 
 var _appearance: Control
@@ -22,9 +24,14 @@ var _hair_row: HBoxContainer
 var _attributes_button: Button
 var _corruption_button: Button
 var _corruption: Control
+var _traits_button: Button
+var _traits: Control
+var _traits_summary: RichTextLabel
+var _base_values: Dictionary = {}
+var projected_values: Dictionary = {}
 
 
-func setup(appearance: Control, button_factory: Callable, help_connector: Callable, corruption_record: RefCounted) -> void:
+func setup(appearance: Control, button_factory: Callable, help_connector: Callable, corruption_record: RefCounted, traits_record: RefCounted, d6: Callable) -> void:
 	_appearance = appearance
 	_font = appearance.get("_font") as Font
 	name = "CharacterSheet"
@@ -53,8 +60,36 @@ func setup(appearance: Control, button_factory: Callable, help_connector: Callab
 	_corruption.connect("focus_back_requested", func() -> void: corruption_focus_back.emit())
 	_corruption.connect("focus_requested", func(control: Control) -> void: corruption_focus_requested.emit(control))
 	_corruption.connect("speed_changed", func(value: float) -> void: corruption_speed_changed.emit(value))
+	var traits_actions := HBoxContainer.new()
+	traits_actions.add_theme_constant_override("separation", 10)
+	($SheetArtboard/SheetDetails.get_child(0) as VBoxContainer).add_child(traits_actions)
+	_traits_button = button_factory.call("SheetTraits", "TRAIT_OPEN")
+	_traits_button.custom_minimum_size.x = 275
+	_traits_button.add_theme_font_size_override("font_size", 21)
+	_traits_button.pressed.connect(open_traits)
+	help_connector.call(_traits_button, "TRAIT_HELP_OPEN")
+	traits_actions.add_child(_traits_button)
+	_traits_summary = RichTextLabel.new()
+	_traits_summary.name = "SheetTraitsSummary"
+	_traits_summary.custom_minimum_size = Vector2(0, 52)
+	_traits_summary.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_traits_summary.scroll_active = true
+	_traits_summary.focus_mode = Control.FOCUS_ALL
+	_traits_summary.add_theme_font_override("normal_font", _font)
+	_traits_summary.add_theme_font_size_override("normal_font_size", 20)
+	_traits_summary.add_theme_color_override("default_color", Color("#f4ead4"))
+	traits_actions.add_child(_traits_summary)
+	_traits = TRAITS_PANEL.new()
+	_traits.visible = false
+	add_child(_traits)
+	_traits.call("setup", _font, button_factory, traits_record, d6, help_connector)
+	_traits.connect("changed", _update_projection)
+	_traits.connect("focus_back_requested", func() -> void: corruption_focus_back.emit())
+	_traits.connect("focus_requested", func(control: Control) -> void: corruption_focus_requested.emit(control))
+	_traits.connect("speed_changed", func(value: float) -> void: corruption_speed_changed.emit(value))
 	set_corruption_available(false)
 	resized.connect(_layout)
+	_board.minimum_size_changed.connect(_layout)
 	_layout()
 
 
@@ -188,6 +223,9 @@ func refresh_sheet(character_name: String, difficulty: String) -> bool:
 	_labels["appearance"].text = tr("CREATE_APPEARANCE").to_upper()
 	_attributes_button.text = tr("ATTR_OPEN")
 	_corruption.call("refresh")
+	_traits.call("refresh")
+	_traits_button.text = tr("TRAIT_OPEN")
+	_update_projection()
 	set_corruption_available(not _corruption_button.disabled)
 	_hair_row.visible = profile["hair_style"] != "bald"
 	return true
@@ -196,9 +234,11 @@ func refresh_sheet(character_name: String, difficulty: String) -> bool:
 func _layout() -> void:
 	if _board == null:
 		return
-	var factor := minf(size.x / ARTBOARD.x, size.y / ARTBOARD.y)
+	var dimensions := _board.get_combined_minimum_size().max(ARTBOARD)
+	_board.size = dimensions
+	var factor := minf(size.x / dimensions.x, size.y / dimensions.y)
 	_board.scale = Vector2.ONE * factor
-	_board.position = (size - ARTBOARD * factor) * 0.5
+	_board.position = (size - dimensions * factor) * 0.5
 
 
 func set_corruption_available(enabled: bool) -> void:
@@ -206,11 +246,90 @@ func set_corruption_available(enabled: bool) -> void:
 	var data: Dictionary = _corruption.get("record").snapshot()
 	_corruption_button.text = tr("PC_OPEN") if data.is_empty() else tr("PC_TOTAL") % data["sum"]
 	_corruption_button.tooltip_text = tr("PC_INFO" if enabled else "PC_LOCK")
+	_traits_button.disabled = not enabled or data.is_empty()
+	_traits_button.tooltip_text = tr("TRAIT_LOCK" if _traits_button.disabled else "TRAIT_HELP_OPEN")
 
 
 func set_ceremony_speed(value: float) -> void:
 	_corruption.get("tray").speed = value
 	_corruption.call("refresh")
+	_traits.get("tray").speed = value
+	_traits.call("refresh")
+
+
+func set_traits_accents(enabled: bool) -> void:
+	_traits.get("tray").accents_enabled = enabled
+
+
+func set_traits_context(confirmed_values: Dictionary) -> void:
+	_base_values = confirmed_values.duplicate(true)
+	_update_projection()
+
+
+func _update_projection() -> void:
+	var history: Dictionary = _traits.get("record").snapshot()
+	projected_values = {}
+	if not history.is_empty() and not _base_values.is_empty():
+		projected_values = TRAITS_RULES.project(_base_values, history)
+		if projected_values.is_empty():
+			push_error("Cannot project traits onto confirmed attributes.")
+	var parts := PackedStringArray()
+	if not projected_values.is_empty():
+		for key in projected_values.stats:
+			var stat: Dictionary = projected_values.stats[key]
+			if stat.has("trait_delta"):
+				parts.append("%s %d → %d" % [tr("ATTR_" + key), _base_values[key].base, stat.base])
+		for key in projected_values.tr:
+			parts.append("TR %s %+d" % [tr("TRAIT_TR_" + key), projected_values.tr[key]])
+		if projected_values.reserve_bonus != 0:
+			parts.append("%s %+d" % [tr("TRAIT_RESERVE"), projected_values.reserve_bonus])
+		if projected_values.initiative != 0:
+			parts.append("%s %+d" % [tr("TRAIT_INITIATIVE"), projected_values.initiative])
+		for key in projected_values.xp:
+			parts.append("PX %s ×%s" % [tr("TRAIT_XP_" + key), "½" if projected_values.xp[key] > 0 else "2"])
+		if not projected_values.conditional.is_empty():
+			var ids := PackedStringArray()
+			for item in projected_values.conditional:
+				ids.append(tr("TRAIT_%s_NAME" % item.id))
+			parts.append(tr("TRAIT_CONDITIONAL") + ": " + ", ".join(ids))
+		if not projected_values.manual.is_empty():
+			var names := PackedStringArray()
+			for id in projected_values.manual:
+				names.append(tr("TRAIT_%s_NAME" % id))
+			parts.append(tr("TRAIT_MANUAL") + ": " + ", ".join(names))
+	var text := "" if projected_values.is_empty() else tr("TRAIT_SUMMARY") + ": " + (tr("TRAIT_NONE") if parts.is_empty() else " · ".join(parts))
+	_traits_summary.text = text
+	_traits_summary.tooltip_text = text
+
+
+func open_traits() -> void:
+	if _traits_button.disabled:
+		return
+	_board.hide()
+	_traits.show()
+	_traits.call("open")
+	corruption_changed.emit()
+	var roll: Button = _traits.get("roll")
+	if not roll.disabled:
+		corruption_focus_requested.emit(roll)
+	else:
+		corruption_focus_back.emit()
+
+
+func traits_open() -> bool:
+	return _traits.visible
+
+
+func close_traits() -> bool:
+	if not traits_open():
+		return false
+	_traits.call("finish")
+	_traits.hide()
+	_board.show()
+	_update_projection()
+	corruption_focus_requested.emit(_traits_button)
+	corruption_changed.emit()
+	return true
 
 
 func open_corruption() -> void:

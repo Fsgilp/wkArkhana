@@ -8,6 +8,11 @@ const SAVE_PATH_PATTERN := "user://save_%d.json"
 const P0_ENTRY_SCENE := "res://game/rooms/dormitorio/room_dormitorio.tscn"
 const IMPORTED_SPANISH_TRANSLATION := "res://assets/ui/main_menu/data/menu_strings.es.translation"
 const IMPORTED_ENGLISH_TRANSLATION := "res://assets/ui/main_menu/data/menu_strings.en.translation"
+const POPUP_CURSOR := preload("res://game/gui/popup_cursor.gd")
+const SWITCH_OFF := preload("res://assets/ui/character_creation/attribute_switch_off.svg")
+const SWITCH_ON := preload("res://assets/ui/character_creation/attribute_switch_on.svg")
+const RADIO_OFF := preload("res://assets/ui/character_creation/attribute_radio_off.svg")
+const RADIO_ON := preload("res://assets/ui/character_creation/attribute_radio_on.svg")
 const SLOT_IDS := [1, 2, 3, 4]
 const DIALOG_SCROLL_STEP := 72
 const AMBIENCE_KEYS := {
@@ -18,6 +23,7 @@ const AMBIENCE_KEYS := {
 }
 
 var _style: Dictionary = {}
+var _options_font: Font
 var _credits: Dictionary = {}
 var _main_buttons: Dictionary = {}
 var _save_records: Dictionary = {}
@@ -49,13 +55,25 @@ var _dialog_footer: VBoxContainer
 var _active_animation: Tween
 var _camera_animation: Tween
 var _buttons_by_key: Dictionary = {}
+var _popup_cursor := POPUP_CURSOR.new()
 
 
 func _ready() -> void:
+	add_child(_popup_cursor)
 	G.hide_interface()
 	G.shown.connect(_on_popochiu_gui_shown)
 	call_deferred("_enforce_popochiu_gui_hidden")
 	_style = _load_json_dictionary(STYLE_PATH, "menu style")
+	var menu_font := load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf")) as Font
+	if menu_font is FontFile:
+		var scalable_font := menu_font.duplicate(true) as FontFile
+		scalable_font.multichannel_signed_distance_field = true
+		scalable_font.msdf_size = 64
+		_options_font = scalable_font
+	else:
+		_options_font = menu_font
+	if _options_font == null:
+		push_error("Could not load the options font.")
 	_load_menu_translations(MENU_STRINGS_PATH)
 	_credits = _load_credit_catalog(CREDITS_PATH)
 	_load_settings()
@@ -487,9 +505,22 @@ func _layout_menu() -> void:
 			minf(logo_width / logo_aspect, view_size.y * 0.28)
 		)
 	if is_instance_valid(_dialog_panel):
+		if _current_view in ["options", "credits", "confirmation", "load"]:
+			var compact_heights := {
+				"options": 430, "credits": 380,
+				"confirmation": 260 if _confirm_action == "new_game" else 230, "load": 470
+			}
+			var compact_size := Vector2(570, compact_heights[_current_view])
+			var compact_scale := minf(
+				maxf(1.0, scale_factor * 1.5),
+				minf((view_size.x - 36.0) / compact_size.x, (view_size.y - 36.0) / compact_size.y)
+			)
+			_dialog_panel.scale = Vector2.ONE * compact_scale
+			_dialog_panel.size = compact_size
+			_dialog_panel.position = (view_size - _dialog_panel.size * compact_scale) * 0.5
+			return
+		_dialog_panel.scale = Vector2.ONE
 		var panel_height := 930.0 * scale_factor
-		if _current_view == "confirmation":
-			panel_height = maxf(250.0 * scale_factor, 220.0)
 		var panel_size := Vector2(
 			minf(900.0 * scale_factor, view_size.x - 36.0),
 			minf(panel_height, view_size.y - 36.0)
@@ -506,7 +537,7 @@ func _new_plain_label(text: String, font_size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.add_theme_font_override(
-		"font", load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"))
+		"font", _options_font if _current_view in ["options", "credits", "confirmation", "load"] else load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"))
 	)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
@@ -580,7 +611,7 @@ func _theme_color(key: String, fallback: Color) -> Color:
 
 
 func _on_button_focus(marker: ColorRect, focused: bool) -> void:
-	if is_instance_valid(_active_animation):
+	if is_instance_valid(_active_animation) and _active_animation.is_valid():
 		_active_animation.kill()
 	marker.visible = focused
 	if not focused:
@@ -750,6 +781,7 @@ func _open_view(view_name: String) -> void:
 
 
 func _close_view() -> void:
+	_popup_cursor.close_active()
 	if _current_view == "license":
 		_open_view(_license_return_view)
 		return
@@ -793,40 +825,55 @@ func _render_options() -> void:
 	_add_option_row("OPTIONS_LANGUAGE", _create_language_control())
 	_add_option_row("OPTIONS_MOTION", _create_motion_control())
 	_add_option_row("OPTIONS_AMBIENCE", _create_ambience_control())
-	_add_panel_button("MENU_RESET_OPTIONS", _restore_defaults)
-	_add_panel_button("MENU_SAVE_OPTIONS", _save_and_close_options, true)
+	var actions := HBoxContainer.new()
+	actions.name = "OptionsActions"
+	actions.add_theme_constant_override("separation", 12)
+	_dialog_footer.add_child(actions)
+	var reset := _add_panel_button("MENU_RESET_OPTIONS", _restore_defaults, false, actions)
+	var save := _add_panel_button("MENU_SAVE_OPTIONS", _save_and_close_options, true, actions)
+	reset.name = "OptionsReset"
+	save.name = "OptionsSave"
+	for button in [reset, save]:
+		_style_compact_action(button, button == save)
+
+
+func _style_compact_action(button: Button, primary := false) -> void:
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.custom_minimum_size.y = 52
+	button.add_theme_stylebox_override("normal", _options_style(
+		Color("#574622") if primary else Color("#172a39"),
+		Color("#e6c482") if primary else Color("#b79a65")
+	))
+	button.add_theme_stylebox_override("hover", _options_style(Color("#315266"), Color("#f1d49a")))
+	button.add_theme_stylebox_override("focus", _options_style(Color("#254458"), Color("#f1d49a")))
+	button.add_theme_stylebox_override("pressed", _options_style(Color("#806638"), Color("#ffe4a3")))
 
 
 func _create_fullscreen_control() -> CheckButton:
-	var control := CheckButton.new()
-	control.button_pressed = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+	var control := _create_option_switch("OptionsFullscreen")
+	control.set_pressed_no_signal(DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
 	control.toggled.connect(_on_fullscreen_toggled)
-	control.focus_mode = Control.FOCUS_ALL
-	control.add_theme_color_override("font_color", _theme_color("text", Color("#F5EEDE")))
-	control.add_theme_font_size_override("font_size", 20)
 	return control
 
 
 func _create_language_control() -> OptionButton:
-	var control := OptionButton.new()
+	var control := _create_option_dropdown("OptionsLanguage")
 	control.add_item(_csv_text("OPTIONS_SPANISH"), 0)
 	control.add_item(_csv_text("OPTIONS_ENGLISH"), 1)
 	control.selected = 0 if GameLocale.current_locale == "es" else 1
 	control.item_selected.connect(_on_language_selected)
-	control.focus_mode = Control.FOCUS_ALL
 	return control
 
 
 func _create_motion_control() -> CheckButton:
-	var control := CheckButton.new()
-	control.button_pressed = _ambience_motion
+	var control := _create_option_switch("OptionsMotion")
+	control.set_pressed_no_signal(_ambience_motion)
 	control.toggled.connect(_on_motion_toggled)
-	control.focus_mode = Control.FOCUS_ALL
 	return control
 
 
 func _create_ambience_control() -> OptionButton:
-	var control := OptionButton.new()
+	var control := _create_option_dropdown("OptionsAmbience")
 	var index := 0
 	for preset in ["sunset", "dawn", "night", "auguste"]:
 		control.add_item(_csv_text(AMBIENCE_KEYS[preset]), index)
@@ -834,8 +881,57 @@ func _create_ambience_control() -> OptionButton:
 			control.selected = index
 		index += 1
 	control.item_selected.connect(_on_ambience_selected)
-	control.focus_mode = Control.FOCUS_ALL
 	return control
+
+
+func _create_option_switch(node_name: String) -> CheckButton:
+	var control := CheckButton.new()
+	control.name = node_name
+	control.focus_mode = Control.FOCUS_ALL
+	control.custom_minimum_size.y = 42
+	for icon in ["checked", "checked_disabled", "checked_mirrored", "checked_disabled_mirrored"]:
+		control.add_theme_icon_override(icon, SWITCH_ON)
+	for icon in ["unchecked", "unchecked_disabled", "unchecked_mirrored", "unchecked_disabled_mirrored"]:
+		control.add_theme_icon_override(icon, SWITCH_OFF)
+	control.add_theme_stylebox_override("focus", _options_style(Color.TRANSPARENT, Color("#f1d49a")))
+	return control
+
+
+func _create_option_dropdown(node_name: String) -> OptionButton:
+	var control := OptionButton.new()
+	control.name = node_name
+	control.focus_mode = Control.FOCUS_ALL
+	control.custom_minimum_size.y = 42
+	control.add_theme_font_override("font", _options_font)
+	control.add_theme_font_size_override("font_size", 24)
+	control.add_theme_color_override("font_color", Color("#f4ead4"))
+	control.add_theme_color_override("font_hover_color", Color("#fff4d8"))
+	control.add_theme_stylebox_override("normal", _options_style(Color("#10212d"), Color("#b79a65")))
+	control.add_theme_stylebox_override("hover", _options_style(Color("#315266"), Color("#f1d49a")))
+	control.add_theme_stylebox_override("pressed", _options_style(Color("#254458"), Color("#f1d49a")))
+	control.add_theme_stylebox_override("focus", _options_style(Color.TRANSPARENT, Color("#f1d49a")))
+	var popup := control.get_popup()
+	popup.add_theme_font_override("font", _options_font)
+	popup.add_theme_font_size_override("font_size", 24)
+	popup.add_theme_color_override("font_color", Color("#f4ead4"))
+	popup.add_theme_color_override("font_hover_color", Color("#fff4d8"))
+	popup.add_theme_icon_override("radio_checked", RADIO_ON)
+	popup.add_theme_icon_override("radio_unchecked", RADIO_OFF)
+	popup.add_theme_stylebox_override("panel", _options_style(Color("#10212d"), Color("#d0b479")))
+	popup.add_theme_stylebox_override("hover", _options_style(Color("#315266"), Color("#f1d49a")))
+	popup.add_theme_constant_override("v_separation", 6)
+	_popup_cursor.watch(popup)
+	return control
+
+
+func _options_style(background: Color, border: Color) -> StyleBoxFlat:
+	var style := _make_button_style(background)
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_top = 7
+	style.content_margin_bottom = 7
+	return style
 
 
 func _add_option_row(label_key: String, control: Control) -> void:
@@ -844,7 +940,7 @@ func _add_option_row(label_key: String, control: Control) -> void:
 	var label := _new_label(label_key, 24, _theme_color("text", Color("#F5EEDE")))
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(label)
-	control.custom_minimum_size.x = 250
+	control.custom_minimum_size.x = 205
 	row.add_child(control)
 	_dialog_content.add_child(row)
 
@@ -897,12 +993,12 @@ func _set_ambient_motion() -> void:
 		_particles.visible = _ambience_motion
 	if is_instance_valid(_fog):
 		_fog.visible = _ambience_motion
-	if is_instance_valid(_active_animation):
+	if is_instance_valid(_active_animation) and _active_animation.is_valid():
 		if _ambience_motion:
 			_active_animation.play()
 		else:
 			_active_animation.pause()
-	if is_instance_valid(_camera_animation):
+	if is_instance_valid(_camera_animation) and _camera_animation.is_valid():
 		if _ambience_motion:
 			_camera_animation.play()
 		else:
@@ -941,27 +1037,32 @@ func _render_load_slots() -> void:
 	var no_compatible_death_save := _death_recovery_load and _latest_valid_slot() == 0
 	if no_compatible_death_save:
 		var no_saves := _new_label(
-			"DEATH_NO_SAVES", 18, _theme_color("text", Color("#F5EEDE"))
+			"DEATH_NO_SAVES", 21, _theme_color("text", Color("#F5EEDE"))
 		)
 		no_saves.name = "DEATH_NO_SAVES"
+		no_saves.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_dialog_content.add_child(no_saves)
 	for slot in SLOT_IDS:
 		var row := HBoxContainer.new()
+		row.name = "SaveRow%d" % slot
 		row.add_theme_constant_override("separation", 16)
 		var button := Button.new()
+		button.name = "SaveSlot%d" % slot
 		button.text = _csv_text("MENU_SLOT_%d" % slot)
-		button.custom_minimum_size.x = 165
+		button.custom_minimum_size.x = 145
 		button.focus_mode = Control.FOCUS_ALL
-		button.add_theme_font_override(
-			"font", load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"))
-		)
-		button.add_theme_font_size_override("font_size", 23)
+		button.add_theme_font_override("font", _options_font)
+		button.add_theme_font_size_override("font_size", 24)
 		button.add_theme_color_override("font_color", _theme_color("text", Color("#F5EEDE")))
-		button.add_theme_stylebox_override("normal", _make_button_style(Color.TRANSPARENT))
-		button.add_theme_stylebox_override("hover", _make_button_style(Color(0.84, 0.72, 0.51, 0.1)))
-		button.add_theme_stylebox_override("focus", _make_button_style(Color(0.84, 0.72, 0.51, 0.08)))
-		var detail := _new_plain_label("", 18, _theme_color("text", Color("#F5EEDE")))
+		button.add_theme_color_override("font_disabled_color", Color("#a49d90"))
+		_style_compact_action(button)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		button.add_theme_stylebox_override("disabled", _options_style(Color("#101a23"), Color("#5d6461")))
+		var detail := _new_plain_label("", 21, _theme_color("text", Color("#F5EEDE")))
+		detail.name = "SaveDetail%d" % slot
 		detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		detail.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if _save_records.has(slot):
 			var record: Dictionary = _save_records[slot]
 			button.disabled = not record["valid"]
@@ -981,7 +1082,9 @@ func _render_load_slots() -> void:
 		row.add_child(button)
 		row.add_child(detail)
 		_dialog_content.add_child(row)
-	_add_panel_button("MENU_BACK", _close_view, true)
+	var back := _add_panel_button("MENU_BACK", _close_view, true)
+	back.name = "LoadBack"
+	_style_compact_action(back, true)
 
 
 func _launch_saved_game(slot: int) -> void:
@@ -997,15 +1100,25 @@ func _launch_saved_game(slot: int) -> void:
 
 func _render_credits() -> void:
 	_add_panel_title("CREDITS_TITLE")
+	var actions := HBoxContainer.new()
+	actions.name = "CreditsActions"
+	actions.add_theme_constant_override("separation", 12)
+	_dialog_footer.add_child(actions)
+	var license_count := 0
+	for group in _credits.get("third_party", []):
+		if not group.get("entries", []).is_empty() and group.has("license_file") and FileAccess.file_exists(group["license_file"]):
+			license_count += 1
 	for section in _credits.get("sections", []):
 		_add_credit_group(_dialog_content, section, false)
 	for group in _credits.get("third_party", []):
-		_add_credit_group(_dialog_content, group, true)
-	var back := _add_panel_button("MENU_BACK", _close_view, true)
+		_add_credit_group(_dialog_content, group, true, actions if license_count == 1 else null)
+	var back := _add_panel_button("MENU_BACK", _close_view, true, actions)
+	back.name = "CreditsBack"
+	_style_compact_action(back, true)
 	back.focus_neighbor_bottom = back.get_path()
 
 
-func _add_credit_group(parent: VBoxContainer, group: Dictionary, third_party: bool) -> void:
+func _add_credit_group(parent: VBoxContainer, group: Dictionary, third_party: bool, license_parent: Container = null) -> void:
 	if group.get("entries", []).is_empty():
 		return
 	var heading := _new_label(group["heading_key"], 25, _theme_color("gold", Color("#EDCA89")))
@@ -1020,7 +1133,9 @@ func _add_credit_group(parent: VBoxContainer, group: Dictionary, third_party: bo
 		if entry.has("detail_key"):
 			parent.add_child(_new_label(entry["detail_key"], 17, _theme_color("text", Color("#F5EEDE"))))
 	if third_party and group.has("license_file") and FileAccess.file_exists(group["license_file"]):
-		_add_panel_button("MENU_LICENSE", _show_license.bind(group["license_file"]))
+		var license_button := _add_panel_button("MENU_LICENSE", _show_license.bind(group["license_file"]), false, license_parent)
+		license_button.name = "CreditsLicense"
+		_style_compact_action(license_button)
 
 
 func _show_license(path: String) -> void:
@@ -1052,7 +1167,7 @@ func _render_license() -> void:
 			license_text.mouse_filter = Control.MOUSE_FILTER_PASS
 			license_text.add_theme_font_size_override("normal_font_size", 16)
 			_dialog_content.add_child(license_text)
-	_add_panel_button("MENU_BACK", _close_view, true)
+	_style_compact_action(_add_panel_button("MENU_BACK", _close_view, true))
 
 
 func _show_error(message_key: String) -> void:
@@ -1064,12 +1179,12 @@ func _show_error(message_key: String) -> void:
 func _render_confirmation(error_key := "") -> void:
 	if not error_key.is_empty():
 		_add_panel_title(error_key)
-		_add_panel_button("MENU_CONFIRM", _close_view, true)
+		_style_compact_action(_add_panel_button("MENU_CONFIRM", _close_view, true), true)
 		return
 	if _confirm_action == "new_game":
 		_add_panel_title("MENU_CONFIRM_NEW")
 		var warning := _new_label(
-			"MENU_CONFIRM_NEW_WARNING", 18, _theme_color("text", Color("#F5EEDE"))
+			"MENU_CONFIRM_NEW_WARNING", 21, _theme_color("text", Color("#F5EEDE"))
 		)
 		warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_dialog_content.add_child(warning)
@@ -1081,12 +1196,15 @@ func _render_confirmation(error_key := "") -> void:
 
 func _add_confirmation_buttons(confirm_action: Callable) -> void:
 	var row := HBoxContainer.new()
+	row.name = "ConfirmationActions"
 	row.add_theme_constant_override("separation", 12)
 	_dialog_footer.add_child(row)
 	var cancel := _add_panel_button("MENU_CANCEL", _close_view, false, row)
 	var confirm := _add_panel_button("MENU_CONFIRM", confirm_action, true, row)
-	cancel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	confirm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cancel.name = "ConfirmationCancel"
+	confirm.name = "ConfirmationConfirm"
+	_style_compact_action(cancel)
+	_style_compact_action(confirm, true)
 
 
 func _confirm_new_game() -> void:
@@ -1126,7 +1244,7 @@ func _add_panel_button(
 	button.focus_mode = Control.FOCUS_ALL
 	button.custom_minimum_size.y = 42
 	button.add_theme_font_override(
-		"font", load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"))
+		"font", _options_font if _current_view in ["options", "credits", "confirmation", "load"] else load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"))
 	)
 	button.add_theme_font_size_override("font_size", 22)
 	button.add_theme_color_override("font_color", _theme_color("text", Color("#F5EEDE")))
@@ -1142,8 +1260,13 @@ func _add_panel_button(
 	else:
 		_dialog_content.add_child(button)
 	if focus:
-		button.call_deferred("grab_focus")
+		_focus_panel_button.call_deferred(button)
 	return button
+
+
+func _focus_panel_button(button: Button) -> void:
+	if is_instance_valid(button) and button.is_inside_tree() and button.is_visible_in_tree():
+		button.grab_focus()
 
 
 func _on_launch_failed(message_key: String) -> void:

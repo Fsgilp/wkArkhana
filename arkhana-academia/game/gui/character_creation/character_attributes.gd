@@ -4,10 +4,10 @@ signal confirmed
 signal help_requested(control: Control)
 signal focus_requested(control: Control)
 signal popup_opened
-signal popup_closed
 
 const RULES := preload("res://game/systems/attribute_generation.gd")
 const CEREMONIAL_D6 := preload("res://game/gui/ceremonial_dice/ceremonial.gd")
+const POPUP_CURSOR := preload("res://game/gui/popup_cursor.gd")
 const SWITCH_OFF := preload("res://assets/ui/character_creation/attribute_switch_off.svg")
 const SWITCH_ON := preload("res://assets/ui/character_creation/attribute_switch_on.svg")
 const RADIO_OFF := preload("res://assets/ui/character_creation/attribute_radio_off.svg")
@@ -36,6 +36,7 @@ var _generate: Button
 var _confirm: Button
 var _group_buttons: Array[Button] = []
 var _assignment_buttons: Array[OptionButton] = []
+var _popup_cursor: Node
 var _dice_buttons: Array[Button] = []
 var _rows: Array[Dictionary] = []
 var _labels: Dictionary = {}
@@ -64,6 +65,8 @@ func setup(font: Font, catalog: Dictionary, button_factory: Callable, help_conne
 	if not font is FontFile:
 		push_error("Character attributes require a scalable font file.")
 		return false
+	_popup_cursor = POPUP_CURSOR.new()
+	add_child(_popup_cursor)
 	var scaled_font := font.duplicate(true) as FontFile
 	scaled_font.multichannel_signed_distance_field = true
 	scaled_font.msdf_size = 64
@@ -420,7 +423,7 @@ func _option(node_name: String, width: float) -> OptionButton:
 	template.free()
 	var popup := option.get_popup()
 	popup.about_to_popup.connect(func() -> void: popup_opened.emit())
-	popup.popup_hide.connect(func() -> void: popup_closed.emit())
+	_popup_cursor.call("watch", popup)
 	popup.add_theme_font_override("font", _font)
 	popup.add_theme_font_size_override("font_size", 30)
 	popup.add_theme_color_override("font_color", Color("#f4ead4"))

@@ -6,7 +6,6 @@ signal speed_changed(value: float)
 
 const Stage := preload("res://game/gui/ceremonial_dice/stage_hd.gd")
 const Dice := preload("res://game/gui/ceremonial_dice/d20/d20.gd")
-const SETTINGS_PATH := "user://main_menu_settings.cfg"
 const SIZE := Vector2(1300,620)
 var record: RefCounted
 var tray := Dice.new()
@@ -136,19 +135,8 @@ func _reveal(_total: int) -> void:
 	if first_reveal:
 		focus_back_requested.emit()
 
-func _read_motion_setting(path: String) -> bool:
-	var config := ConfigFile.new()
-	var error := config.load(path)
-	if error != OK and error != ERR_FILE_NOT_FOUND:
-		push_error("Could not load character creation preferences: " + error_string(error))
-	var value: Variant = config.get_value("menu", "ambient_motion", true)
-	if typeof(value) != TYPE_BOOL:
-		push_warning("Invalid ambient-motion setting; using the default.")
-		value = true
-	return value
-
-func open() -> void:
-	motion_enabled = _read_motion_setting(SETTINGS_PATH)
+func open(animate: bool = true) -> void:
+	motion_enabled = animate
 	var data: Dictionary = record.snapshot()
 	if not data.is_empty():
 		revealed = true

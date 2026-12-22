@@ -76,6 +76,23 @@ sea canon.
   el texto de la licencia local se muestra desde el archivo OFL incluido.
   Opciones de pantalla, idioma y ambiente se gestionan desde el menú y sus
   preferencias son independientes de las ranuras de guardado.
+- Opciones presenta controles y acciones compactos en azul y oro, con fuente
+  escalable. Los desplegables de Opciones, Características y la GUI de nueve
+  verbos comparten la gestión del cursor nativo y restauran el estado anterior
+  al cerrarse. `tests/menu_options_regression.gd` pasó en Godot 4.7 headless y
+  con render OpenGL; se revisaron capturas ES/EN a 1280×720 y 1920×1080 y
+  ajustes con perfil aislado. La prueba simula selecciones y no sustituye la
+  comprobación manual del puntero. Persisten los avisos de recursos al salir.
+- Créditos utiliza el mismo diseño compacto de botones y fuente escalable;
+  Licencia y Volver aparecen juntos cuando hay una sola licencia. Con varios
+  grupos, cada licencia permanece junto a su atribución y el contenido se
+  desplaza. La regresión comprueba navegación y geometría ES/EN a ambas
+  resoluciones, también con varios créditos y licencias.
+- Nueva partida y Cargar partida comparten tipografía escalable y acciones de
+  alto contraste. El selector distingue ranuras válidas, incompatibles y
+  vacías; las descripciones largas se ajustan y desplazan. Continuar conserva
+  la carga directa de la partida válida más reciente. Las pruebas utilizan
+  guardados ficticios en un perfil aislado.
 - Runner `tests/menu_ui0_regression.gd`: comprueba importación de traducciones,
   cambio es/en, vistas de opciones/créditos/licencia, contenido editable CSV y
   JSON, validación de ranuras y lanzamiento de la partida P0 desde el menú.
@@ -157,8 +174,22 @@ sea canon.
   retroceder o cambiar clan. Un nuevo borrador comienza sin tirada. El dato
   inicial no es un valor actual ni modifica partidas; no se aplican aptitudes,
   efectos o consecuencias posteriores. La velocidad se comparte con los D6,
-  el movimiento desactivado revela el resultado inmediatamente y el audio usa
-  el bus general. Textos y ayudas permanecen editables en ES/EN.
+  la animación se reproduce por defecto y puede omitirse con su botón; no
+  depende de la preferencia de movimiento ambiental del menú. El audio usa el
+  bus general. Textos y ayudas permanecen editables en ES/EN.
+- B04 conjunto añade Ventajas y Desventajas después de Corrupción. El borrador
+  guarda cuatro pares D6 y los secundarios activos únicos antes de animar.
+  Neutraliza códigos entre tablas antes de resolver secundarios y conserva
+  duplicados sin duplicar efectos. La presentación utiliza uno o dos D6
+  ceremoniales independientes, el tapete HD, velocidad compartida, omisión
+  voluntaria y el bus SFX. La animación se reproduce por defecto,
+  independientemente del movimiento ambiental del menú. Cada fila aparece
+  cuando se detienen sus dados; la neutralización solo se muestra cuando
+  también se ha revelado la tirada opuesta. Ficha muestra la proyección calculada
+  desde las características originales y el clan vigente; no modifica los PC.
+  Los efectos condicionados y manuales quedan registrados para sus futuros
+  sistemas. Los textos son editables en ES/EN; la traducción inglesa y la
+  aprobación artística siguen pendientes. No se ha iniciado B05.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -198,7 +229,8 @@ sea canon.
 | Dados ceremoniales B02.1 | PASS parcial | `tests/ceremonial_dice_regression.gd`: seis orientaciones y recursos, historial inválido, reintentos, inmovilidad, velocidad y omisión. La regresión B02 comprueba las cuatro modalidades, orden, resultado, idioma, encaje, navegación y borrador; errores deliberados de proveedor e historial. `tests/ceremonial_dice_render_regression.gd`: OpenGL, caras, encaje durante rebotes, inicio de audio y capturas ES/EN a 1280×720 y 1920×1080. También pasan con GPU las regresiones de características y muestras de Aspecto. Pendientes audición, aceptación interactiva, pantalla completa real y exportación. |
 | Dados ceremoniales B02.1.1 HD | PASS parcial | Godot 4.7: 215 comprobaciones B02, regresiones D6 y características PASS; `tests/ceremonial_hd_regression.gd` prueba 216 triples, límites proyectados máximos 0,7702 horizontal y 0,9063 vertical y separación mínima 2,8003. `tests/ceremonial_hd_render_regression.gd` comprueba 5-3-2, 4-4-4, repetición 1→5 con otros dados inmóviles y pantalla completa/ventana; render OpenGL y capturas ES/EN a 1280×720 y 1920×1080. Inicio de audio comprobado, escucha pendiente. Aprobación artística interactiva y exportación pendientes; persisten avisos y errores conocidos de recursos/RID al cierre. |
 | D20 ceremonial B02.2 | PASS parcial | Godot 4.7: 8.000 ternas por omisión y 60 secuencias animadas, 0 fallos; orientación, caras opuestas, señales, validación y encuadre. Regresiones D6, D6 HD y B02 PASS. En GPU OpenGL se comprobaron escena F6, 1–3 dados, sumas 34 y 29, velocidad, omisión, entrada durante reproducción, sonido, destellos y pantalla completa/ventana; capturas de ambas resoluciones y las 20 caras en `../artifacts/B02_2/`. Se comprobó el inicio de los tres sonidos y el silenciamiento, no su audición. Revisión artística y exportación pendientes. Al cerrar persisten avisos de recursos/RID previos; tanto la ejecución directa de la escena D20 como el runner gráfico informan además de dos `ImageTexture` sin liberar, de origen no determinado. |
-| Corrupción inicial B03 | PASS parcial | Godot 4.7: 8.000 combinaciones y ambas rutas de clan; bloqueo, doble pulsación, salida antes/durante/después, reconstrucción del panel, cambio de clan e idioma, nuevo borrador, velocidad compartida, omisión, foco y movimiento desactivado. Regresiones anteriores headless y GPU PASS. `tests/b03_render_regression.gd` valida encaje, orientación, sonido iniciado/silenciado y capturas ES/EN a 1280×720 y 1920×1080 en `../artifacts/B03/`. Pendientes audición real, revisión interactiva y exportación. Persisten los avisos previos de recursos/RID al cierre. No se ha iniciado B04. |
+| Corrupción inicial B03 | PASS parcial | Godot 4.7: 8.000 combinaciones y ambas rutas de clan; bloqueo, doble pulsación, salida antes/durante/después, reconstrucción del panel, cambio de clan e idioma, nuevo borrador, velocidad compartida, omisión y foco. La animación por defecto y su omisión se comprueban con el movimiento ambiental del menú activo y desactivado; la API también permite omitirla explícitamente. `tests/b03_render_regression.gd` valida encaje, orientación, sonido iniciado/silenciado y capturas ES/EN a 1280×720 y 1920×1080 en `../artifacts/B03/`. Pendientes audición real, revisión interactiva y exportación. Persisten los avisos previos de recursos/RID al cierre. |
+| Ventajas y Desventajas B04 | PASS parcial | Godot 4.7: 72 entradas, 1.296 cruces y 36 secundarios, sin errores; 42 casos de dados, límites proyectados 0,5254 horizontal y 0,9181 vertical, separación mínima 3,291. Ambas rutas, duplicados, neutralización, proyección, cambio de clan, reconstrucción, velocidad y omisión pasan. La animación se comprueba por defecto con el movimiento ambiental del menú activo y desactivado; la API también permite omitirla explícitamente. Render OpenGL: encaje ES/EN, nombres y efectos largos, Tab, ayudas, un D6 secundario, bus SFX y silencio; capturas en `../artifacts/B04/` a 1280×720 y 1920×1080. Regresiones previas headless, gráficas y Node pasan. Pendientes revisión de traducción inglesa, audición humana, revisión artística interactiva y exportación; siguen los avisos previos de recursos/RID al cierre. |
 | Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |

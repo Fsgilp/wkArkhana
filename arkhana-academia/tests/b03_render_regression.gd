@@ -75,6 +75,7 @@ func _run() -> void:
 	panel.set("die_provider", d20)
 	panel.call("start")
 	tray.set_process(false)
+	check(tray.active and not (panel.find_child("SkipPC", true, false) as Button).disabled, "Animation starts with an enabled skip button")
 	tray._process(1.4)
 	check(panel.get("record").snapshot() == {"values": [17, 7, 5], "sum": 29}, "Displayed result matches draft")
 	for i in 3:
@@ -103,7 +104,17 @@ func _run() -> void:
 	check(tray._players[0].playing and tray._players[0].bus == &"Master", "Impact starts on the global audio bus")
 	tray.audio_enabled = false
 	check(not tray._players[0].playing, "Disabling audio stops the impact")
-	tray.skip()
+	var skip_button := panel.find_child("SkipPC", true, false) as Button
+	var click := InputEventMouseButton.new()
+	click.position = skip_button.get_global_rect().get_center()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	root.push_input(click, true)
+	click = click.duplicate()
+	click.pressed = false
+	root.push_input(click, true)
+	await process_frame
+	check(not tray.active and panel.get("record").snapshot() == {"values": [17, 7, 5], "sum": 29}, "Clicking skip preserves the corruption roll")
 	creation.call("_on_back_pressed")
 	for frame in 4:
 		await process_frame

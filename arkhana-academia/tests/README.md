@@ -42,6 +42,26 @@ Es una prueba lógica headless; no valida composición, animación ni legibilida
 visual. Los resultados y pendientes están en
 [`../docs/IMPLEMENTATION_STATUS.md`](../docs/IMPLEMENTATION_STATUS.md).
 
+## Opciones y cursor de desplegables
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/menu_options_regression.gd
+```
+
+Comprueba geometría ES/EN a 1280×720 y 1920×1080, estados visuales y restauración
+del cursor en Opciones y en la GUI de nueve verbos. También comprueba la
+disposición y navegación de Créditos, el desplazamiento con más contenido y
+varias licencias, además de la geometría y navegación de Nueva partida y
+Cargar partida. Con render comprueba Escape y puede guardar capturas si
+`ARKHANA_CAPTURE_DIR` apunta a un directorio existente. Para comprobar ranuras
+válidas, incompatibles y descripciones largas, `ARKHANA_TEST_SAVES=isolated`
+crea dos guardados ficticios que después elimina; requiere un perfil aislado y
+rechaza sobrescribir ranuras existentes. La interacción con ajustes persistidos solo se ejecuta con
+`ARKHANA_TEST_SETTINGS=isolated`: requiere configurar previamente `APPDATA` y
+`LOCALAPPDATA` como directorios de prueba, ya que modifica las preferencias del
+perfil utilizado. Simula clics en interruptores y botones, y selección por
+señales de los desplegables; no reemplaza una prueba manual del puntero.
+
 ## Regresión de la pantalla UI-DEATH
 
 Desde la raíz del proyecto, ejecuta:
@@ -162,11 +182,32 @@ $env:ARKHANA_CAPTURE_DIR = (Resolve-Path "..\artifacts\B03").Path
 ```
 
 La prueba lógica cubre las 8.000 ternas, ambas rutas de clan, persistencia
-del borrador y reconstrucción del panel, navegación, omisión, velocidad,
-idioma, foco y movimiento desactivado. La prueba GPU captura Ficha y
+del borrador y reconstrucción del panel, navegación, animación por defecto,
+omisión, velocidad, idioma y foco. La animación es independiente del ajuste
+de movimiento ambiental del menú. La prueba GPU captura Ficha y
 Corrupción en ES/EN a ambas resoluciones, y comprueba encaje, orientación,
 ayudas y que el audio se inicia y puede silenciarse. No sustituye una escucha
 real ni la revisión visual interactiva.
+
+## Ventajas y Desventajas B04
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/b04_regression.gd
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/b04_flow_regression.gd
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/trait_dice_regression.gd
+New-Item -ItemType Directory -Force -Path "..\artifacts\B04" | Out-Null
+$env:ARKHANA_CAPTURE_DIR = (Resolve-Path "..\artifacts\B04").Path
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --rendering-method gl_compatibility --path . --script res://tests/b04_render_regression.gd
+```
+
+Las pruebas cubren reglas, neutralizaciones, duplicados, secundarios, mínimo
+de Base y proyección, ambas rutas de clan, persistencia, reconstrucción,
+revelación progresiva sin anticipar neutralizaciones, animación por defecto,
+velocidad y omisión. La animación es independiente del
+ajuste de movimiento ambiental del menú. La prueba de dados examina las 42
+combinaciones de uno o dos D6. La prueba gráfica comprueba encaje, traducciones,
+foco y capturas de Ficha y rasgos a ambas resoluciones. No sustituye una
+audición real ni la revisión artística interactiva.
 
 ## Regresión del cuestionario de afinidad
 

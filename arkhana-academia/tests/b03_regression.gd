@@ -94,6 +94,7 @@ func _flow(quiz_route: bool) -> void:
 	sheet.call("open_corruption")
 	panel.call("start")
 	panel.get("tray").set_process(false)
+	check(panel.get("tray").active and not (panel.find_child("SkipPC", true, false) as Button).disabled, "Animation starts by default and can be skipped")
 	var first: Dictionary = panel.get("record").snapshot()
 	check(panel.get("record") == creation.get("_corruption_record"), "Record belongs to creation draft")
 	check(first == {"values": [17, 7, 5], "sum": 29} and calls == 3, "Saved before animation")
@@ -103,6 +104,9 @@ func _flow(quiz_route: bool) -> void:
 	if quiz_route:
 		panel.get("tray")._process(1.3)
 		check(not panel.get("tray").active and panel.get("revealed"), "Normal animation finishes with its saved result")
+	else:
+		(panel.find_child("SkipPC", true, false) as Button).pressed.emit()
+		check(not panel.get("tray").active and panel.get("record").snapshot() == first and calls == 3, "Skip button preserves the generated roll")
 	creation.call("_on_back_pressed")
 	check(not sheet.call("corruption_open") and not panel.get("tray").active and calls == 3, "Back skips animation and keeps result")
 	check(pc_button.text.contains("29"), "Sheet shows total")
@@ -144,16 +148,7 @@ func _flow(quiz_route: bool) -> void:
 	var new_panel := new_layer.find_child("InitialCorruption", true, false)
 	check(new_panel.get("record").snapshot().is_empty(), "A new character has a fresh record")
 	new_panel.set("die_provider", face)
-	var settings_path := "user://b03-test-motion-%d-%d.cfg" % [OS.get_process_id(), Time.get_ticks_usec()]
-	check(not FileAccess.file_exists(settings_path), "Temporary settings path is unused")
-	if FileAccess.file_exists(settings_path):
-		new_layer.queue_free()
-		return
-	var config := ConfigFile.new()
-	config.set_value("menu", "ambient_motion", false)
-	check(config.save(settings_path) == OK, "Temporary motion setting saved")
-	new_panel.set("motion_enabled", new_panel.call("_read_motion_setting", settings_path))
-	check(DirAccess.remove_absolute(ProjectSettings.globalize_path(settings_path)) == OK, "Temporary settings removed")
+	new_panel.call("open", false)
 	new_panel.get("tray").audio_enabled = false
 	calls = 0
 	new_panel.call("start")
