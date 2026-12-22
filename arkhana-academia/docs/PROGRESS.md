@@ -20,6 +20,20 @@ GDD V3 es la referencia actual; el detalle está en
 
 ## Registro
 
+### 2026-12-22 — B02.2 D20
+
+- Integrado el D20 de presentación, sus 20 SVG y la licencia DejaVu; reutiliza
+  el tapete existente con cámara independiente. Recibe resultados externos y
+  no modifica el D6, las características ni la ficha. La escena de desarrollo
+  `tests/preview_d20/preview.tscn` se abre con F6; no está en el juego normal.
+- Godot 4.7: 8.000 ternas y 60 animaciones D20 sin fallos; regresiones D6,
+  HD y características PASS. La prueba GPU cubre controles, sonidos,
+  pantalla completa, ejemplos y capturas a 1280×720 y 1920×1080 en
+  `../artifacts/B02_2/`; también pasan las dos pruebas gráficas D6.
+- Pendientes la escucha real y aprobación artística. Persisten avisos de
+  recursos/RID al cerrar; la escena D20 y su runner gráfico informan además de
+  dos `ImageTexture` sin liberar, de origen no determinado. B03 no implementado.
+
 ### 2026-12-22 — B02.1.1 HD
 
 - Integrado el parche visual suministrado: D6 de cantos curvos, tapete

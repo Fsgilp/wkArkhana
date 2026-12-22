@@ -1,0 +1,12 @@
+config_version=5
+[application]
+config/name="Arkhana • B03"
+run/main_scene="res://preview.tscn"
+[display]
+window/size/viewport_width=1300
+window/size/viewport_height=620
+window/stretch/mode="canvas_items"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[internationalization]
+locale/fallback="es"

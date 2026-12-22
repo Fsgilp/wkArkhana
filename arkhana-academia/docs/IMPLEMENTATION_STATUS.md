@@ -138,14 +138,27 @@ sea canon.
   Los reintentos afectan visualmente solo al dado correspondiente. Velocidad
   ×1/×2, omisión y regreso a Ficha conservan el borrador; un historial inválido
   se conserva y se comunica, sin habilitar su confirmación. El componente de
-  presentación tiene un contrato independiente del generador; D20 no está
-  implementado. Los textos y ayudas son editables en ES/EN.
+  presentación tiene un contrato independiente del generador. Los textos y
+  ayudas son editables en ES/EN.
 - B02.1.1 sustituye solo la presentación visual: seis caras originales sobre
   mallas de cantos redondeados, tapete ilustrado, cámara en perspectiva,
   iluminación cálida, sombras de contacto simuladas y pulso desactivable para
   el ojo y la H. La disposición varía sin consumir azar de juego. Conserva
   generador, historial, cuatro modalidades, traducciones y navegación. La
-  aprobación artística sigue pendiente; no se ha implementado D20 ni B03.
+  aprobación artística sigue pendiente.
+- B02.2 añade un D20 de presentación reutilizable, con 20 caras originales,
+  ojo para el 1 y H para el 20. Recibe de uno a tres resultados y su suma,
+  sin generar azar ni aplicar reglas o cambios a la ficha. Reutiliza el tapete
+  en un mundo separado con cámara propia; no modifica el D6. La escena
+  `tests/preview_d20/preview.tscn` es solo para desarrollo y se ejecuta con F6.
+- B03 reutiliza ese D20 en Ficha: tras confirmar Características se habilita
+  Corrupción. Una única tirada de tres D20 y su suma natural se guardan en el
+  borrador antes de animar, se muestran en Ficha y se conservan al consultar,
+  retroceder o cambiar clan. Un nuevo borrador comienza sin tirada. El dato
+  inicial no es un valor actual ni modifica partidas; no se aplican aptitudes,
+  efectos o consecuencias posteriores. La velocidad se comparte con los D6,
+  el movimiento desactivado revela el resultado inmediatamente y el audio usa
+  el bus general. Textos y ayudas permanecen editables en ES/EN.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -184,6 +197,8 @@ sea canon.
 | Características B02 | PASS parcial | `tests/test_attributes.gd`: 215 comprobaciones del motor suministrado, incluidos los ajustes de los 14 clanes. `tests/character_attributes_regression.gd`: cuatro modalidades, rutas directa/cuestionario, asignación, error de dado deliberado, cambios de clan, idioma, geometría y ausencia de partidas. Capturas GPU ES/EN a 1280×720 y 1920×1080 y pantalla completa real para un perfil; aceptación interactiva pendiente. |
 | Dados ceremoniales B02.1 | PASS parcial | `tests/ceremonial_dice_regression.gd`: seis orientaciones y recursos, historial inválido, reintentos, inmovilidad, velocidad y omisión. La regresión B02 comprueba las cuatro modalidades, orden, resultado, idioma, encaje, navegación y borrador; errores deliberados de proveedor e historial. `tests/ceremonial_dice_render_regression.gd`: OpenGL, caras, encaje durante rebotes, inicio de audio y capturas ES/EN a 1280×720 y 1920×1080. También pasan con GPU las regresiones de características y muestras de Aspecto. Pendientes audición, aceptación interactiva, pantalla completa real y exportación. |
 | Dados ceremoniales B02.1.1 HD | PASS parcial | Godot 4.7: 215 comprobaciones B02, regresiones D6 y características PASS; `tests/ceremonial_hd_regression.gd` prueba 216 triples, límites proyectados máximos 0,7702 horizontal y 0,9063 vertical y separación mínima 2,8003. `tests/ceremonial_hd_render_regression.gd` comprueba 5-3-2, 4-4-4, repetición 1→5 con otros dados inmóviles y pantalla completa/ventana; render OpenGL y capturas ES/EN a 1280×720 y 1920×1080. Inicio de audio comprobado, escucha pendiente. Aprobación artística interactiva y exportación pendientes; persisten avisos y errores conocidos de recursos/RID al cierre. |
+| D20 ceremonial B02.2 | PASS parcial | Godot 4.7: 8.000 ternas por omisión y 60 secuencias animadas, 0 fallos; orientación, caras opuestas, señales, validación y encuadre. Regresiones D6, D6 HD y B02 PASS. En GPU OpenGL se comprobaron escena F6, 1–3 dados, sumas 34 y 29, velocidad, omisión, entrada durante reproducción, sonido, destellos y pantalla completa/ventana; capturas de ambas resoluciones y las 20 caras en `../artifacts/B02_2/`. Se comprobó el inicio de los tres sonidos y el silenciamiento, no su audición. Revisión artística y exportación pendientes. Al cerrar persisten avisos de recursos/RID previos; tanto la ejecución directa de la escena D20 como el runner gráfico informan además de dos `ImageTexture` sin liberar, de origen no determinado. |
+| Corrupción inicial B03 | PASS parcial | Godot 4.7: 8.000 combinaciones y ambas rutas de clan; bloqueo, doble pulsación, salida antes/durante/después, reconstrucción del panel, cambio de clan e idioma, nuevo borrador, velocidad compartida, omisión, foco y movimiento desactivado. Regresiones anteriores headless y GPU PASS. `tests/b03_render_regression.gd` valida encaje, orientación, sonido iniciado/silenciado y capturas ES/EN a 1280×720 y 1920×1080 en `../artifacts/B03/`. Pendientes audición real, revisión interactiva y exportación. Persisten los avisos previos de recursos/RID al cierre. No se ha iniciado B04. |
 | Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |

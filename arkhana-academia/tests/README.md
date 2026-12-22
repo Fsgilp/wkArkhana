@@ -132,6 +132,42 @@ sonido y crea capturas ES/EN a 1280×720 y 1920×1080. La prueba HD captura
 activa pantalla completa antes de regresar a ventana. No sustituyen una escucha
 real ni la revisión interactiva del autor.
 
+## D20 ceremonial B02.2
+
+Para probarlo en Godot, abre `tests/preview_d20/preview.tscn` y pulsa **F6**.
+Es una escena independiente de desarrollo, no está en el menú ni genera reglas
+de juego. Sus botones permiten probar 1–3 dados, ejemplo, omisión, velocidad,
+sonido y destellos.
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/d20_regression.gd
+New-Item -ItemType Directory -Force -Path "..\artifacts\B02_2" | Out-Null
+$env:ARKHANA_CAPTURE_DIR = (Resolve-Path "..\artifacts\B02_2").Path
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --rendering-method gl_compatibility --path . --script res://tests/d20_render_regression.gd
+```
+
+La regresión headless recorre las 8.000 ternas y 60 secuencias animadas,
+verifica las caras, señales, entradas inválidas, omisión, encuadre y controles.
+La prueba gráfica captura los ejemplos, las 20 caras y los valores 6/9;
+comprueba controles, audio iniciado y silenciado, y pantalla completa/ventana.
+No sustituye una audición ni una revisión artística interactiva.
+
+## Corrupción inicial B03
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/b03_regression.gd
+New-Item -ItemType Directory -Force -Path "..\artifacts\B03" | Out-Null
+$env:ARKHANA_CAPTURE_DIR = (Resolve-Path "..\artifacts\B03").Path
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --rendering-method gl_compatibility --path . --script res://tests/b03_render_regression.gd
+```
+
+La prueba lógica cubre las 8.000 ternas, ambas rutas de clan, persistencia
+del borrador y reconstrucción del panel, navegación, omisión, velocidad,
+idioma, foco y movimiento desactivado. La prueba GPU captura Ficha y
+Corrupción en ES/EN a ambas resoluciones, y comprueba encaje, orientación,
+ayudas y que el audio se inicia y puede silenciarse. No sustituye una escucha
+real ni la revisión visual interactiva.
+
 ## Regresión del cuestionario de afinidad
 
 ```powershell

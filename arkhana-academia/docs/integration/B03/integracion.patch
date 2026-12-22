@@ -1,0 +1,121 @@
+--- a/game/gui/character_creation/character_sheet.gd
++++ b/game/gui/character_creation/character_sheet.gd
+@@ -1,6 +1,10 @@
+ extends Control
+ 
+ signal open_attributes
++signal corruption_changed
++const PC_PANEL := preload("res://game/gui/character_creation/initial_corruption_panel.gd")
++var _pc := PC_PANEL.new()
++var _pc_button: Button
+ 
+ const PREVIEW := preload("res://game/gui/character_creation/modular_preview.gd")
+ const EMBLEMS := preload("res://game/gui/character_creation/clan_emblems.gd")
+@@ -29,7 +33,18 @@
+ 	_attributes_button = button_factory.call("SheetAttributes", "ATTR_OPEN")
+ 	_attributes_button.pressed.connect(func() -> void: open_attributes.emit())
+ 	help_connector.call(_attributes_button, "ATTR_HELP_OPEN")
+-	($SheetArtboard/SheetDetails.get_child(0) as VBoxContainer).add_child(_attributes_button)
++	var actions := HBoxContainer.new()
++	($SheetArtboard/SheetDetails.get_child(0) as VBoxContainer).add_child(actions)
++	actions.add_child(_attributes_button)
++	_pc_button = button_factory.call("SheetCorruption", "PC_OPEN")
++	actions.add_child(_pc_button)
++	_attributes_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	_pc_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
++	_pc_button.pressed.connect(open_corruption)
++	_pc.hide()
++	add_child(_pc)
++	_pc.setup(_font,button_factory)
++	set_corruption_available(false)
+ 	resized.connect(_layout)
+ 	_layout()
+ 
+@@ -163,6 +178,8 @@
+ 	_labels["identity"].text = tr("CREATE_IDENTITY").to_upper()
+ 	_labels["appearance"].text = tr("CREATE_APPEARANCE").to_upper()
+ 	_attributes_button.text = tr("ATTR_OPEN")
++	_pc.refresh()
++	set_corruption_available(not _pc_button.disabled)
+ 	_hair_row.visible = profile["hair_style"] != "bald"
+ 	return true
+ 
+@@ -173,3 +190,33 @@
+ 	var factor := minf(size.x / ARTBOARD.x, size.y / ARTBOARD.y)
+ 	_board.scale = Vector2.ONE * factor
+ 	_board.position = (size - ARTBOARD * factor) * 0.5
++
++func set_corruption_available(enabled: bool) -> void:
++	_pc_button.disabled = not enabled
++	var data := _pc.record.snapshot()
++	_pc_button.text = tr("PC_OPEN") if data.is_empty() else tr("PC_TOTAL") % data["sum"]
++	_pc_button.tooltip_text = tr("PC_INFO" if enabled else "PC_LOCK")
++
++func open_corruption() -> void:
++	if _pc_button.disabled:
++		return
++	_board.hide()
++	_pc.show()
++	_pc.refresh()
++	corruption_changed.emit()
++	if not _pc.roll.disabled:
++		_pc.roll.grab_focus()
++
++func corruption_open() -> bool:
++	return _pc.visible
++
++func close_corruption() -> bool:
++	if not corruption_open():
++		return false
++	_pc.tray.skip()
++	_pc.hide()
++	_board.show()
++	set_corruption_available(true)
++	_pc_button.grab_focus()
++	corruption_changed.emit()
++	return true
+--- a/game/gui/character_creation/character_creation.gd
++++ b/game/gui/character_creation/character_creation.gd
+@@ -201,6 +201,7 @@
+ 	if _appearance_ready:
+ 		_sheet.call("setup", _appearance, _make_footer_button, _connect_help)
+ 		_sheet.connect("open_attributes", _show_attributes)
++		_sheet.connect("corruption_changed", _refresh_text)
+ 	_attributes = ATTRIBUTES_SCRIPT.new()
+ 	_attributes.visible = false
+ 	add_child(_attributes)
+@@ -708,7 +709,7 @@
+ 	if not is_instance_valid(_help_owner) or not _help_owner.is_visible_in_tree():
+ 		return
+ 	var key: String = _help_owner.get_meta("help_key")
+-	if _help_owner == _back_button and _stage == "attributes":
++	if _help_owner == _back_button and (_stage == "attributes" or (_stage == "sheet" and _sheet.call("corruption_open"))):
+ 		key = "ATTR_HELP_BACK"
+ 	_help_label.text = str(_help_owner.get_meta("help_text")) if _help_owner.has_meta("help_text") else tr(key)
+ 	if _stage == "clan":
+@@ -1053,6 +1054,8 @@
+ 		_show_sheet()
+ 		return
+ 	if _stage == "sheet":
++		if _sheet.call("close_corruption"):
++			return
+ 		_show_appearance(_appearance_origin)
+ 		return
+ 	if _stage == "appearance":
+@@ -1108,6 +1111,7 @@
+ 	_stage = "sheet"
+ 	_appearance.visible = false
+ 	_attributes.visible = false
++	_sheet.call("set_corruption_available", int(_attributes.get("confirmed_group")) >= 0 and not (_attributes.get("confirmed_values") as Dictionary).is_empty())
+ 	_sheet.visible = true
+ 	_refresh_text()
+ 	_update_progress()
+@@ -1175,7 +1179,7 @@
+ 		_back_button.text = tr("appearance.back")
+ 		_next_button.text = tr("appearance.next")
+ 	elif _stage == "sheet":
+-		_back_button.text = tr("CREATE_SHEET_BACK")
++		_back_button.text = tr("ATTR_BACK" if _sheet.call("corruption_open") else "CREATE_SHEET_BACK")
+ 	elif _stage == "attributes":
+ 		_back_button.text = tr("ATTR_BACK")
+ 	var name_label := find_child("NameLabel", true, false) as Label

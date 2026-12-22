@@ -8,6 +8,21 @@ CREATE_SHEET,Ficha,Character sheet
 CREATE_SHEET_BACK,Volver a Aspecto,Back to Appearance
 CREATE_SHEET_HELP_BACK,Regresa a Aspecto para revisar tus elecciones.,Return to Appearance to review your choices.
 ATTR_OPEN,Características,Attributes
+PC_TITLE,Puntos de Corrupción,Corruption Points
+PC_OPEN,Corrupción,Corruption
+PC_TOTAL,Corrupción · %d PC,Corruption · %d CP
+PC_INFO,La suma de los tres dados fija tu Corrupción inicial. Solo puedes tirar una vez.,The sum of three dice determines your initial Corruption. You can only roll once.
+PC_LEGEND,Ojo del Muro = 1    ·    Emblema de Arkhana = 20,Eye of the Wall = 1    ·    Arkhana emblem = 20
+PC_ROLL,Tirar 3D20,Roll 3D20
+PC_SPEED,Velocidad ×%d,Speed ×%d
+PC_SKIP,Omitir animación,Skip animation
+PC_DETAIL,%d + %d + %d = %d PC,%d + %d + %d = %d CP
+PC_ROLLING,Los dados giran…,Rolling…
+PC_READY,3D20   ·   De 3 a 60 PC,3D20   ·   3 to 60 CP
+PC_LOCK,Confirma primero tus Características.,Confirm your Attributes first.
+PC_ERROR,Tirada inválida. Vuelve a intentarlo.,Invalid roll. Try again.
+PC_HELP_SPEED,Cambia la velocidad de la animación sin modificar el resultado.,Change animation speed without changing the result.
+PC_HELP_SKIP,Muestra inmediatamente el resultado ya obtenido.,Show the already determined result immediately.
 ATTR_HELP_OPEN,Consulta y genera las características iniciales.,Review and generate your initial attributes.
 ATTR_TITLE,Características iniciales,Initial attributes
 ATTR_INTRO,Elige el método antes de generar. Las tiradas se conservan en este borrador.,Choose a method before rolling. The rolls remain in this draft.

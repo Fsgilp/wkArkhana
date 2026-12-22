@@ -1,9 +1,14 @@
 extends Control
 
 signal open_attributes
+signal corruption_changed
+signal corruption_focus_back
+signal corruption_focus_requested(control: Control)
+signal corruption_speed_changed(value: float)
 
 const PREVIEW := preload("res://game/gui/character_creation/modular_preview.gd")
 const EMBLEMS := preload("res://game/gui/character_creation/clan_emblems.gd")
+const CORRUPTION_PANEL := preload("res://game/gui/character_creation/initial_corruption_panel.gd")
 const ARTBOARD := Vector2(1300, 620)
 
 var _appearance: Control
@@ -15,9 +20,11 @@ var _labels: Dictionary = {}
 var _values: Dictionary = {}
 var _hair_row: HBoxContainer
 var _attributes_button: Button
+var _corruption_button: Button
+var _corruption: Control
 
 
-func setup(appearance: Control, button_factory: Callable, help_connector: Callable) -> void:
+func setup(appearance: Control, button_factory: Callable, help_connector: Callable, corruption_record: RefCounted) -> void:
 	_appearance = appearance
 	_font = appearance.get("_font") as Font
 	name = "CharacterSheet"
@@ -29,7 +36,24 @@ func setup(appearance: Control, button_factory: Callable, help_connector: Callab
 	_attributes_button = button_factory.call("SheetAttributes", "ATTR_OPEN")
 	_attributes_button.pressed.connect(func() -> void: open_attributes.emit())
 	help_connector.call(_attributes_button, "ATTR_HELP_OPEN")
-	($SheetArtboard/SheetDetails.get_child(0) as VBoxContainer).add_child(_attributes_button)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	($SheetArtboard/SheetDetails.get_child(0) as VBoxContainer).add_child(actions)
+	actions.add_child(_attributes_button)
+	_attributes_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_corruption_button = button_factory.call("SheetCorruption", "PC_OPEN")
+	_corruption_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_corruption_button.pressed.connect(open_corruption)
+	help_connector.call(_corruption_button, "PC_INFO")
+	actions.add_child(_corruption_button)
+	_corruption = CORRUPTION_PANEL.new()
+	_corruption.visible = false
+	add_child(_corruption)
+	_corruption.call("setup", _font, button_factory, corruption_record, help_connector)
+	_corruption.connect("focus_back_requested", func() -> void: corruption_focus_back.emit())
+	_corruption.connect("focus_requested", func(control: Control) -> void: corruption_focus_requested.emit(control))
+	_corruption.connect("speed_changed", func(value: float) -> void: corruption_speed_changed.emit(value))
+	set_corruption_available(false)
 	resized.connect(_layout)
 	_layout()
 
@@ -163,6 +187,8 @@ func refresh_sheet(character_name: String, difficulty: String) -> bool:
 	_labels["identity"].text = tr("CREATE_IDENTITY").to_upper()
 	_labels["appearance"].text = tr("CREATE_APPEARANCE").to_upper()
 	_attributes_button.text = tr("ATTR_OPEN")
+	_corruption.call("refresh")
+	set_corruption_available(not _corruption_button.disabled)
 	_hair_row.visible = profile["hair_style"] != "bald"
 	return true
 
@@ -173,3 +199,45 @@ func _layout() -> void:
 	var factor := minf(size.x / ARTBOARD.x, size.y / ARTBOARD.y)
 	_board.scale = Vector2.ONE * factor
 	_board.position = (size - ARTBOARD * factor) * 0.5
+
+
+func set_corruption_available(enabled: bool) -> void:
+	_corruption_button.disabled = not enabled
+	var data: Dictionary = _corruption.get("record").snapshot()
+	_corruption_button.text = tr("PC_OPEN") if data.is_empty() else tr("PC_TOTAL") % data["sum"]
+	_corruption_button.tooltip_text = tr("PC_INFO" if enabled else "PC_LOCK")
+
+
+func set_ceremony_speed(value: float) -> void:
+	_corruption.get("tray").speed = value
+	_corruption.call("refresh")
+
+
+func open_corruption() -> void:
+	if _corruption_button.disabled:
+		return
+	_board.hide()
+	_corruption.show()
+	_corruption.call("open")
+	corruption_changed.emit()
+	var roll: Button = _corruption.get("roll")
+	if not roll.disabled:
+		corruption_focus_requested.emit(roll)
+	else:
+		corruption_focus_back.emit()
+
+
+func corruption_open() -> bool:
+	return _corruption.visible
+
+
+func close_corruption() -> bool:
+	if not corruption_open():
+		return false
+	_corruption.get("tray").skip()
+	_corruption.hide()
+	_board.show()
+	set_corruption_available(true)
+	corruption_focus_requested.emit(_corruption_button)
+	corruption_changed.emit()
+	return true

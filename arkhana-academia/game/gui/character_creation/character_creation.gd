@@ -14,6 +14,7 @@ const APPEARANCE_SCRIPT := preload("res://game/gui/character_creation/character_
 const SHEET_SCRIPT := preload("res://game/gui/character_creation/character_sheet.gd")
 const ATTRIBUTES_SCRIPT := preload("res://game/gui/character_creation/character_attributes.gd")
 const MODULAR_STRINGS_PATH := "res://assets/ui/character_creation/data/appearance_modular_strings.csv"
+const CORRUPTION_RULES := preload("res://game/systems/initial_corruption.gd")
 
 var _font: Font
 var _background: TextureRect
@@ -40,6 +41,7 @@ var _questionnaire: Control
 var _appearance: Control
 var _sheet: Control
 var _attributes: Control
+var _corruption_record := CORRUPTION_RULES.new()
 var _appearance_ready := false
 var _appearance_origin := "selector"
 var _questionnaire_state: Dictionary = {}
@@ -199,8 +201,12 @@ func _build_scene() -> void:
 	_sheet.visible = false
 	add_child(_sheet)
 	if _appearance_ready:
-		_sheet.call("setup", _appearance, _make_footer_button, _connect_help)
+		_sheet.call("setup", _appearance, _make_footer_button, _connect_help, _corruption_record)
 		_sheet.connect("open_attributes", _show_attributes)
+		_sheet.connect("corruption_changed", _on_corruption_changed)
+		_sheet.connect("corruption_focus_back", func() -> void: _focus_without_help(_back_button))
+		_sheet.connect("corruption_focus_requested", _focus_without_help)
+		_sheet.connect("corruption_speed_changed", _on_corruption_speed_changed)
 	_attributes = ATTRIBUTES_SCRIPT.new()
 	_attributes.visible = false
 	add_child(_attributes)
@@ -708,7 +714,7 @@ func _show_help_for_owner() -> void:
 	if not is_instance_valid(_help_owner) or not _help_owner.is_visible_in_tree():
 		return
 	var key: String = _help_owner.get_meta("help_key")
-	if _help_owner == _back_button and _stage == "attributes":
+	if _help_owner == _back_button and (_stage == "attributes" or (_stage == "sheet" and _sheet.call("corruption_open"))):
 		key = "ATTR_HELP_BACK"
 	_help_label.text = str(_help_owner.get_meta("help_text")) if _help_owner.has_meta("help_text") else tr(key)
 	if _stage == "clan":
@@ -1039,6 +1045,17 @@ func _on_appearance_changed() -> void:
 		_update_next_state()
 
 
+func _on_corruption_changed() -> void:
+	_hide_help()
+	_refresh_text()
+
+
+func _on_corruption_speed_changed(value: float) -> void:
+	var tray := _attributes.get("_tray") as Node3D
+	if is_instance_valid(tray):
+		tray.set("speed", value)
+
+
 func _update_clan_method() -> void:
 	if is_instance_valid(_direct_button):
 		_direct_button.button_pressed = _clan_method == "direct"
@@ -1053,6 +1070,8 @@ func _on_back_pressed() -> void:
 		_show_sheet()
 		return
 	if _stage == "sheet":
+		if _sheet.call("close_corruption"):
+			return
 		_show_appearance(_appearance_origin)
 		return
 	if _stage == "appearance":
@@ -1108,6 +1127,10 @@ func _show_sheet() -> void:
 	_stage = "sheet"
 	_appearance.visible = false
 	_attributes.visible = false
+	var tray := _attributes.get("_tray") as Node3D
+	if is_instance_valid(tray):
+		_sheet.call("set_ceremony_speed", tray.get("speed"))
+	_sheet.call("set_corruption_available", int(_attributes.get("confirmed_group")) >= 0 and not (_attributes.get("confirmed_values") as Dictionary).is_empty())
 	_sheet.visible = true
 	_refresh_text()
 	_update_progress()
@@ -1175,7 +1198,7 @@ func _refresh_text() -> void:
 		_back_button.text = tr("appearance.back")
 		_next_button.text = tr("appearance.next")
 	elif _stage == "sheet":
-		_back_button.text = tr("CREATE_SHEET_BACK")
+		_back_button.text = tr("ATTR_BACK" if _sheet.call("corruption_open") else "CREATE_SHEET_BACK")
 	elif _stage == "attributes":
 		_back_button.text = tr("ATTR_BACK")
 	var name_label := find_child("NameLabel", true, false) as Label
