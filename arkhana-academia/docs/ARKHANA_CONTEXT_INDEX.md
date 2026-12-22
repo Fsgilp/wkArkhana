@@ -44,6 +44,7 @@ Entrada principal. Leer primero decisiones, GDD y roadmap; después solo módulo
 - [Aspecto V1](integration/character_appearance_v1/COPILOT_ASPECTO_V1.md) y [manifiesto original](integration/character_appearance_v1/appearance_pilot_manifest.json): paquete histórico y recursos conservados; la pantalla fue sustituida por el editor modular.
 - [Editor modular V2](integration/character_appearance_modular_v2/COPILOT_EDITOR_MODULAR_V2.md): única pantalla de Aspecto del flujo normal por decisión del autor; la elección permanece en memoria. Consulta [su validación de entrega](integration/character_appearance_modular_v2/VALIDACION.md) y el estado de pruebas del proyecto.
 - [B02: características iniciales](integration/B02/ARKHANA_B02.md): cuatro métodos de tirada, modificadores de los 14 clanes y criterio provisional de Base mínima 1. Solo las seis características autorizadas; no confundir con dificultad ni con la futura prueba de Actitudes.
+- [B02.1: dados ceremoniales](integration/B02_1/COPILOT.md): presentación D6 de los historiales B02, sin generar resultados propios. El ojo del Muro representa el 1 y el emblema H el 6; el violeta queda limitado a ese símbolo. No se ha implementado D20 ni B03. El paquete de referencia conserva `.gdignore`.
 - [Guía de integración de la biblia](canon/visual_clanes/LEEME_COPILOT.md)
 - [Inventario de referencias de alumnos](canon/visual_clanes/alumnos_referencias.csv) — nombres de archivos, no matrículas confirmadas.
 - [Láminas de referencia de clanes](canon/visual_clanes/referencias/) — consulta, no recursos jugables.

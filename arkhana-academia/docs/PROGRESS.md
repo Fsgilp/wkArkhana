@@ -20,6 +20,19 @@ GDD V3 es la referencia actual; el detalle está en
 
 ## Registro
 
+### 2026-12-22 — B02.1
+
+- Integrada la presentación tridimensional de los dados suministrados en
+  Características: reproduce en orden los historiales B02, muestra el resultado
+  al detenerse y anima solo los dados que se repiten. Velocidad ×1/×2, omisión
+  y regreso a Ficha no modifican ni regeneran tiradas. No se ha implementado B03.
+- Godot 4.7: regresiones D6, motor B02, cuatro modalidades, Ficha, creación,
+  cuestionario y Aspecto PASS. Render OpenGL y capturas ES/EN a 1280×720 y
+  1920×1080 PASS; el sonido sintético inicia la reproducción, pero falta
+  comprobarlo auditivamente. Pendientes aceptación interactiva y pantalla
+  completa real de esta presentación. Persisten los avisos previos de recursos
+  y RID al cerrar los runners.
+
 ### 2026-12-22 — Cursor en desplegables
 
 - Los desplegables de características muestran el puntero del sistema mientras

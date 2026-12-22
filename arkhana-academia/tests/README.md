@@ -102,6 +102,31 @@ y cerrar los desplegables. Con render real también comprueba Escape. El error d
 inválido es deliberado. No se modifica ninguna partida. Las pruebas headless
 no sustituyen la revisión visual ni la interacción real.
 
+## Dados ceremoniales B02.1
+
+```powershell
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/ceremonial_dice_regression.gd
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/character_attributes_regression.gd
+```
+
+La primera comprueba las seis caras, orientaciones, reintentos individuales,
+inmovilidad, velocidad, omisión y validación de historiales. La segunda cubre
+las cuatro modalidades B02, orden de presentación, conservación del borrador,
+regreso durante la animación, localización y geometría. Sus errores de
+proveedor e historial inválidos son deliberados.
+
+Para comprobar el render real y guardar capturas fuera del proyecto Godot:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "..\artifacts\B02_1" | Out-Null
+$env:ARKHANA_CAPTURE_DIR = (Resolve-Path "..\artifacts\B02_1").Path
+& ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --rendering-method gl_compatibility --path . --script res://tests/ceremonial_dice_render_regression.gd
+```
+
+Comprueba caras renderizadas, límites de los rebotes, resultado e inicio del
+sonido y crea capturas ES/EN a 1280×720 y 1920×1080. No sustituye una escucha
+real ni la revisión interactiva o en pantalla completa.
+
 ## Regresión del cuestionario de afinidad
 
 ```powershell

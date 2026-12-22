@@ -116,10 +116,55 @@ func _run() -> void:
 			switch.button_pressed = repeat
 			(attrs.find_child("AttributeGenerate", true, false) as Button).pressed.emit()
 			_check(switch.disabled and switch.button_pressed == repeat, "The locked switch retains its visible on/off state")
-			var focused_name := "AttributeGroup0" if triple else "AttributeDice_FUE"
-			_check(root.gui_get_focus_owner() == attrs.find_child(focused_name, true, false), "Focus moves to an available control after rolling")
 			var groups: Array = attrs.get("groups").duplicate(true)
 			var count := calls
+			var ceremony := attrs.find_child("CeremonialDiceArtboard", true, false) as Control
+			var tray := attrs.find_child("CeremonialD6", true, false)
+			_check(ceremony.visible and tray.active and attrs.get("_roll_index") == 0, "Generation starts the first recorded ceremonial roll")
+			var expected_queue := []
+			for group in groups:
+				expected_queue.append_array(group)
+			_check(attrs.get("_roll_queue") == expected_queue, "The presentation receives every original roll in order")
+			for locale in ["es", "en"]:
+				root.get_node("GameLocale").set_locale(locale)
+				for viewport_size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+					root.size = viewport_size
+					root.content_scale_size = viewport_size
+					for frame in 3:
+						await process_frame
+					_check(attrs.get_global_rect().encloses(ceremony.get_global_rect()), "Ceremony fits the available area")
+					for node_name in ["CeremonialDiceTitle", "CeremonialDiceProgress", "CeremonialDiceViewportContainer", "CeremonialDiceLegend", "CeremonialDiceSpeed", "CeremonialDiceSkip"]:
+						var control := attrs.find_child(node_name, true, false) as Control
+						_check(ceremony.get_global_rect().encloses(control.get_global_rect()), "Ceremony control fits: %s %s %s" % [node_name, locale, viewport_size])
+				_check((attrs.find_child("CeremonialDiceSkip", true, false) as Button).text == attrs.tr("ATTR_CEREMONY_SKIP"), "Ceremony updates language during animation")
+			(attrs.find_child("CeremonialDiceSpeed", true, false) as Button).pressed.emit()
+			_check(tray.speed == 2.0 and attrs.get("groups") == groups and calls == count, "Speed changes presentation only")
+			(attrs.find_child("CeremonialDiceSpeed", true, false) as Button).pressed.emit()
+			_check(tray.speed == 1.0, "Speed returns to normal")
+			if not triple and not repeat:
+				tray.set_process(false)
+				for i in expected_queue.size():
+					tray._process(1.81)
+				tray.set_process(true)
+			elif triple:
+				creation.call("_on_back_pressed")
+				_check(creation.get("_stage") == "sheet" and not ceremony.visible and not tray.active, "Leaving during presentation completes it safely")
+				(sheet.find_child("SheetAttributes", true, false) as Button).pressed.emit()
+			else:
+				(attrs.find_child("CeremonialDiceSkip", true, false) as Button).pressed.emit()
+			_check(not ceremony.visible and attrs.get("_roll_index") == expected_queue.size() and attrs.get("groups") == groups and calls == count, "Skipping completes all recorded rolls without generating new dice")
+			if not triple and not repeat:
+				var invalid: Array = groups.duplicate(true)
+				invalid[0][0]["sum"] = 42
+				attrs.set("groups", invalid)
+				attrs.call("_start_presentation")
+				_check(attrs.get("groups") == invalid and not ceremony.visible and not (attrs.find_child("AttributeStatus", true, false) as Label).text.is_empty() and (attrs.find_child("AttributeConfirm", true, false) as Button).disabled, "Invalid history preserves the draft and reports an error")
+				attrs.set("groups", groups)
+				attrs.set("_presentation_failed", false)
+				attrs.call("refresh")
+			await process_frame
+			var focused_name := "AttributeGroup0" if triple else "AttributeDice_FUE"
+			_check(root.gui_get_focus_owner() == attrs.find_child(focused_name, true, false), "Focus moves to an available control after rolling")
 			_check(groups.size() == (3 if triple else 1) and calls >= (54 if triple else 18), "Selected method generates the correct group count")
 			_check(not repeat or groups[0][0]["dice"][0] == [1, 2], "Rerolls preserve individual history")
 			attrs.call("_generate_rolls")

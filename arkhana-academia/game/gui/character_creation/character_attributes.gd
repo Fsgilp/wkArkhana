@@ -7,6 +7,7 @@ signal popup_opened
 signal popup_closed
 
 const RULES := preload("res://game/systems/attribute_generation.gd")
+const CEREMONIAL_D6 := preload("res://game/gui/ceremonial_dice/ceremonial.gd")
 const SWITCH_OFF := preload("res://assets/ui/character_creation/attribute_switch_off.svg")
 const SWITCH_ON := preload("res://assets/ui/character_creation/attribute_switch_on.svg")
 const RADIO_OFF := preload("res://assets/ui/character_creation/attribute_radio_off.svg")
@@ -40,6 +41,16 @@ var _rows: Array[Dictionary] = []
 var _labels: Dictionary = {}
 var _status: Label
 var _failed := false
+var _presentation_failed := false
+var _ceremony: PanelContainer
+var _ceremony_labels: Dictionary = {}
+var _ceremony_speed: Button
+var _ceremony_skip: Button
+var _tray: Node3D
+var _roll_queue: Array = []
+var _roll_index := 0
+var _displayed_sum := -1
+var _skipping := false
 
 
 func setup(font: Font, catalog: Dictionary, button_factory: Callable, help_connector: Callable) -> bool:
@@ -78,6 +89,8 @@ func _roll_die() -> int:
 
 
 func initial_focus() -> Control:
+	if _ceremony.visible:
+		return _ceremony_skip
 	if groups.is_empty():
 		return _method
 	if three_series and selected_group < 0:
@@ -188,6 +201,191 @@ func _build() -> void:
 	_confirm.pressed.connect(_confirm_values)
 	_help.call(_confirm, "ATTR_HELP_CONFIRM")
 	content.add_child(_confirm)
+	_build_ceremony()
+
+
+func _build_ceremony() -> void:
+	_ceremony = PanelContainer.new()
+	_ceremony.name = "CeremonialDiceArtboard"
+	_ceremony.size = ARTBOARD
+	_ceremony.visible = false
+	_ceremony.add_theme_stylebox_override("panel", _board.get_theme_stylebox("panel"))
+	add_child(_ceremony)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 6)
+	_ceremony.add_child(content)
+	_ceremony_labels["title"] = _label("CeremonialDiceTitle", 33, 0)
+	content.add_child(_ceremony_labels["title"])
+	_ceremony_labels["progress"] = _label("CeremonialDiceProgress", 26, 0)
+	content.add_child(_ceremony_labels["progress"])
+	var container := SubViewportContainer.new()
+	container.name = "CeremonialDiceViewportContainer"
+	container.custom_minimum_size = Vector2(0, 330)
+	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	container.stretch = true
+	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	content.add_child(container)
+	var viewport := SubViewport.new()
+	viewport.name = "CeremonialDiceViewport"
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	viewport.msaa_3d = Viewport.MSAA_4X
+	container.add_child(viewport)
+	var world := Node3D.new()
+	viewport.add_child(world)
+	var environment := WorldEnvironment.new()
+	environment.environment = Environment.new()
+	environment.environment.background_mode = Environment.BG_COLOR
+	environment.environment.background_color = Color("#101e34")
+	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	environment.environment.ambient_light_color = Color("#8194b2")
+	environment.environment.ambient_light_energy = 0.5
+	world.add_child(environment)
+	var camera := Camera3D.new()
+	world.add_child(camera)
+	camera.position = Vector3(0, 10, 5.3)
+	camera.look_at(Vector3(0, 0.8, 0))
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 4.5
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-65, -25, 0)
+	light.shadow_enabled = true
+	light.light_energy = 1.38
+	world.add_child(light)
+	var fill := DirectionalLight3D.new()
+	fill.rotation_degrees = Vector3(-25, 125, 0)
+	fill.light_energy = 0.55
+	world.add_child(fill)
+	var desk := MeshInstance3D.new()
+	desk.mesh = PlaneMesh.new()
+	desk.scale = Vector3.ONE * 24
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color("#0c182d")
+	desk.material_override = material
+	world.add_child(desk)
+	_tray = CEREMONIAL_D6.new()
+	_tray.name = "CeremonialD6"
+	world.add_child(_tray)
+	_tray.finished.connect(_on_roll_finished)
+	_tray.settled.connect(_on_roll_settled)
+	_ceremony_labels["legend"] = _label("CeremonialDiceLegend", 24, 0)
+	content.add_child(_ceremony_labels["legend"])
+	var controls := HBoxContainer.new()
+	controls.add_theme_constant_override("separation", 14)
+	content.add_child(controls)
+	_ceremony_speed = _button("CeremonialDiceSpeed", "ATTR_CEREMONY_SPEED")
+	_ceremony_speed.pressed.connect(_toggle_ceremony_speed)
+	_help.call(_ceremony_speed, "ATTR_HELP_CEREMONY_SPEED")
+	controls.add_child(_ceremony_speed)
+	_ceremony_skip = _button("CeremonialDiceSkip", "ATTR_CEREMONY_SKIP")
+	_accent_button(_ceremony_skip)
+	_ceremony_skip.pressed.connect(end_presentation)
+	_help.call(_ceremony_skip, "ATTR_HELP_CEREMONY_SKIP")
+	controls.add_child(_ceremony_skip)
+
+
+func _valid_ceremony_history() -> bool:
+	if groups.size() != (3 if three_series else 1):
+		return false
+	for group in groups:
+		if not group is Array or group.size() != 6:
+			return false
+		for roll in group:
+			if not roll is Dictionary or not CEREMONIAL_D6.valid_roll(roll):
+				return false
+			for history in roll["dice"]:
+				if (repeat_ones and history.back() == 1) or (not repeat_ones and history.size() != 1):
+					return false
+	return true
+
+
+func _start_presentation() -> void:
+	_presentation_failed = false
+	if not _valid_ceremony_history():
+		_presentation_error("Invalid dice history.")
+		return
+	_roll_queue.clear()
+	for group in groups:
+		_roll_queue.append_array(group)
+	_roll_index = 0
+	refresh()
+	_board.visible = false
+	_ceremony.visible = true
+	_play_next_roll()
+	if _ceremony.visible:
+		focus_requested.emit(_ceremony_skip)
+
+
+func _play_next_roll() -> void:
+	if _roll_index >= _roll_queue.size():
+		_finish_presentation()
+		return
+	_displayed_sum = -1
+	_refresh_ceremony_text()
+	if not _tray.play_roll(_roll_queue[_roll_index]):
+		_presentation_error("Could not present the recorded dice history.")
+
+
+func _on_roll_finished(total: int) -> void:
+	if _roll_index >= _roll_queue.size() or total != _roll_queue[_roll_index]["sum"]:
+		_presentation_error("The displayed dice do not match the recorded sum.")
+		return
+	_roll_index += 1
+	if not _skipping:
+		_play_next_roll()
+
+
+func _on_roll_settled(total: int) -> void:
+	_displayed_sum = total
+	_refresh_ceremony_text()
+
+
+func end_presentation() -> void:
+	if not _ceremony.visible:
+		return
+	_skipping = true
+	_tray.skip()
+	while _ceremony.visible and _roll_index < _roll_queue.size():
+		if not _tray.play_roll(_roll_queue[_roll_index]):
+			_presentation_error("Could not skip the recorded dice history.")
+			break
+		_tray.skip()
+	_skipping = false
+	if _ceremony.visible:
+		_finish_presentation()
+
+
+func _finish_presentation() -> void:
+	_ceremony.visible = false
+	_board.visible = true
+	refresh()
+	focus_requested.emit(initial_focus())
+
+
+func _presentation_error(message: String) -> void:
+	push_error(message)
+	_presentation_failed = true
+	_ceremony.visible = false
+	_board.visible = true
+	refresh()
+
+
+func _toggle_ceremony_speed() -> void:
+	_tray.speed = 2.0 if _tray.speed == 1.0 else 1.0
+	_refresh_ceremony_text()
+
+
+func _refresh_ceremony_text() -> void:
+	_ceremony_labels["title"].text = tr("ATTR_CEREMONY_TITLE").to_upper()
+	var progress := [int(_roll_index / 6) + 1, _roll_index % 6 + 1]
+	if _displayed_sum >= 0:
+		progress.append(_displayed_sum)
+		_ceremony_labels["progress"].text = tr("ATTR_CEREMONY_RESULT") % progress
+	else:
+		_ceremony_labels["progress"].text = tr("ATTR_CEREMONY_PROGRESS") % progress
+	_ceremony_labels["legend"].text = tr("ATTR_CEREMONY_LEGEND")
+	_ceremony_speed.text = tr("ATTR_CEREMONY_SPEED") % int(_tray.speed)
+	_ceremony_skip.text = tr("ATTR_CEREMONY_SKIP")
 
 
 func _button(node_name: String, key: String) -> Button:
@@ -310,8 +508,7 @@ func _generate_rolls() -> void:
 	if not three_series:
 		selected_group = 0
 		assignment = [0, 1, 2, 3, 4, 5]
-	refresh()
-	focus_requested.emit(initial_focus())
+	_start_presentation()
 
 
 func _select_group(index: int) -> void:
@@ -365,8 +562,20 @@ func refresh() -> void:
 	_generate.text = tr("ATTR_GENERATE")
 	_generate.visible = groups.is_empty()
 	_status.text = tr("ATTR_ERROR") if _failed else ""
-	if not groups.is_empty():
+	if _presentation_failed:
+		_status.text = tr("ATTR_CEREMONY_ERROR")
+	elif not groups.is_empty():
 		_status.text = tr("ATTR_CONFIRMED") if confirmed_group == selected_group and confirmed_group >= 0 and confirmed_assignment == assignment else tr("ATTR_PENDING")
+	_refresh_ceremony_text()
+	if _presentation_failed:
+		for button in _group_buttons:
+			button.visible = false
+		for option in _assignment_buttons:
+			option.disabled = true
+		for button in _dice_buttons:
+			button.disabled = true
+		_confirm.disabled = true
+		return
 	for i in 3:
 		var button := _group_buttons[i]
 		button.visible = groups.size() == 3
@@ -428,3 +637,5 @@ func _layout() -> void:
 	var factor := minf(size.x / ARTBOARD.x, size.y / ARTBOARD.y)
 	_board.scale = Vector2.ONE * factor
 	_board.position = (size - ARTBOARD * factor) * 0.5
+	_ceremony.scale = _board.scale
+	_ceremony.position = _board.position

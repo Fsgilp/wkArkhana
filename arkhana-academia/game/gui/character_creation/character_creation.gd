@@ -1049,6 +1049,7 @@ func _update_clan_method() -> void:
 func _on_back_pressed() -> void:
 	_hide_help()
 	if _stage == "attributes":
+		_attributes.call("end_presentation")
 		_show_sheet()
 		return
 	if _stage == "sheet":

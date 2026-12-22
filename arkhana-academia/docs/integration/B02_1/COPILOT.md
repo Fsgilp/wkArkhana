@@ -1,0 +1,8 @@
+# B02.1 · D6 ceremonial · Prototipo
+Descomprime el paquete fuera del proyecto para probarlo. Abre PREVIA.html en el navegador para ver las caras frontales. Importa demo/project.godot por separado y pulsa F5 para ver los resultados en las caras superiores. Ejemplo reproduce 1,6,3 y repite solo el primero para dar 5,6,3. El botón de velocidad alterna entre normal y doble.
+
+Para integrar, copiar docs/integration/B02_1 completo bajo la raíz del proyecto conservando .gdignore. Copilot debe usar estas instrucciones solo cuando B02 funcione y el autor encargue la integración.
+
+Copia solo demo/dice a una ruta de ejecución y adapta la escena anfitriona en un SubViewport con mundo propio, cámara y luces. No copies el segundo project.godot ni dupliques el generador. Consume el historial de B02 con play_roll(roll) por cada suma, en orden. Conecta finished una sola vez. Omitir usa skip() sin cambiar el valor ni conceder otra tirada. En producción no ofrecer lanzamientos libres. Si el historial es inválido, conservar el borrador y avisar. Mantener ES/EN, accesibilidad y preferencias. La cara 1 es solo el ojo violeta, la 6 solo el emblema H. Los símbolos son cosméticos. No añadir consecuencias a las tiradas. Fuente de inspiración https://app.notion.com/p/b0e828ce921445fe8dfa27b56ee8aa35
+
+Prueba con godot --headless --script check.gd desde demo tras importar. Verifica además manualmente caras superiores, repetición, velocidad, sonido y omitir en Godot 4.7. Esta primera entrega incluye cubos 3D programáticos, animación de rebotes dirigida por resultados y sonido sintético. Mesa simplificada. Quedan fuera las colisiones físicas libres, otros poliedros, colecciones y personalización avanzada.

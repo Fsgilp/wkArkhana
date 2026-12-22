@@ -131,6 +131,15 @@ sea canon.
   opciones del desplegable tienen estados visuales diferenciados.
   Los desplegables nativos usan temporalmente el puntero del sistema y restauran
   el cursor anterior al cerrarse o salir de la creación.
+- B02.1 presenta cada suma B02 con los D6 y seis SVG suministrados en un
+  `SubViewport` con mundo propio. La única fuente de resultados sigue siendo
+  el motor B02; no hay lanzamiento libre. El ojo morado del Muro es la cara 1,
+  la H la 6 y las caras 2–5 llevan números dorados. Los símbolos son cosméticos.
+  Los reintentos afectan visualmente solo al dado correspondiente. Velocidad
+  ×1/×2, omisión y regreso a Ficha conservan el borrador; un historial inválido
+  se conserva y se comunica, sin habilitar su confirmación. El componente de
+  presentación tiene un contrato independiente del generador; D20 no está
+  implementado. Los textos y ayudas son editables en ES/EN.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
@@ -167,6 +176,7 @@ sea canon.
 | Editor modular V2 | PASS parcial | Pantalla predeterminada sin flag; regresión funcional headless y muestras GPU de ojos, tez, puntas de cabello, rapado, moldura y camisa: PASS. Siguen pendientes revisión interactiva de las combinaciones, pantalla completa, móvil vertical y exportación. |
 | Ficha inicial B01 | PASS parcial | `tests/character_sheet_regression.gd`: ambas rutas, cambios y retorno, ambos modelos, calvo, punk, tonos, nombre largo, ES/EN, foco y ausencia de cambios en partidas. Capturas GPU aisladas a 1280×720 y 1920×1080; pantalla completa real a 1920×1080 para un perfil. Aceptación visual interactiva pendiente. |
 | Características B02 | PASS parcial | `tests/test_attributes.gd`: 215 comprobaciones del motor suministrado, incluidos los ajustes de los 14 clanes. `tests/character_attributes_regression.gd`: cuatro modalidades, rutas directa/cuestionario, asignación, error de dado deliberado, cambios de clan, idioma, geometría y ausencia de partidas. Capturas GPU ES/EN a 1280×720 y 1920×1080 y pantalla completa real para un perfil; aceptación interactiva pendiente. |
+| Dados ceremoniales B02.1 | PASS parcial | `tests/ceremonial_dice_regression.gd`: seis orientaciones y recursos, historial inválido, reintentos, inmovilidad, velocidad y omisión. La regresión B02 comprueba las cuatro modalidades, orden, resultado, idioma, encaje, navegación y borrador; errores deliberados de proveedor e historial. `tests/ceremonial_dice_render_regression.gd`: OpenGL, caras, encaje durante rebotes, inicio de audio y capturas ES/EN a 1280×720 y 1920×1080. También pasan con GPU las regresiones de características y muestras de Aspecto. Pendientes audición, aceptación interactiva, pantalla completa real y exportación. |
 | Cuestionario de afinidad | PASS headless | `tests/clan_questionnaire_regression.gd`: validación del banco, 3.000 intentos deterministas, empates y 14 posibles líderes, entradas inválidas, borrador, recreación del control, ES/EN y geometría de preguntas a 1280×720 y 1920×1080. Los errores de validación son casos deliberados. Los dos tests Node facilitados también pasan; no hay revisión visual interactiva ni pantalla completa real. |
 | Vistas de clan | PASS parcial | Capturas renderizadas aisladas de Irio a ambas resoluciones y montaje de 28 recortes; interacción manual en Godot NOT RUN. Las imágenes son conceptos estáticos con equipo ilustrativo. |
 | Uniformes Aldaleon/Portos | PASS parcial | Cuatro PNG originales cotejados e inspeccionados en capturas renderizadas a 1280×720 y 1920×1080; interacción visual manual y aceptación del autor NOT RUN. |

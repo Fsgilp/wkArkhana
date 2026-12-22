@@ -43,6 +43,15 @@ ATTR_HELP_GROUP,Elige una serie completa. No se mezclan resultados de distintas 
 ATTR_HELP_ASSIGN,Elige una posición de la serie. Las posiciones ocupadas intercambian sus valores.,Choose a position in the set. Used positions swap their values.
 ATTR_HELP_DICE,Desglose de los dados y sus reintentos.,Breakdown of dice and rerolls.
 ATTR_TRACE,Dados y reintentos,Dice and rerolls
+ATTR_CEREMONY_TITLE,Dados ceremoniales,Ceremonial dice
+ATTR_CEREMONY_PROGRESS,Serie %d · Tirada %d de 6,Set %d · Roll %d of 6
+ATTR_CEREMONY_RESULT,Serie %d · Tirada %d de 6 · Resultado: %d,Set %d · Roll %d of 6 · Result: %d
+ATTR_CEREMONY_LEGEND,Ojo del Muro = 1 · Emblema de Arkhana = 6,Eye of the Wall = 1 · Arkhana emblem = 6
+ATTR_CEREMONY_SPEED,Velocidad ×%d,Speed ×%d
+ATTR_CEREMONY_SKIP,Omitir animaciones,Skip animations
+ATTR_HELP_CEREMONY_SPEED,Alterna la velocidad de la presentación sin modificar las tiradas.,Change presentation speed without changing the rolls.
+ATTR_HELP_CEREMONY_SKIP,Muestra todos los resultados ya generados sin volver a tirar.,Show all previously generated results without rolling again.
+ATTR_CEREMONY_ERROR,Animación no disponible. Tiradas conservadas.,Animation unavailable. Rolls retained.
 ATTR_HELP_CONFIRM,Confirma cuando las seis características tengan una tirada asignada.,Confirm once all six attributes have an assigned roll.
 ATTR_HELP_ROLL,Suma de tres dados de seis caras asignada a la característica.,Sum of three six-sided dice assigned to the attribute.
 ATTR_HELP_CLAN,Ajuste inicial de la característica según el clan confirmado.,Initial attribute adjustment for the confirmed clan.
