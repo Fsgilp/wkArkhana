@@ -20,6 +20,25 @@ GDD V3 es la referencia actual; el detalle está en
 
 ## Registro
 
+### 2026-12-22 — Cursor en desplegables
+
+- Los desplegables de características muestran el puntero del sistema mientras
+  están abiertos, sin duplicar el cursor de Popochiu. Al cerrarlos o salir de
+  creación se recupera el estado anterior del cursor.
+- Regresiones de características, Ficha, creación, cuestionario y Aspecto:
+  PASS en Godot 4.7. Apertura y cierre del desplegable comprobados también con
+  render real, incluido Escape; pendiente revisión interactiva del autor.
+
+### 2026-12-22 — Legibilidad de características
+
+- Mejorada la nitidez de la fuente de B02 y de sus desplegables. Los botones
+  distinguen acciones, foco y serie seleccionada; el interruptor y los
+  indicadores de selección muestran estados diferenciados. Al abrir un
+  desplegable se oculta la ayuda para no superponerla.
+- Regresiones de características, Ficha, creación, cuestionario y Aspecto:
+  PASS en Godot 4.7. Capturas GPU ES/EN a 1280×720 y 1920×1080 y contenido
+  del desplegable revisados; pendiente aceptación interactiva del autor.
+
 ### 2026-12-22 — B02
 
 - Integrado el motor suministrado para las cuatro combinaciones de series y

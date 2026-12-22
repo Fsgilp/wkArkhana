@@ -78,10 +78,46 @@ func _run() -> void:
 				_check(attrs.get("groups").is_empty() and attrs.get("confirmed_values").is_empty() and not (attrs.find_child("AttributeStatus", true, false) as Label).text.is_empty(), "A faulty die reports an error without retaining partial rolls")
 				attrs.set("_die_provider", _die)
 			var method := attrs.find_child("AttributeMethod", true, false) as OptionButton
+			var popup := method.get_popup()
+			var switch := attrs.find_child("AttributeRepeatOnes", true, false) as CheckButton
+			var cursor := root.get_node("Cursor") as CanvasLayer
+			var original_mouse_mode := Input.get_mouse_mode()
+			var original_cursor_visible := cursor.visible
+			method.show_popup()
+			await process_frame
+			_check(popup.visible and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE and not cursor.visible, "Opening a native dropdown makes the system cursor visible without a duplicate")
+			popup.hide()
+			await process_frame
+			_check(Input.get_mouse_mode() == original_mouse_mode and cursor.visible == original_cursor_visible, "Closing a dropdown restores the previous cursor")
+			if DisplayServer.get_name() != "headless":
+				method.show_popup()
+				await process_frame
+				var escape := InputEventKey.new()
+				escape.keycode = KEY_ESCAPE
+				escape.pressed = true
+				Input.parse_input_event(escape)
+				await process_frame
+				_check(not popup.visible and Input.get_mouse_mode() == original_mouse_mode and cursor.visible == original_cursor_visible, "Escape closes the dropdown and restores the cursor")
+				escape.pressed = false
+				Input.parse_input_event(escape)
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			cursor.visible = false
+			method.show_popup()
+			await process_frame
+			popup.hide()
+			await process_frame
+			_check(Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE and not cursor.visible, "Dropdown preserves a previously visible system cursor and hidden game cursor")
+			Input.set_mouse_mode(original_mouse_mode)
+			cursor.visible = original_cursor_visible
+			_check(popup.get_theme_font("font") == method.get_theme_font("font") and popup.get_theme_font_size("font_size") >= method.get_theme_font_size("font_size"), "Dropdown uses a readable matching font")
+			_check(popup.get_theme_icon("radio_checked") != popup.get_theme_icon("radio_unchecked") and switch.get_theme_icon("checked") != switch.get_theme_icon("unchecked"), "Dropdown and switch have distinct selection indicators")
 			method.select(1 if triple else 0)
 			method.item_selected.emit(1 if triple else 0)
-			(attrs.find_child("AttributeRepeatOnes", true, false) as CheckButton).button_pressed = repeat
+			switch.button_pressed = repeat
 			(attrs.find_child("AttributeGenerate", true, false) as Button).pressed.emit()
+			_check(switch.disabled and switch.button_pressed == repeat, "The locked switch retains its visible on/off state")
+			var focused_name := "AttributeGroup0" if triple else "AttributeDice_FUE"
+			_check(root.gui_get_focus_owner() == attrs.find_child(focused_name, true, false), "Focus moves to an available control after rolling")
 			var groups: Array = attrs.get("groups").duplicate(true)
 			var count := calls
 			_check(groups.size() == (3 if triple else 1) and calls >= (54 if triple else 18), "Selected method generates the correct group count")
@@ -92,8 +128,17 @@ func _run() -> void:
 			if triple:
 				_check((attrs.find_child("AttributeConfirm", true, false) as Button).disabled, "Incomplete assignment cannot be confirmed")
 				(attrs.find_child("AttributeGroup1", true, false) as Button).pressed.emit()
+				var group1 := attrs.find_child("AttributeGroup1", true, false) as Button
+				var group2 := attrs.find_child("AttributeGroup2", true, false) as Button
+				_check(group1.button_pressed and not group2.button_pressed, "Selected series has its persistent selected state")
+				group2.pressed.emit()
+				_check(group2.button_pressed and not group1.button_pressed, "Changing series moves the selected state")
+				group1.pressed.emit()
 				for i in 2:
 					(attrs.find_child("AttributeAssignment_" + RULES.STATS[i], true, false) as OptionButton).item_selected.emit(i + 1)
+				group1.set_pressed_no_signal(false)
+				group1.pressed.emit()
+				_check(group1.button_pressed and attrs.get("assignment") == [0, 1, -1, -1, -1, -1], "Reselecting a series keeps its highlight and assignment")
 				creation.call("_on_back_pressed")
 				(sheet.find_child("SheetAttributes", true, false) as Button).pressed.emit()
 				_check(attrs.get("assignment") == [0, 1, -1, -1, -1, -1] and attrs.get("confirmed_values").is_empty() and calls == count, "An incomplete assignment remains a draft across navigation")
@@ -110,6 +155,9 @@ func _run() -> void:
 				await create_timer(0.3).timeout
 				var help := creation.find_child("ContextHelp", true, false) as Control
 				_check(help.visible and (help.find_child("ContextHelpText", true, false) as RichTextLabel).text == trace, "Clicking dice opens the recorded history")
+				popup.about_to_popup.emit()
+				_check(not help.visible, "Opening a dropdown hides overlapping contextual help")
+				popup.popup_hide.emit()
 			for locale in ["es", "en"]:
 				root.get_node("GameLocale").set_locale(locale)
 				for viewport_size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
@@ -149,7 +197,13 @@ func _run() -> void:
 			(sheet.find_child("SheetAttributes", true, false) as Button).pressed.emit()
 			_check(attrs.get("confirmed_values") == RULES.calculate(groups, 1 if triple else 0, assigned, other) and attrs.get("groups") == groups and calls == count, "Changing clan recalculates without rolling")
 			_check(current_scene == layer and _saves() == saves, "No game or save is created")
+			if triple:
+				var assignment_option := attrs.find_child("AttributeAssignment_FUE", true, false) as OptionButton
+				assignment_option.show_popup()
+				await process_frame
+				_check(assignment_option.get_popup().visible and Input.get_mouse_mode() == Input.MOUSE_MODE_VISIBLE and not cursor.visible, "Assignment dropdown also exposes the system cursor")
 			layer.queue_free()
 			await process_frame
+			_check(Input.get_mouse_mode() == original_mouse_mode and cursor.visible == original_cursor_visible, "Leaving creation restores the cursor even with a popup open")
 	print("CHARACTER_ATTRIBUTES_REGRESSION=" + ("PASS" if failures == 0 else "FAIL (%d)" % failures))
 	quit(0 if failures == 0 else 1)

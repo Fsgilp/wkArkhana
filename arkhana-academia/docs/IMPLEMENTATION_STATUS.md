@@ -127,6 +127,10 @@ sea canon.
   método, asignación y confirmación en memoria; aplica los ajustes de clan y
   recalcula al cambiarlo. No genera partidas ni aplica otras reglas. La
   asignación por índice distingue resultados iguales y no mezcla series.
+  La interfaz usa una fuente escalable propia; serie, foco, interruptor y
+  opciones del desplegable tienen estados visuales diferenciados.
+  Los desplegables nativos usan temporalmente el puntero del sistema y restauran
+  el cursor anterior al cerrarse o salir de la creación.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,

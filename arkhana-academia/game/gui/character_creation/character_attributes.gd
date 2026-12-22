@@ -2,8 +2,15 @@ extends Control
 
 signal confirmed
 signal help_requested(control: Control)
+signal focus_requested(control: Control)
+signal popup_opened
+signal popup_closed
 
 const RULES := preload("res://game/systems/attribute_generation.gd")
+const SWITCH_OFF := preload("res://assets/ui/character_creation/attribute_switch_off.svg")
+const SWITCH_ON := preload("res://assets/ui/character_creation/attribute_switch_on.svg")
+const RADIO_OFF := preload("res://assets/ui/character_creation/attribute_radio_off.svg")
+const RADIO_ON := preload("res://assets/ui/character_creation/attribute_radio_on.svg")
 const ARTBOARD := Vector2(1300, 620)
 const STAT_KEYS := ["FUE", "AGI", "CON", "INT", "ITC", "PRE"]
 
@@ -43,7 +50,13 @@ func setup(font: Font, catalog: Dictionary, button_factory: Callable, help_conne
 		if not clan is Dictionary or not RULES.MODS.has(clan.get("id")):
 			push_error("Attribute rules do not match clan ID: " + str(clan))
 			return false
-	_font = font
+	if not font is FontFile:
+		push_error("Character attributes require a scalable font file.")
+		return false
+	var scaled_font := font.duplicate(true) as FontFile
+	scaled_font.multichannel_signed_distance_field = true
+	scaled_font.msdf_size = 64
+	_font = scaled_font
 	_help = help_connector
 	_button_factory = button_factory
 	_rng.randomize()
@@ -107,10 +120,16 @@ func _build() -> void:
 	_repeat.add_theme_font_size_override("font_size", 26)
 	_repeat.add_theme_color_override("font_color", Color("#f4ead4"))
 	_repeat.add_theme_color_override("font_disabled_color", Color("#c8bda8"))
+	for icon in ["checked", "checked_disabled", "checked_mirrored", "checked_disabled_mirrored"]:
+		_repeat.add_theme_icon_override(icon, SWITCH_ON)
+	for icon in ["unchecked", "unchecked_disabled", "unchecked_mirrored", "unchecked_disabled_mirrored"]:
+		_repeat.add_theme_icon_override(icon, SWITCH_OFF)
+	_repeat.add_theme_constant_override("h_separation", 8)
 	_repeat.toggled.connect(func(value: bool) -> void: repeat_ones = value)
 	_help.call(_repeat, "ATTR_HELP_REPEAT")
 	controls.add_child(_repeat)
 	_generate = _button("AttributeGenerate", "ATTR_GENERATE")
+	_accent_button(_generate)
 	_generate.pressed.connect(_generate_rolls)
 	_help.call(_generate, "ATTR_HELP_GENERATE")
 	controls.add_child(_generate)
@@ -124,6 +143,7 @@ func _build() -> void:
 	content.add_child(group_line)
 	for i in 3:
 		var button := _button("AttributeGroup%d" % i, "ATTR_GROUP")
+		button.toggle_mode = true
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.pressed.connect(_select_group.bind(i))
 		_help.call(button, "ATTR_HELP_GROUP")
@@ -164,6 +184,7 @@ func _build() -> void:
 			values.append(value)
 		_rows.append({"name": stat, "values": values})
 	_confirm = _button("AttributeConfirm", "ATTR_CONFIRM")
+	_accent_button(_confirm)
 	_confirm.pressed.connect(_confirm_values)
 	_help.call(_confirm, "ATTR_HELP_CONFIRM")
 	content.add_child(_confirm)
@@ -172,8 +193,47 @@ func _build() -> void:
 func _button(node_name: String, key: String) -> Button:
 	var button: Button = _button_factory.call(node_name, key)
 	button.custom_minimum_size.y = 40
+	button.add_theme_font_override("font", _font)
 	button.add_theme_font_size_override("font_size", 26)
+	button.add_theme_color_override("font_color", Color("#f4ead4"))
+	button.add_theme_color_override("font_hover_color", Color("#fff4d8"))
+	button.add_theme_color_override("font_pressed_color", Color("#fff4d8"))
+	button.add_theme_color_override("font_disabled_color", Color("#a99e88"))
+	var normal := _button_style(Color("#152b39"), Color("#bca379"))
+	var hover := _button_style(Color("#294657"), Color("#f1d49a"))
+	var selected := _button_style(Color("#66502d"), Color("#f5d894"))
+	selected.set_border_width_all(2)
+	var disabled := _button_style(Color("#101e29"), Color("#665d4b"))
+	var focus := StyleBoxFlat.new()
+	focus.draw_center = false
+	focus.border_color = Color("#fff0bf")
+	focus.set_border_width_all(2)
+	focus.set_corner_radius_all(4)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", selected)
+	button.add_theme_stylebox_override("hover_pressed", selected)
+	button.add_theme_stylebox_override("disabled", disabled)
+	button.add_theme_stylebox_override("focus", focus)
 	return button
+
+
+func _button_style(background: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = background
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 14
+	style.content_margin_right = 14
+	style.content_margin_top = 7
+	style.content_margin_bottom = 7
+	return style
+
+
+func _accent_button(button: Button) -> void:
+	button.add_theme_stylebox_override("normal", _button_style(Color("#604a29"), Color("#e6c482")))
+	button.add_theme_stylebox_override("hover", _button_style(Color("#806638"), Color("#ffe4a3")))
 
 
 func _option(node_name: String, width: float) -> OptionButton:
@@ -187,8 +247,22 @@ func _option(node_name: String, width: float) -> OptionButton:
 	var template := _button("StyleTemplate", "")
 	for state in ["normal", "hover", "pressed", "focus"]:
 		option.add_theme_stylebox_override(state, template.get_theme_stylebox(state))
-	option.add_theme_stylebox_override("disabled", template.get_theme_stylebox("normal"))
+	option.add_theme_stylebox_override("disabled", template.get_theme_stylebox("disabled"))
 	template.free()
+	var popup := option.get_popup()
+	popup.about_to_popup.connect(func() -> void: popup_opened.emit())
+	popup.popup_hide.connect(func() -> void: popup_closed.emit())
+	popup.add_theme_font_override("font", _font)
+	popup.add_theme_font_size_override("font_size", 30)
+	popup.add_theme_color_override("font_color", Color("#f4ead4"))
+	popup.add_theme_color_override("font_hover_color", Color("#fff4d8"))
+	popup.add_theme_color_override("font_disabled_color", Color("#a99e88"))
+	popup.add_theme_icon_override("radio_checked", RADIO_ON)
+	popup.add_theme_icon_override("radio_unchecked", RADIO_OFF)
+	popup.add_theme_stylebox_override("panel", _button_style(Color("#10212d"), Color("#d0b479")))
+	popup.add_theme_stylebox_override("hover", _button_style(Color("#315266"), Color("#f1d49a")))
+	popup.add_theme_constant_override("v_separation", 6)
+	popup.add_theme_constant_override("h_separation", 10)
 	return option
 
 
@@ -237,10 +311,14 @@ func _generate_rolls() -> void:
 		selected_group = 0
 		assignment = [0, 1, 2, 3, 4, 5]
 	refresh()
+	focus_requested.emit(initial_focus())
 
 
 func _select_group(index: int) -> void:
-	if index < 0 or index >= groups.size() or index == selected_group:
+	if index < 0 or index >= groups.size():
+		return
+	if index == selected_group:
+		refresh()
 		return
 	selected_group = index
 	assignment = [-1, -1, -1, -1, -1, -1]
@@ -292,6 +370,7 @@ func refresh() -> void:
 	for i in 3:
 		var button := _group_buttons[i]
 		button.visible = groups.size() == 3
+		button.set_pressed_no_signal(selected_group == i)
 		if groups.size() == 3:
 			var sums: Array[String] = []
 			for roll in groups[i]:

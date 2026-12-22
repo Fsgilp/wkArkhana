@@ -57,6 +57,10 @@ var _back_button: Button
 var _next_button: Button
 var _progress_labels: Array[Label] = []
 var _scene_built := false
+var _popup_cursor: CanvasLayer
+var _popup_cursor_was_visible := false
+var _popup_mouse_mode := Input.MOUSE_MODE_VISIBLE
+var _popup_cursor_active := false
 
 
 func _ready() -> void:
@@ -87,6 +91,10 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_RESIZED and is_inside_tree() and _scene_built:
 		_layout_scene()
+
+
+func _exit_tree() -> void:
+	_restore_popup_cursor()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -201,6 +209,9 @@ func _build_scene() -> void:
 		(_sheet.find_child("SheetAttributes", true, false) as Button).disabled = true
 	_attributes.connect("confirmed", _show_sheet)
 	_attributes.connect("help_requested", _schedule_help)
+	_attributes.connect("focus_requested", _focus_without_help)
+	_attributes.connect("popup_opened", _on_attribute_popup_opened)
+	_attributes.connect("popup_closed", _restore_popup_cursor)
 	_build_footer()
 	_build_help()
 	_connect_help(_back_button, "CREATE_SHEET_HELP_BACK")
@@ -209,6 +220,28 @@ func _build_scene() -> void:
 	_exit_confirmation.add_theme_font_override("font", _font)
 	_exit_confirmation.confirmed.connect(MenuLauncher.return_to_menu)
 	add_child(_exit_confirmation)
+
+
+func _on_attribute_popup_opened() -> void:
+	_hide_help()
+	if _popup_cursor_active:
+		return
+	_popup_cursor = PopochiuUtils.cursor
+	_popup_cursor_was_visible = _popup_cursor.visible
+	_popup_mouse_mode = Input.get_mouse_mode()
+	_popup_cursor_active = true
+	_popup_cursor.visible = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+
+func _restore_popup_cursor() -> void:
+	if not _popup_cursor_active:
+		return
+	Input.set_mouse_mode(_popup_mouse_mode)
+	if is_instance_valid(_popup_cursor):
+		_popup_cursor.visible = _popup_cursor_was_visible
+	_popup_cursor_active = false
+	_popup_cursor = null
 
 
 func _make_label(name: String, font_size: int, color: Color) -> Label:

@@ -96,7 +96,9 @@ render real ni prueba pantalla completa.
 El primero adapta el runner suministrado y verifica tiradas inyectadas,
 reintentos, límites, reparto y modificadores. El segundo comprueba las cuatro
 modalidades en las rutas directa y cuestionario, asignación incompleta,
-conservación, recalcular al cambiar clan, ES/EN y geometría. El error de dado
+conservación, recalcular al cambiar clan, ES/EN, geometría, foco y estados
+seleccionados de los controles, y el cambio y restauración del cursor al abrir
+y cerrar los desplegables. Con render real también comprueba Escape. El error de dado
 inválido es deliberado. No se modifica ninguna partida. Las pruebas headless
 no sustituyen la revisión visual ni la interacción real.
 
