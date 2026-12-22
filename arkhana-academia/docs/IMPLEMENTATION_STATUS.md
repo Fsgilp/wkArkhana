@@ -69,8 +69,10 @@ sea canon.
 - Viewport lógico 1920×1080; ventana inicial 1280×720 con escalado canvas-items.
 - Menú principal V2 implementado con controles nativos de Godot, fondo y logo
   aprobados, diseño adaptativo, efectos ambientales y navegación por
-  teclado/ratón. El menú es la nueva escena principal; `MenuLauncher` conserva
-  la entrada P0 al Dormitorio y carga mediante APIs de Popochiu.
+  teclado/ratón. Las acciones usan una fuente ampliada y escalable, comprobada
+  en ES/EN a 1280×720 y 1920×1080 con el escalado del proyecto. El menú es la
+  nueva escena principal; `MenuLauncher` conserva la entrada P0 al Dormitorio
+  y carga mediante APIs de Popochiu.
 - Textos del menú en `menu_strings.csv` con traducciones es/en importadas y
   comprobadas por Godot; créditos y atribuciones se leen de `credits.json`, y
   el texto de la licencia local se muestra desde el archivo OFL incluido.

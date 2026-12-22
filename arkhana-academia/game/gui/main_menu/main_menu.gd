@@ -462,10 +462,8 @@ func _add_menu_button(key: String, action: Callable) -> void:
 	button.focus_mode = Control.FOCUS_ALL
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size.y = 48
-	button.add_theme_font_override(
-		"font", load(_style.get("title_font", "res://assets/ui/main_menu/CormorantGaramond-Regular.ttf"))
-	)
-	button.add_theme_font_size_override("font_size", 28)
+	button.add_theme_font_override("font", _options_font)
+	button.add_theme_font_size_override("font_size", 34)
 	button.add_theme_color_override("font_color", _theme_color("text", Color("#F5EEDE")))
 	button.add_theme_color_override("font_hover_color", _theme_color("highlight", Color("#F9E5BE")))
 	button.add_theme_color_override("font_pressed_color", _theme_color("highlight", Color("#F9E5BE")))

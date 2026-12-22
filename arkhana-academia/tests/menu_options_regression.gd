@@ -39,6 +39,41 @@ func _click(control: Control) -> void:
 	await process_frame
 
 
+func _test_main_menu_text(menu: Node, output: String) -> void:
+	var original_size := root.size
+	var original_scale := root.content_scale_size
+	var original_locale := TranslationServer.get_locale()
+	root.content_scale_size = Vector2i(1920, 1080)
+	for locale in ["es", "en"]:
+		TranslationServer.set_locale(locale)
+		menu.call("_localize", locale)
+		for viewport_size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+			if DisplayServer.get_name() != "headless":
+				DisplayServer.window_set_size(viewport_size)
+			root.size = viewport_size
+			for frame in 5:
+				await process_frame
+			var bounds := (menu as Control).get_viewport_rect()
+			var column := menu.find_child("MenuColumn", true, false) as Control
+			var brand := menu.find_child("Brand", true, false) as Control
+			var actions := menu.find_child("MenuActions", true, false) as Control
+			check(bounds.encloses(column.get_global_rect()) and brand.get_global_rect().end.y <= actions.get_global_rect().position.y, "Brand and menu fit without overlap %s %s" % [locale, viewport_size])
+			for key in ["MENU_NEW_GAME", "MENU_CONTINUE", "MENU_LOAD_GAME", "MENU_OPTIONS", "MENU_CREDITS", "MENU_EXIT"]:
+				var button := menu.find_child(key, true, false) as Button
+				var font := button.get_theme_font("font") as FontFile
+				var physical_font_size := button.get_theme_font_size("font_size") * float(viewport_size.y) / bounds.size.y
+				check(font != null and font.multichannel_signed_distance_field and physical_font_size >= 22.0, "%s is large enough and scalable" % key)
+				check(bounds.encloses(button.get_global_rect()) and button.size.x >= button.get_combined_minimum_size().x and button.size.y >= button.get_combined_minimum_size().y, "%s fits without clipping" % key)
+			if DisplayServer.get_name() != "headless" and not output.is_empty():
+				await RenderingServer.frame_post_draw
+				check(root.get_texture().get_image().save_png(output.path_join("menu_inicial_%s_%dx%d.png" % [locale, viewport_size.x, viewport_size.y])) == OK, "Main-menu screenshot saved")
+	TranslationServer.set_locale(original_locale)
+	root.size = original_size
+	root.content_scale_size = original_scale
+	menu.call("_localize", original_locale)
+	await process_frame
+
+
 func _test_credits(menu: Node, output: String) -> void:
 	menu.call("_open_view", "credits")
 	for locale in ["es", "en"]:
@@ -222,6 +257,7 @@ func _run() -> void:
 	var initial_locale := TranslationServer.get_locale()
 	var initial_size := root.size
 	var initial_scale := root.content_scale_size
+	await _test_main_menu_text(menu, output)
 	menu.call("_open_view", "options")
 	for locale in ["es", "en"]:
 		TranslationServer.set_locale(locale)

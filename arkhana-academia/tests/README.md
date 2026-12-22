@@ -48,8 +48,9 @@ visual. Los resultados y pendientes están en
 & ".\tools\.local\godot-4.7\Godot_v4.7-stable_win64_console.exe" --headless --path . --script res://tests/menu_options_regression.gd
 ```
 
-Comprueba geometría ES/EN a 1280×720 y 1920×1080, estados visuales y restauración
-del cursor en Opciones y en la GUI de nueve verbos. También comprueba la
+Comprueba el tamaño y encaje del texto del menú principal con el escalado del
+proyecto y la geometría ES/EN a 1280×720 y 1920×1080. Comprueba estados visuales
+y restauración del cursor en Opciones y en la GUI de nueve verbos, además de la
 disposición y navegación de Créditos, el desplazamiento con más contenido y
 varias licencias, además de la geometría y navegación de Nueva partida y
 Cargar partida. Con render comprueba Escape y puede guardar capturas si
