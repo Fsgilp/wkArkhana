@@ -207,7 +207,9 @@ revelación progresiva sin anticipar neutralizaciones, animación por defecto,
 velocidad y omisión. La animación es independiente del
 ajuste de movimiento ambiental del menú. La prueba de dados examina las 42
 combinaciones de uno o dos D6. La prueba gráfica comprueba encaje, traducciones,
-foco y capturas de Ficha y rasgos a ambas resoluciones. No sustituye una
+foco y capturas de Ficha y rasgos a ambas resoluciones. Comprueba también las
+páginas de resultados, la desaparición gradual de las acciones completadas,
+el cambio de idioma y clan y la conservación de las tiradas. No sustituye una
 audición real ni la revisión artística interactiva.
 
 ## Regresión del cuestionario de afinidad

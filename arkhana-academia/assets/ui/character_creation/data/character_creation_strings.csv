@@ -7,6 +7,11 @@ CREATE_APPEARANCE,Aspecto,Appearance
 CREATE_SHEET,Ficha,Character sheet
 CREATE_SHEET_BACK,Volver a Aspecto,Back to Appearance
 CREATE_SHEET_HELP_BACK,Regresa a Aspecto para revisar tus elecciones.,Return to Appearance to review your choices.
+SHEET_PAGE_PREVIOUS,Anterior,Previous
+SHEET_PAGE_NEXT,Siguiente,Next
+SHEET_PAGE_COUNTER,Página %d de %d,Page %d of %d
+SHEET_PAGE_PREVIOUS_HELP,Muestra la página anterior de la ficha.,Show the previous character sheet page.
+SHEET_PAGE_NEXT_HELP,Muestra la página siguiente de la ficha.,Show the next character sheet page.
 ATTR_OPEN,Características,Attributes
 PC_TITLE,Puntos de Corrupción,Corruption Points
 PC_OPEN,Corrupción,Corruption

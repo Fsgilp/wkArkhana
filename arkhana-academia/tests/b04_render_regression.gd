@@ -22,6 +22,41 @@ func d6() -> int:
 	return faces[(calls - 1) % faces.size()]
 
 
+func _test_sheet_pages(creation: Node, output: String) -> void:
+	var sheet := creation.find_child("CharacterSheet", true, false)
+	var previous := sheet.find_child("SheetPreviousPage", true, false) as Button
+	var next_page := sheet.find_child("SheetNextPage", true, false) as Button
+	for locale in ["es", "en"]:
+		root.get_node("GameLocale").set_locale(locale)
+		for viewport_size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+			DisplayServer.window_set_size(viewport_size)
+			root.size = viewport_size
+			root.content_scale_size = viewport_size
+			while sheet.get("_current_page") != "identity":
+				previous.pressed.emit()
+			for page in ["identity", "attributes", "corruption", "traits"]:
+				for frame in 5:
+					await process_frame
+				var board := sheet.find_child("SheetArtboard", true, false) as Control
+				var page_node: Control = sheet.get("_pages")[page]
+				var nav := sheet.find_child("SheetPageNavigation", true, false) as Control
+				var footer := creation.find_child("CreationFooter", true, false) as Control
+				check(sheet.get("_current_page") == page and page_node.visible and board.get_global_rect().encloses(page_node.get_global_rect()) and board.get_global_rect().encloses(nav.get_global_rect()) and not board.get_global_rect().intersects(footer.get_global_rect()), "Sheet page %s fits %s %s" % [page, locale, viewport_size])
+				if page == "attributes":
+					for key in ["FUE", "AGI", "CON", "INT", "ITC", "PRE"]:
+						var name_label := sheet.find_child("SheetStat_" + key, true, false) as Label
+						var base := sheet.find_child("SheetBase_" + key, true, false) as Label
+						var value := sheet.find_child("SheetFinal_" + key, true, false) as Label
+						check(page_node.get_global_rect().encloses(base.get_global_rect()) and page_node.get_global_rect().encloses(value.get_global_rect()) and not value.text.is_empty() and base.get_theme_font_size("font_size") > name_label.get_theme_font_size("font_size") and value.get_theme_font_size("font_size") > name_label.get_theme_font_size("font_size"), "Attribute %s values fit and are emphasized" % key)
+				if page == "traits":
+					var details := sheet.find_child("SheetTraitsDetails", true, false) as RichTextLabel
+					check(page_node.get_global_rect().encloses(details.get_global_rect()) and details.scroll_active and not details.get_parsed_text().contains("TRAIT_"), "Trait effects are translated and scrollable")
+				await RenderingServer.frame_post_draw
+				check(root.get_texture().get_image().save_png(output.path_join("ficha_pagina_%s_%s_%dx%d.png" % [page, locale, viewport_size.x, viewport_size.y])) == OK, "Sheet page screenshot saved")
+				if page != "traits":
+					next_page.pressed.emit()
+
+
 func _run() -> void:
 	var output := OS.get_environment("ARKHANA_CAPTURE_DIR")
 	if output.is_empty() or not DirAccess.dir_exists_absolute(output):
@@ -189,6 +224,9 @@ func _run() -> void:
 			check(root.get_texture().get_image().save_png(output.path_join("detalle_largo_simulado_%s_%dx%d.png" % [locale, viewport_size.x, viewport_size.y])) == OK, "Long detail screenshot saved")
 	creation.call("_on_back_pressed")
 	var sheet_long := creation.find_child("CharacterSheet", true, false)
+	await _test_sheet_pages(creation, output)
+	for i in 3:
+		sheet_long.call("_change_page", -1)
 	sheet_long.call("refresh_sheet", "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW", creation.get("_difficulty"))
 	for viewport_size in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
 		DisplayServer.window_set_size(viewport_size)

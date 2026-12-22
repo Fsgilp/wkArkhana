@@ -120,7 +120,8 @@ func _run() -> void:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	var sheet_button := creation.find_child("SheetCorruption", true, false) as Button
-	check(sheet_button.text.contains("29") and sheet_button.get_combined_minimum_size().x <= sheet_button.size.x, "Sheet total fits its button")
+	var total := creation.find_child("SheetCorruptionTotal", true, false) as Label
+	check(not sheet_button.visible and total.is_visible_in_tree() and total.text.contains("29") and total.size.x >= total.get_combined_minimum_size().x, "Sheet shows corruption as a read-only page")
 	check(root.get_texture().get_image().save_png(output.path_join("ficha_con_corrupcion.png")) == OK, "Sheet result captured")
 	layer.queue_free()
 	await process_frame

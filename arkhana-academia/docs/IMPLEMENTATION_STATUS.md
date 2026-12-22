@@ -192,6 +192,13 @@ sea canon.
   Los efectos condicionados y manuales quedan registrados para sus futuros
   sistemas. Los textos son editables en ES/EN; la traducción inglesa y la
   aprobación artística siguen pendientes. No se ha iniciado B05.
+- La Ficha incorpora páginas de identidad/aspecto, características,
+  corrupción y ventajas/desventajas conforme se completan. Solo permanece
+  visible la acción de la siguiente tirada pendiente; los resultados
+  completados se consultan sin reabrir su generación. La navegación conserva
+  el borrador, los cambios de clan, el retrato y las proyecciones existentes.
+  Los efectos, anulaciones y secundarios se leen en la página desplazable,
+  con títulos dorados destacados; las cifras de características se amplían.
 - La [biblia visual de clanes](canon/visual_clanes/BIBLIA_VISUAL_CLANES_V1.md)
   y sus referencias están indexadas. [CLAN_ASSETS_PENDING.md](CLAN_ASSETS_PENDING.md)
   documenta la arquitectura visual propuesta y los recursos de los 14 clanes,
