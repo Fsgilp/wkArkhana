@@ -20,6 +20,19 @@ GDD V3 es la referencia actual; el detalle está en
 
 ## Registro
 
+### 2026-12-22 — B02.1.1 HD
+
+- Integrado el parche visual suministrado: D6 de cantos curvos, tapete
+  ilustrado, sombras simuladas y pulso para el ojo y la H. Se conservan el
+  motor B02, los SVG, las traducciones, la navegación y los controles.
+- Godot 4.7: 215 comprobaciones del motor, regresiones D6 y características,
+  y prueba HD de 216 triples PASS. También pasan Ficha, creación,
+  cuestionario y Aspecto. Render OpenGL y capturas ES/EN a 1280×720 y
+  1920×1080; comprobados 5-3-2, repetición 1→5, modo de pantalla completa
+  y vuelta a ventana mediante pruebas automatizadas. El inicio de audio se
+  comprueba, pero falta escucharlo. Persisten los avisos previos de recursos
+  y RID al cerrar los runners. Aprobación artística interactiva pendiente.
+
 ### 2026-12-22 — B02.1
 
 - Integrada la presentación tridimensional de los dados suministrados en

@@ -233,36 +233,7 @@ func _build_ceremony() -> void:
 	container.add_child(viewport)
 	var world := Node3D.new()
 	viewport.add_child(world)
-	var environment := WorldEnvironment.new()
-	environment.environment = Environment.new()
-	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = Color("#101e34")
-	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.environment.ambient_light_color = Color("#8194b2")
-	environment.environment.ambient_light_energy = 0.5
-	world.add_child(environment)
-	var camera := Camera3D.new()
-	world.add_child(camera)
-	camera.position = Vector3(0, 10, 5.3)
-	camera.look_at(Vector3(0, 0.8, 0))
-	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 4.5
-	var light := DirectionalLight3D.new()
-	light.rotation_degrees = Vector3(-65, -25, 0)
-	light.shadow_enabled = true
-	light.light_energy = 1.38
-	world.add_child(light)
-	var fill := DirectionalLight3D.new()
-	fill.rotation_degrees = Vector3(-25, 125, 0)
-	fill.light_energy = 0.55
-	world.add_child(fill)
-	var desk := MeshInstance3D.new()
-	desk.mesh = PlaneMesh.new()
-	desk.scale = Vector3.ONE * 24
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color("#0c182d")
-	desk.material_override = material
-	world.add_child(desk)
+	preload("res://game/gui/ceremonial_dice/stage_hd.gd").build(world)
 	_tray = CEREMONIAL_D6.new()
 	_tray.name = "CeremonialD6"
 	world.add_child(_tray)

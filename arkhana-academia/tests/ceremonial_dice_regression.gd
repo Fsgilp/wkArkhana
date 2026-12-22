@@ -59,6 +59,15 @@ func _run() -> void:
 	_check(is_equal_approx(tray.duration, 1.0), "Double speed advances twice as fast")
 	tray.skip()
 	_check(result == 9 and signals_seen == 8, "Speed leaves the recorded result unchanged")
+	tray.speed = 1.0
+	_check(tray.play_roll({"dice": [[1], [6], [3]], "sum": 10}), "Accent test starts")
+	tray._process(1.38)
+	_check(tray.lights[0].light_energy > 0.0 and tray.lights[1].light_energy > 0.0 and tray.lights[2].light_energy == 0.0, "Only the eye and emblem receive a pulse")
+	tray.accents_enabled = false
+	tray._process(0.01)
+	_check(tray.lights[0].light_energy == 0.0 and tray.lights[1].light_energy == 0.0, "Accents can be disabled")
+	tray.skip()
+	_check(result == 10 and signals_seen == 9, "Accents leave the recorded result unchanged")
 	tray.free()
 	await process_frame
 	print("CEREMONIAL_DICE_REGRESSION=" + ("PASS" if failures == 0 else "FAIL (%d)" % failures))
